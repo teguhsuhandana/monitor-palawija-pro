@@ -1,0 +1,9 @@
+{
+  "name": "Chili Monitor Pro",
+  "short_name": "Chili Monitor",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050d09",
+  "theme_color": "#052e1c",
+  "icons": [{"src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
+}

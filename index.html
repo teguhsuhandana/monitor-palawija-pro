@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#052e1c">
+<meta name="description" content="Pantau kebun cabai: jadwal pupuk, semprot, dan kesehatan tanaman.">
+<title>Chili Monitor Pro</title>
+<link rel="manifest" href="/static/manifest.json">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/icon.svg">
+<style>
+  :root{--bg:#050d09;--card:#0b1a12;--line:rgba(255,255,255,.08);--g:#22c55e;--g2:#10b981;--red:#f87171;--amber:#fbbf24;--txt:#e6f4ea;--mut:#8aa596}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1200px 600px at 10% -10%,#0d3b24 0,transparent 60%),var(--bg);color:var(--txt);min-height:100vh;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+  .wrap{max-width:1100px;margin:0 auto;padding:16px 0 40px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;border:1px solid var(--line);border-radius:18px;background:rgba(11,26,18,.7);backdrop-filter:blur(10px);position:sticky;top:8px;z-index:5}
+  h1{font-size:20px;background:linear-gradient(90deg,#86efac,#34d399);-webkit-background-clip:text;color:transparent}
+  .sub{font-size:12px;color:var(--mut)}
+  .btns{display:flex;gap:8px;flex-wrap:wrap}
+  button{cursor:pointer;border:0;border-radius:12px;padding:10px 14px;font-weight:600;font-size:14px;color:#04150c;background:linear-gradient(135deg,var(--g),var(--g2));transition:transform .15s,opacity .15s}
+  button:active{transform:scale(.96)}
+  button.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+  button.small{padding:7px 12px;font-size:13px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;animation:up .4s ease both}
+  .stat .lbl{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mut)}
+  .stat .val{font-size:30px;font-weight:800;margin:6px 0 2px}
+  .stat .hint{font-size:12px;color:var(--mut)}
+  .tip{margin-bottom:18px;border-left:4px solid var(--g)}
+  .grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+  @media(max-width:800px){.grid{grid-template-columns:1fr}}
+  h2{font-size:16px;margin-bottom:12px;color:#86efac}
+  .item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:rgba(255,255,255,.02)}
+  .item b{font-size:15px}
+  .item small{display:block;color:var(--mut);margin-top:3px;font-size:12px}
+  .badge{display:inline-block;font-size:11px;padding:3px 8px;border-radius:99px;margin-left:6px;font-weight:700}
+  .ok{background:rgba(34,197,94,.15);color:#86efac}
+  .warn{background:rgba(251,191,36,.15);color:var(--amber)}
+  .late{background:rgba(248,113,113,.15);color:var(--red)}
+  .del{background:none;color:var(--mut);border:none;font-size:18px;padding:4px 8px}
+  .drop{display:block;border:2px dashed rgba(52,211,153,.4);border-radius:14px;padding:26px;text-align:center;color:var(--mut);margin-bottom:12px;cursor:pointer}
+  .drop input{display:none}
+  .log{font-size:13px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .log span{color:var(--mut);font-size:11px;display:block}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+  .modal.show{display:flex}
+  .modal .card{width:100%;max-width:440px}
+  input,textarea{width:100%;padding:11px;margin:6px 0 10px;border-radius:10px;border:1px solid #334155;background:#091510;color:#fff;font-size:15px}
+  label{font-size:13px;color:var(--mut)}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#14532d;padding:12px 18px;border-radius:12px;display:none;z-index:30;font-size:14px}
+  @keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>CHILI-MONITOR PRO</h1>
+      <div class="sub" id="plantName">Memuat...</div>
+    </div>
+    <div class="btns">
+      <button class="ghost" onclick="openModal('schedModal')">+ Jadwal</button>
+      <button onclick="openModal('logModal')">+ Catat</button>
+    </div>
+  </header>
+
+  <section class="stats" id="stats"></section>
+
+  <div class="card tip" id="tip"></div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Jadwal Pupuk, Nutrisi & Pencegahan</h2>
+      <div id="schedules"></div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:16px">
+        <h2>Deteksi Dini Penyakit Daun (AI)</h2>
+        <label class="drop">
+          Ambil Foto / Pilih Daun Cabai<br><small>Kamera HP atau Galeri</small>
+          <input type="file" accept="image/*" capture="environment" onchange="previewLeaf(event)">
+        </label>
+        <img id="preview" alt="" style="width:100%;border-radius:12px;display:none;margin-bottom:10px">
+        <button style="width:100%" onclick="toast('Fitur analisis AI akan ditambahkan di tahap berikutnya')">Analisis Kesehatan Daun</button>
+      </div>
+      <div class="card">
+        <h2>Catatan Terakhir</h2>
+        <div id="logs"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal tambah jadwal -->
+<div class="modal" id="schedModal">
+  <div class="card">
+    <h2>Tambah Jadwal</h2>
+    <label>Nama kegiatan</label><input id="sName" maxlength="80" placeholder="contoh: Semprot fungisida">
+    <label>Catatan</label><input id="sNote" maxlength="160" placeholder="contoh: pagi hari, bawah daun">
+    <label>Diulang setiap (hari)</label><input id="sEvery" type="number" value="7" min="1">
+    <div class="btns" style="justify-content:flex-end">
+      <button class="ghost" onclick="closeModal('schedModal')">Batal</button>
+      <button onclick="addSchedule()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal catatan -->
+<div class="modal" id="logModal">
+  <div class="card">
+    <h2>Catatan Kebun</h2>
+    <textarea id="logText" rows="4" placeholder="contoh: daun bawah mulai kuning"></textarea>
+    <div class="btns" style="justify-content:flex-end">
+      <button class="ghost" onclick="closeModal('logModal')">Batal</button>
+      <button onclick="addLog()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.style.display='block'; clearTimeout(window._tt); window._tt=setTimeout(()=>t.style.display='none',2200); }
+function openModal(id){ $(id).classList.add('show'); }
+function closeModal(id){ $(id).classList.remove('show'); }
+document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if(e.target===m) m.classList.remove('show'); }));
+document.addEventListener('keydown', e => { if(e.key==='Escape') document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show')); });
+
+async function api(path, opts={}){
+  const r = await fetch(path, {headers:{'Content-Type':'application/json'}, ...opts});
+  if(!r.ok) throw new Error('Gagal menghubungi server');
+  return r.json();
+}
+
+async function load(){
+  try{
+    const d = await api('/api/dashboard');
+    $('plantName').textContent = `${d.plant.name} • Kebun Cabai • ${d.today}`;
+    const hst = d.age_hst;
+    const tahap = hst < 30 ? 'Vegetatif' : 'Generatif (Bunga & Buah)';
+    $('stats').innerHTML = `
+      <div class="card stat"><div class="lbl">Umur Tanaman</div><div class="val">${hst} HST</div><div class="hint">${tahap}</div></div>
+      <div class="card stat"><div class="lbl">Jadwal Jatuh Tempo</div><div class="val" style="color:${d.due_count?'var(--amber)':'var(--g)'}">${d.due_count}</div><div class="hint">${d.due_count?'Segera dikerjakan':'Semua aman'}</div></div>
+      <div class="card stat"><div class="lbl">Populasi Sehat</div><div class="val">${d.plant.healthy} / ${d.plant.total}</div><div class="hint">${(d.plant.total ? Math.round(d.plant.healthy/d.plant.total*100) : 0)}% sehat</div></div>
+      <div class="card stat"><div class="lbl">Perkiraan Panen</div><div class="val">~${Math.max(0,75-hst)} hari</div><div class="hint">Target sekitar 75 HST</div></div>`;
+    $('tip').innerHTML = `<div class="lbl" style="font-size:11px;color:var(--mut);text-transform:uppercase">Panduan fase ini</div>
+      <div style="margin-top:6px">Prioritaskan Kalium/Fosfat untuk buah, dan cegah busuk buah patek.</div>`;
+    $('schedules').innerHTML = d.schedules.map(s => {
+      const badge = s.overdue ? `<span class="badge late">Terlambat ${-s.days_left} hari</span>`
+                 : s.days_left===0 ? `<span class="badge warn">Hari ini</span>`
+                 : `<span class="badge ok">${s.days_left} hari lagi</span>`;
+      return `<div class="item">
+        <div><b>${esc(s.name)}</b>${badge}<small>${esc(s.note)} • tiap ${s.every_days} hari • terakhir ${s.last}</small></div>
+        <div class="btns">
+          <button class="small" onclick="markDone(${s.id})">✓ Selesai</button>
+          <button class="del" title="Hapus" onclick="delSched(${s.id})">×</button>
+        </div></div>`;
+    }).join('') || '<p class="sub">Belum ada jadwal.</p>';
+    $('logs').innerHTML = d.logs.map(l => `<div class="log"><span>${esc(l.date)}</span>${esc(l.text)}</div>`).join('') || '<p class="sub">Belum ada catatan.</p>';
+  }catch(e){ toast('Server belum jalan. Cek terminal.'); }
+}
+
+async function markDone(id){ await api(`/api/schedules/${id}/done`,{method:'POST'}); toast('Tercatat ✓'); load(); }
+async function delSched(id){ if(!confirm('Hapus jadwal ini?')) return; await api(`/api/schedules/${id}`,{method:'DELETE'}); load(); }
+async function addSchedule(){
+  const name=$('sName').value.trim(); if(!name) return toast('Isi nama kegiatan dulu');
+  await api('/api/schedules',{method:'POST',body:JSON.stringify({name,note:$('sNote').value,every_days:parseInt($('sEvery').value)||7})});
+  closeModal('schedModal'); $('sName').value=''; $('sNote').value=''; toast('Jadwal ditambahkan'); load();
+}
+async function addLog(){
+  const text=$('logText').value.trim(); if(!text) return toast('Tulis catatannya dulu'); if(text.length>500) return toast('Catatan maksimal 500 karakter');
+  await api('/api/logs',{method:'POST',body:JSON.stringify({text})});
+  closeModal('logModal'); $('logText').value=''; toast('Catatan tersimpan'); load();
+}
+function previewLeaf(e){ const f=e.target.files[0]; if(!f) return; const img=$('preview'); img.src=URL.createObjectURL(f); img.style.display='block'; }
+
+if('serviceWorker' in navigator) navigator.serviceWorker.register('/static/sw.js');
+load();
+</script>
+</body>
+</html>

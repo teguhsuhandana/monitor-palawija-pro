@@ -1,12 +1,7 @@
-# Menyiapkan database Supabase (langkah mudah)
+# Arsip konfigurasi Supabase lama
 
-Catatan: project BANAFSHA SMART CENTRE saat ini INACTIVE (dijeda).
-Anda harus mengaktifkannya dulu sebelum skema bisa dijalankan.
+Proyek Monitor Palawija Pro sekarang menggunakan Neon PostgreSQL dan Neon Auth.
 
-1. Buka https://supabase.com/dashboard , pilih project BANAFSHA SMART CENTRE.
-2. Jika status "Paused", klik "Restore project" dan tunggu sampai statusnya Active.
-3. Di menu kiri, pilih SQL Editor > New query.
-4. Buka file supabase/schema.sql, salin seluruh isinya, tempel, lalu klik Run.
-5. Hasil "Success" berarti tabel palawija_* sudah dibuat. Tabel Banafsha tidak tersentuh.
-6. Ambil kunci server: Project Settings > API > service_role (JANGAN dibagikan atau diunggah ke GitHub).
-   Simpan di file .env (lihat .env.example), bukan di kode.
+File SQL Supabase pada folder ini hanya disimpan sebagai arsip rancangan lama. Jangan jalankan instruksi Supabase ini untuk instalasi baru dan jangan masukkan kredensial Supabase ke aplikasi aktif.
+
+Panduan terbaru: lihat file PANDUAN.md di folder utama repository.

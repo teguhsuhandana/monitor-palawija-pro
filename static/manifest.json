@@ -1,9 +1,1 @@
-{
-  "name": "Chili Monitor Pro",
-  "short_name": "Chili Monitor",
-  "start_url": "/",
-  "display": "standalone",
-  "background_color": "#050d09",
-  "theme_color": "#052e1c",
-  "icons": [{"src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
-}
+{"name":"Monitor Palawija Pro","short_name":"Palawija Pro","start_url":"/","display":"standalone","background_color":"#f4f6ef","theme_color":"#173b2b","icons":[{"src":"/static/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}

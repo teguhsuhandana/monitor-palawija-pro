@@ -1,26 +1,32 @@
-# Monitor Palawija Pro (Chili Monitor) - Panduan Mudah
+# Panduan mudah menjalankan Monitor Palawija Pro
 
-## 1. Ambil kode dari GitHub (Linux terminal)
-    cd ~
-    git clone https://github.com/teguhsuhandana/monitor-palawija-pro.git
-    cd monitor-palawija-pro
+## Apa yang sudah disiapkan?
+- Database PostgreSQL di Neon.
+- Sistem login Neon Auth (Better Auth).
+- Struktur data tanaman, jadwal, catatan, pemeriksaan daun, dan pengamatan pertumbuhan.
+- Backend API yang membatasi setiap akun hanya melihat data miliknya.
 
-## 2. Jalankan aplikasi
-    bash run.sh
-Buka browser: http://localhost:8000  (berhenti: Ctrl + C)
+## Menyiapkan aplikasi online
+1. Buka Render.com dan masuk menggunakan akun Anda.
+2. Pilih **New +** lalu **Blueprint**.
+3. Hubungkan repository GitHub **teguhsuhandana/monitor-palawija-pro**.
+4. Render akan membaca file render.yaml.
+5. Pada pengaturan Environment, isi tiga nilai dari Neon:
+   - DATABASE_URL: connection string PostgreSQL (pilih pooled connection string).
+   - NEON_AUTH_URL: alamat Auth yang berakhiran /auth.
+   - NEON_AUTH_JWKS_URL: alamat JWKS yang berakhiran /.well-known/jwks.json.
+6. Simpan lalu deploy.
 
-## 3. Jalankan tes dan backtest
-    bash test.sh
-Hasil akhir yang benar: "7 passed" dan baris [BACKTEST] 75 hari ... hari terlambat: 0
+## Satu langkah terakhir untuk login
+Setelah Render memberi alamat aplikasi, alamat tersebut harus ditambahkan ke Neon Auth > Trusted Origins. Kirim alamat Render itu ke ChatGPT agar saya bantu memasukkannya. Contoh: https://monitor-palawija-pro.onrender.com
 
-## 4. Pasang di HP Android (tanpa coding)
-1. Unggah repo ini ke Render.com atau Railway.app (paket gratis). Perintah start:
-       uvicorn main:app --host 0.0.0.0 --port $PORT
-2. Di HP, buka alamat server di Chrome.
-3. Menu (titik tiga) > "Tambahkan ke layar utama" / "Install app".
-4. File APK: buka pwabuilder.com, masukkan alamat server, pilih Android, unduh APK.
+## Menjalankan di komputer
+Salin .env.example menjadi .env, isi nilainya, lalu jalankan:
+```bash
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
+```
+Buka http://localhost:8000.
 
-## Catatan penting
-- Data disimpan di file data.json. Di paket gratis Render, file ini bisa hilang saat server dimulai ulang. Untuk data permanen, langkah berikutnya adalah database.
-- Tombol "Analisis Kesehatan Daun (AI)" belum aktif; itu tahap pengembangan berikutnya.
-- Ambang "Vegetatif/Generatif" di 30 HST adalah asumsi umum; sesuaikan dengan pengalaman kebun Anda.
+## Catatan
+Jangan pernah mengirim password database atau file .env melalui chat atau mengunggahnya ke GitHub. Jika lupa password database, buat ulang/reset dari Neon Console.

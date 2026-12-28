@@ -16,6 +16,9 @@ from pydantic import BaseModel, Field
 
 BASE = __import__("pathlib").Path(__file__).parent
 TZ = ZoneInfo("Asia/Jakarta")
+
+def local_today():
+    return datetime.now(TZ).date()
 DATABASE_URL = os.getenv("DATABASE_URL", "")
 NEON_AUTH_URL = os.getenv("NEON_AUTH_URL", os.getenv("NEON_AUTH_BASE_URL", "")).rstrip("/")
 NEON_AUTH_JWKS_URL = os.getenv("NEON_AUTH_JWKS_URL", "")
@@ -131,11 +134,12 @@ def me(user=Depends(current_user)):
 @app.get("/api/dashboard")
 def dashboard(user=Depends(current_user), conn=Depends(db)):
     plants = conn.execute(
-        "SELECT p.*, (CURRENT_DATE-p.planted_on) AS age_hst FROM palawija_plants p WHERE owner_id=%s ORDER BY created_at DESC",
+        "SELECT p.* FROM palawija_plants p WHERE owner_id=%s ORDER BY created_at DESC",
         (user["id"],)).fetchall()
     result = []
-    today = date.today()
+    today = local_today()
     for p in plants:
+        p["age_hst"] = (today - p["planted_on"]).days
         schedules = conn.execute("SELECT * FROM palawija_schedules WHERE plant_id=%s AND owner_id=%s ORDER BY name",
                                  (p["id"], user["id"])).fetchall()
         for s in schedules:
@@ -200,7 +204,7 @@ def add_schedule(plant_id: str, body: ScheduleIn, user=Depends(current_user), co
         """INSERT INTO palawija_schedules(plant_id,owner_id,name,category,note,every_days,last_done)
            VALUES (%s,%s,%s,%s,%s,%s,%s) RETURNING *""",
         (plant_id, user["id"], body.name.strip(), body.category, body.note.strip(), body.every_days,
-         body.last_done or date.today())).fetchone()
+         body.last_done or local_today())).fetchone()
     return {"ok": True, "schedule": row}
 
 
@@ -208,7 +212,7 @@ def add_schedule(plant_id: str, body: ScheduleIn, user=Depends(current_user), co
 def mark_schedule_done(schedule_id: str, user=Depends(current_user), conn=Depends(db)):
     row = conn.execute(
         "UPDATE palawija_schedules SET last_done=%s WHERE id=%s AND owner_id=%s RETURNING id",
-        (date.today(), schedule_id, user["id"])).fetchone()
+        (local_today(), schedule_id, user["id"])).fetchone()
     if not row:
         raise HTTPException(404, "Jadwal tidak ditemukan.")
     return {"ok": True}
@@ -228,7 +232,7 @@ def add_log(plant_id: str, body: LogIn, user=Depends(current_user), conn=Depends
     owned_plant(conn, plant_id, user["id"])
     row = conn.execute(
         "INSERT INTO palawija_logs(plant_id,owner_id,category,title,text,log_date) VALUES (%s,%s,%s,%s,%s,%s) RETURNING *",
-        (plant_id, user["id"], body.category, body.title.strip(), body.text.strip(), body.log_date or date.today())).fetchone()
+        (plant_id, user["id"], body.category, body.title.strip(), body.text.strip(), body.log_date or local_today())).fetchone()
     return {"ok": True, "log": row}
 
 
@@ -240,7 +244,7 @@ def add_observation(plant_id: str, body: ObservationIn, user=Depends(current_use
     row = conn.execute(
         """INSERT INTO palawija_observations(plant_id,owner_id,observed_on,healthy,total,height_cm,flowering,fruiting,notes)
            VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING *""",
-        (plant_id, user["id"], body.observed_on or date.today(), body.healthy, body.total, body.height_cm,
+        (plant_id, user["id"], body.observed_on or local_today(), body.healthy, body.total, body.height_cm,
          body.flowering, body.fruiting, body.notes.strip())).fetchone()
     conn.execute("UPDATE palawija_plants SET healthy=%s,total=%s,updated_at=now() WHERE id=%s AND owner_id=%s",
                  (body.healthy, body.total, plant_id, user["id"]))

@@ -1,32 +1,39 @@
 # Panduan mudah menjalankan Monitor Palawija Pro
 
-## Apa yang sudah disiapkan?
-- Database PostgreSQL di Neon.
-- Sistem login Neon Auth (Better Auth).
-- Struktur data tanaman, jadwal, catatan, pemeriksaan daun, dan pengamatan pertumbuhan.
-- Backend API yang membatasi setiap akun hanya melihat data miliknya.
+## Yang sudah disiapkan
+- Database PostgreSQL di Neon (Singapore).
+- Neon Auth / Better Auth untuk daftar dan login email.
+- Tabel kebun, jadwal perawatan, catatan, pemeriksaan daun, dan pengamatan pertumbuhan.
+- API yang mewajibkan login dan membatasi data berdasarkan pemilik akun.
+- Dashboard responsif untuk HP dan komputer.
 
-## Menyiapkan aplikasi online
-1. Buka Render.com dan masuk menggunakan akun Anda.
-2. Pilih **New +** lalu **Blueprint**.
-3. Hubungkan repository GitHub **teguhsuhandana/monitor-palawija-pro**.
-4. Render akan membaca file render.yaml.
-5. Pada pengaturan Environment, isi tiga nilai dari Neon:
-   - DATABASE_URL: connection string PostgreSQL (pilih pooled connection string).
-   - NEON_AUTH_URL: alamat Auth yang berakhiran /auth.
-   - NEON_AUTH_JWKS_URL: alamat JWKS yang berakhiran /.well-known/jwks.json.
-6. Simpan lalu deploy.
-
-## Satu langkah terakhir untuk login
-Setelah Render memberi alamat aplikasi, alamat tersebut harus ditambahkan ke Neon Auth > Trusted Origins. Kirim alamat Render itu ke ChatGPT agar saya bantu memasukkannya. Contoh: https://monitor-palawija-pro.onrender.com
+## Menyiapkan aplikasi online di Render
+1. Masuk ke https://render.com menggunakan akun Anda.
+2. Pilih **New +** > **Blueprint**.
+3. Hubungkan GitHub, lalu pilih **teguhsuhandana/monitor-palawija-pro**.
+4. Render membaca file render.yaml dan membuat layanan web.
+5. Pada bagian Environment, isi:
+   - DATABASE_URL: dari Neon Console > project monitor-palawija-pro > Connect > pilih pooled connection.
+   - NEON_AUTH_URL: alamat Auth di Neon Console (lihat nilai contoh pada .env.example).
+   - NEON_AUTH_JWKS_URL: alamat JWKS di Neon Console (lihat nilai contoh pada .env.example).
+6. Simpan perubahan dan tunggu deployment selesai.
+7. Kirim URL Render yang diberikan kepada saya. URL itu harus didaftarkan sebagai Trusted Origin Neon Auth agar login dari website online diizinkan.
 
 ## Menjalankan di komputer
-Salin .env.example menjadi .env, isi nilainya, lalu jalankan:
-```bash
-pip install -r requirements.txt
-uvicorn main:app --reload --port 8000
-```
-Buka http://localhost:8000.
+1. Salin .env.example menjadi .env.
+2. Isi DATABASE_URL dengan pooled connection string Neon.
+3. Buka terminal di folder proyek.
+4. Jalankan:
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
+   uvicorn main:app --reload --port 8000
+   ```
+5. Buka http://localhost:8000.
 
-## Catatan
-Jangan pernah mengirim password database atau file .env melalui chat atau mengunggahnya ke GitHub. Jika lupa password database, buat ulang/reset dari Neon Console.
+## Keamanan penting
+- Jangan kirim password database melalui chat.
+- Jangan unggah .env ke GitHub.
+- Jangan masukkan DATABASE_URL ke file HTML atau kode yang dikirim ke browser.
+- Login menggunakan email dan password; email harus diverifikasi sesuai pengaturan Neon Auth.

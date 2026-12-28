@@ -6,5 +6,11 @@
       "includeFiles": "static/**"
     }
   },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/app.py"
+    }
+  ],
   "regions": ["sin1"]
 }

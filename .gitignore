@@ -5,3 +5,5 @@ data.json
 data.tmp
 *.tmp
 .env
+.env.*
+!.env.example

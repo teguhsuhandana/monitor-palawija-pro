@@ -16,8 +16,8 @@ TANAM = date(2026, 11, 23)
 KAT_VALID = {k["id"] for k in catalog.KATEGORI}
 
 PEMETAAN = [
-    ("Cabai Rawit Merah", "Cabai"),
-    ("Cabai Merah Keriting (CMK)", "Cabai"),
+    ("Cabai Rawit Merah", "Cabai rawit"),
+    ("Cabai Merah Keriting (CMK)", "Cabai merah"),
     ("Tomat", "Tomat"),
     ("Terong", "Terong"),
     ("Padi Sawah", "Padi"),
@@ -110,3 +110,19 @@ def test_bawang_daun_bukan_bawang_merah():
     kode = {t["kode"] for t in protocol.build_timeline(TANAM, "Bawang Daun")}
     assert "panen-bawang-daun" in kode
     assert "panen-bawang" not in kode
+
+
+def test_cabai_rawit_panen_sesuai_sumber_kementan():
+    """BPTP Bengkulu (Kementan) 2021: varietas rawit dipanen 115–159 HST."""
+    panen = [st for st in protocol.PROTOKOL if st["jenis"] == "panen"][0]
+    assert panen["hst_mulai"] == 115
+    assert panen["hst_selesai"] >= 159
+
+
+def test_cabai_merah_panen_70_90_hst():
+    """BPTP Bengkulu (Kementan) 2021: cabai merah dipanen 70–90 HST."""
+    panen = [st for st in protocol.PROTOKOL_CABAI_MERAH if st["jenis"] == "panen"][0]
+    assert panen["hst_mulai"] == 70
+    assert panen["hst_selesai"] <= 100
+    kode = {t["kode"] for t in protocol.build_timeline(TANAM, "Cabai Merah Keriting (CMK)")}
+    assert "panen" in kode and "npk-vegetatif" in kode

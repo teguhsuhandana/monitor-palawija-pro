@@ -40,12 +40,12 @@ PROTOKOL = [
     {"kode": "insektisida-buah", "hst_mulai": 45, "hst_selesai": 90, "interval": 10, "jenis": "pencegahan",
      "kategori": "insektisida", "nama": "Insektisida pencegahan ulat & lalat buah (rotasi golongan)",
      "catatan": "Semprot sesuai pemantauan. Perhatikan masa henti semprot sebelum panen."},
-    {"kode": "pantau-buah", "hst_mulai": 45, "hst_selesai": 100, "interval": 7, "jenis": "pengamatan",
+    {"kode": "pantau-buah", "hst_mulai": 45, "hst_selesai": 160, "interval": 7, "jenis": "pengamatan",
      "kategori": "", "nama": "Pantau buah: lalat buah, busuk buah, antraknosa",
      "catatan": "Catat hasilnya di menu Catatan & pemantauan."},
-    {"kode": "panen", "hst_mulai": 70, "hst_selesai": 90, "interval": 7, "jenis": "panen",
-     "kategori": "", "nama": "Cek kematangan buah dan panen bertahap",
-     "catatan": "Estimasi panen sekitar 75 HST, bisa berbeda tiap varietas dan cuaca."},
+    {"kode": "panen", "hst_mulai": 115, "hst_selesai": 160, "interval": 5, "jenis": "panen",
+     "kategori": "", "nama": "Panen cabai rawit bertahap (115–160 HST, tergantung varietas)",
+     "catatan": "Sumber: BPTP Bengkulu (Kementan) 2021, deskripsi varietas rawit 115–159 HST. Panen pagi hari, tidak saat hujan."},
 ]
 
 # Hama, penyakit, dan gulma beserta kategori produk yang biasa dipakai
@@ -189,6 +189,16 @@ PROTOKOL_BAWANG_DAUN = [
      "catatan": "Perkiraan panduan (umur 40–60 HST). Belum diverifikasi sumber resmi; cek kebiasaan setempat."},
 ]
 
+# Cabai merah (besar/keriting): panen 70–90 HST, 3–4 hari sekali atau seminggu sekali
+PROTOKOL_CABAI_MERAH = []
+for _st in PROTOKOL:
+    _c = dict(_st)
+    if _c["kode"] == "panen":
+        _c.update({"hst_mulai": 70, "hst_selesai": 100, "interval": 4,
+                   "nama": "Panen cabai merah bertahap (70–90 HST, lalu 3–4 hari sekali)",
+                   "catatan": "Sumber: BPTP Bengkulu (Kementan) 2021. Panen pagi hari, tidak saat hujan."})
+    PROTOKOL_CABAI_MERAH.append(_c)
+
 # Pemilih protokol. Urutan aturan penting: yang lebih spesifik ditaruh lebih dulu.
 ATURAN_PROTOKOL = [
     (("padi",), "Padi", "PROTOKOL_PADI"),
@@ -201,7 +211,8 @@ ATURAN_PROTOKOL = [
     (("tebu",), "Tebu", "PROTOKOL_TEBU"),
     (("tomat",), "Tomat", "PROTOKOL_TOMAT"),
     (("terong",), "Terong", "PROTOKOL_TERONG"),
-    (("cabai", "cabe"), "Cabai", "PROTOKOL"),
+    (("rawit",), "Cabai rawit", "PROTOKOL"),
+    (("cabai", "cabe"), "Cabai merah", "PROTOKOL_CABAI_MERAH"),
 ]
 
 

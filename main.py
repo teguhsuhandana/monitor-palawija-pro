@@ -284,3 +284,8 @@ def export_data(user=Depends(current_user), conn=Depends(db)):
 def database_health(user=Depends(current_user), conn=Depends(db)):
     row = conn.execute("SELECT current_database() AS database, now() AS server_time").fetchone()
     return {"ok": True, "database": row["database"], "server_time": row["server_time"].isoformat()}
+
+
+# Katalog pupuk, pestisida, dan panduan fase (data statis, tanpa database).
+from catalog import router as catalog_router  # noqa: E402
+app.include_router(catalog_router)

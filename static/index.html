@@ -1,47 +1,928 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#173b2b"><title>Monitor Palawija Pro</title><link rel="manifest" href="/static/manifest.json"><link rel="icon" href="/static/icon.svg">
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173b2b">
+<meta name="description" content="Monitor Palawija Pro: pantau kebun, jadwal pupuk, katalog pupuk dan pestisida, serta kesehatan tanaman.">
+<title>Monitor Palawija Pro</title>
+<link rel="manifest" href="/static/manifest.json">
+<link rel="icon" href="/static/icon.svg">
 <style>
-:root{--ink:#183528;--muted:#6c7d70;--green:#216b45;--paper:#f4f6ef;--line:#e3e9df;--shadow:0 12px 35px #1b372614}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif}button,input,select,textarea{font:inherit}button{border:0;border-radius:12px;padding:10px 14px;background:var(--green);color:white;font-weight:700;cursor:pointer}.ghost{background:#edf3ec;color:var(--ink)}.danger{background:#fff0ed;color:#a43e35}.small{padding:7px 10px;font-size:12px}.shell{max-width:1180px;margin:auto;padding:20px}.top,.panel,.stat,.authcard{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 18px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;background:#e6f2dd;border-radius:13px;display:grid;place-items:center;font-size:24px}.brand h1{font-size:18px;margin:0}.brand p{font-size:12px;color:var(--muted);margin:2px 0}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.user{font-size:12px;color:var(--muted)}.hero{margin:18px 0;padding:25px 28px;border-radius:20px;background:linear-gradient(115deg,#173e2c,#286c46);color:white;display:flex;justify-content:space-between;align-items:center}.hero h2{margin:0 0 6px;font-size:25px}.hero p{margin:0;color:#d7e8d9}.hero span{font-size:60px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.stat,.panel{padding:17px}.label{font-size:11px;text-transform:uppercase;color:var(--muted);font-weight:700;letter-spacing:.7px}.stat strong{display:block;font-size:27px;margin:4px 0}.stat small,.muted{color:var(--muted);font-size:12px}.layout{display:grid;grid-template-columns:1.5fr 1fr;gap:15px}.panel{margin-bottom:15px}.head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.head h3{font-size:16px;margin:0}.plants{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.plant{border:1px solid var(--line);border-radius:14px;padding:13px;cursor:pointer;background:#fcfdfb}.plant.active{border:2px solid #6ba77b;background:#f1f8ed;padding:12px}.plant h4{margin:0 0 3px}.plant p{margin:0;color:var(--muted);font-size:12px}.tag{display:inline-block;margin-top:8px;padding:3px 8px;border-radius:20px;background:#e9f2e5;color:#316442;font-size:11px}.item{display:flex;justify-content:space-between;align-items:center;gap:9px;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item b{font-size:13px}.item small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.status{font-size:10px;font-weight:800;border-radius:20px;padding:4px 7px;white-space:nowrap}.ok{background:#e6f4e9;color:#287344}.due{background:#fff2d9;color:#9a651d}.late{background:#ffebe8;color:#ad4338}.empty{text-align:center;padding:22px;color:var(--muted);font-size:13px}.modal,.authwrap{position:fixed;inset:0;background:#13271dbb;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modal.show,.authwrap.show{display:flex}.dialog,.authcard{background:white;border-radius:20px;padding:22px;width:min(560px,100%);max-height:90vh;overflow:auto}.authcard{width:min(420px,100%)}.field{display:flex;flex-direction:column;gap:5px;margin:9px 0}label{font-size:12px;color:var(--muted);font-weight:700}input,select,textarea{width:100%;padding:10px 12px;border:1px solid #dce5da;border-radius:10px;background:#fbfcfa;color:var(--ink)}textarea{min-height:70px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.full{grid-column:1/-1}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.switch{text-align:center;color:var(--muted);font-size:13px;margin-top:14px}.switch a{color:var(--green);font-weight:700;cursor:pointer}.toast{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#173e2c;color:white;padding:12px 17px;border-radius:12px;z-index:20}
-@media(max-width:800px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:540px){.shell{padding:11px}.plants{grid-template-columns:1fr}.hero{padding:19px}.hero h2{font-size:21px}.hero span{font-size:42px}.user{display:none}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.stat{padding:13px}}
-</style></head><body>
-<div id="authView" class="authwrap"><section class="authcard"><div class="brand"><div class="logo">🌱</div><div><h1>MONITOR PALAWIJA PRO</h1><p class="muted">Pendamping kebun dalam genggaman</p></div></div><h2 id="authTitle" style="margin:22px 0 3px">Selamat datang</h2><p id="authDesc" class="muted">Masuk untuk mengelola kebun Anda.</p><form id="authForm"><div class="field" id="nameField" hidden><label>Nama Anda</label><input id="authName" maxlength="100"></div><div class="field"><label>Email</label><input id="authEmail" type="email" required autocomplete="email"></div><div class="field"><label>Kata sandi (minimal 8 karakter)</label><input id="authPassword" type="password" required minlength="8"></div><button id="authSubmit" style="width:100%;margin-top:10px">Masuk</button></form><div id="verifyBox" hidden><div class="field"><label>Kode verifikasi dari email</label><input id="verifyCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 digit kode"></div><button id="verifyBtn" style="width:100%">Verifikasi email</button></div><div class="switch"><span id="switchText">Belum punya akun?</span> <a id="switchAuth">Daftar sekarang</a></div><p class="muted" style="margin-top:12px">Pendaftaran memerlukan verifikasi email. Data kebun hanya dapat dilihat pemilik akun.</p></section></div>
-<div id="appView" hidden><main class="shell"><header class="top"><div class="brand"><div class="logo">🌱</div><div><h1>MONITOR PALAWIJA PRO</h1><p>Pusat kendali kebun Anda</p></div></div><div class="actions"><span id="userEmail" class="user"></span><button class="ghost small" id="exportBtn">↓ Ekspor</button><button class="ghost small" id="logoutBtn">Keluar</button></div></header>
-<section class="hero"><div><h2>Rawat hari ini,<br>panen lebih terarah.</h2><p>Pantau umur tanaman, jadwal perawatan, dan perkembangan kebun.</p></div><span>🌾</span></section>
-<section class="stats"><article class="stat"><div class="label">Jumlah kebun</div><strong id="statPlants">0</strong><small>Kebun terdaftar</small></article><article class="stat"><div class="label">Total tanaman</div><strong id="statTotal">0</strong><small>Batang tanaman</small></article><article class="stat"><div class="label">Jadwal perlu aksi</div><strong id="statDue">0</strong><small>Hari ini atau terlambat</small></article><article class="stat"><div class="label">Kondisi tanaman</div><strong id="statHealthy">—</strong><small>Rata-rata tanaman sehat</small></article></section>
-<div class="layout"><div><section class="panel"><div class="head"><div><h3>Kebun saya</h3><small class="muted">Pilih kebun untuk melihat rinciannya</small></div><button id="addPlantBtn">＋ Tambah kebun</button></div><div class="plants" id="plants"></div></section><section class="panel"><div class="head"><div><h3 id="selectedTitle">Jadwal perawatan</h3><small class="muted">Pupuk, penyemprotan, dan kegiatan lain</small></div><button class="ghost small" id="addScheduleBtn">＋ Jadwal</button></div><div id="schedules"></div></section></div>
-<aside><section class="panel"><div class="head"><div><h3>Catatan kegiatan</h3><small class="muted">Riwayat aktivitas kebun</small></div><button class="ghost small" id="addLogBtn">＋ Catat</button></div><div id="logs"></div></section><section class="panel"><div class="head"><div><h3>Perkembangan tanaman</h3><small class="muted">Catat kondisi berkala</small></div><button class="ghost small" id="addObsBtn">＋ Pantau</button></div><div id="observations"></div></section><section class="panel"><h3 style="margin-top:0">Laporan kebun</h3><p class="muted">Unduh ringkasan data kebun dan riwayat kegiatan.</p><button class="ghost" id="reportBtn" style="width:100%">Unduh laporan</button></section></aside></div></main></div>
-<div class="modal" id="modal"><section class="dialog"><h3 id="modalTitle"></h3><div id="modalBody"></div><div class="dialog-actions"><button class="ghost" id="cancelModal">Batal</button><button id="saveModal">Simpan</button></div></section></div><div id="toast" class="toast"></div>
+:root{
+  --green-900:#0f2c1f;--green-800:#173e2c;--green-700:#1f5a3c;--green-600:#2b7a4f;--green-100:#e6f2e7;--green-50:#f3f9f4;
+  --ink:#16291f;--muted:#6b7d70;--line:#e2eae1;--paper:#f5f7f2;--white:#ffffff;
+  --amber:#b7791f;--amber-bg:#fff4dc;--red:#b4382d;--red-bg:#fdecea;--blue:#2563eb;
+  --shadow:0 1px 2px #14301f0d,0 8px 24px #14301f12;--radius:16px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:12px;padding:10px 16px;background:var(--green-600);color:#fff;font-weight:700;transition:transform .12s,background .15s}
+button:hover{background:var(--green-700)}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.ghost{background:var(--green-50);color:var(--green-800);border:1px solid var(--line)}
+button.ghost:hover{background:var(--green-100)}
+button.danger{background:var(--red-bg);color:var(--red)}
+button.sm{padding:7px 11px;font-size:12.5px;border-radius:10px}
+.icon-btn{background:transparent;color:var(--muted);padding:6px 8px;font-size:18px}
+.icon-btn:hover{background:var(--green-50);color:var(--green-800)}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid #d5dfd3;border-radius:11px;background:#fbfcfa;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--green-600);box-shadow:0 0 0 3px #2b7a4f22}
+textarea{min-height:76px;resize:vertical}
+label{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.2px}
+.field{display:flex;flex-direction:column;gap:6px;margin:4px 0}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.full{grid-column:1/-1}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.hidden{display:none!important}
+
+/* ---------- Login ---------- */
+.auth-wrap{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:18px;background:radial-gradient(900px 500px at 20% 0%,#2b7a4f 0,transparent 60%),linear-gradient(160deg,var(--green-900),var(--green-700));z-index:30}
+.auth-wrap.show{display:flex}
+.auth-card{background:var(--white);border-radius:22px;padding:28px;width:min(420px,100%);box-shadow:0 30px 80px #0a1f1466}
+.auth-card h2{margin:18px 0 4px;font-size:22px}
+.auth-card .sub{margin:0 0 14px;color:var(--muted)}
+.auth-card .switch{text-align:center;color:var(--muted);font-size:13px;margin-top:14px}
+.auth-card .switch a{color:var(--green-600);font-weight:700;cursor:pointer}
+.auth-card .fine{margin-top:14px;font-size:12px;color:var(--muted)}
+
+/* ---------- Brand ---------- */
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:linear-gradient(145deg,#dff0d9,#b9e0b0);box-shadow:inset 0 0 0 1px #fff8}
+.brand b{display:block;font-size:16px;letter-spacing:.3px}
+.brand small{color:var(--muted);font-size:12px}
+
+/* ---------- Layout ---------- */
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;background:linear-gradient(180deg,var(--green-900),var(--green-800));color:#e8f3ea;padding:22px 16px;display:flex;flex-direction:column;gap:20px}
+.sidebar .brand small{color:#a9c9b1}
+.sidebar .logo{background:#ffffff1f;color:#fff}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav button{background:transparent;color:#cfe3d4;text-align:left;display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:12px;font-weight:600}
+.nav button:hover{background:#ffffff14;color:#fff}
+.nav button.active{background:#ffffff22;color:#fff;box-shadow:inset 3px 0 0 #7fd39a}
+.nav .ico{width:22px;text-align:center;font-size:17px}
+.nav .count{margin-left:auto;background:#ffb74d;color:#3b2a06;font-size:11px;font-weight:800;border-radius:20px;padding:2px 8px}
+.sidebar .foot{margin-top:auto;background:#ffffff12;border-radius:14px;padding:12px;font-size:12px;color:#cfe3d4}
+.sidebar .foot button{margin-top:8px;width:100%;background:#ffffff1a;color:#fff}
+.main{padding:22px 26px 90px;min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.topbar h1{margin:0;font-size:24px;letter-spacing:-.2px}
+.topbar p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.top-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.top-actions select{width:auto;min-width:200px;background:#fff}
+.bottomnav{display:none}
+
+/* ---------- Cards ---------- */
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;min-width:0}
+.card-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.card-h h3{margin:0;font-size:16px}
+.card-h p{margin:2px 0 0;color:var(--muted);font-size:12.5px}
+.grid{display:grid;gap:14px}
+.g-4{grid-template-columns:repeat(4,1fr)}
+.g-2{grid-template-columns:1.6fr 1fr}
+.g-3{grid-template-columns:repeat(3,1fr)}
+.stat{position:relative;overflow:hidden}
+.stat .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:800}
+.stat .v{font-size:30px;font-weight:800;margin:6px 0 2px;letter-spacing:-.5px}
+.stat .d{font-size:12.5px;color:var(--muted)}
+.stat .bubble{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--green-50)}
+.stat.warn .v{color:var(--amber)}
+.hero{background:linear-gradient(120deg,var(--green-800) 0%,var(--green-600) 100%);color:#fff;border:0;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;position:relative;overflow:hidden}
+.hero h2{margin:0 0 6px;font-size:24px;line-height:1.25}
+.hero p{margin:0;color:#dcefe0;max-width:560px}
+.hero .big{font-size:64px;opacity:.9}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:#ffffff12}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;border-radius:20px;padding:4px 10px;white-space:nowrap}
+.pill.ok{background:var(--green-100);color:var(--green-700)}
+.pill.due{background:var(--amber-bg);color:var(--amber)}
+.pill.late{background:var(--red-bg);color:var(--red)}
+.pill.info{background:#e8f0ff;color:var(--blue)}
+.pill.gray{background:#eef1ee;color:#55645a}
+
+/* ---------- Lists ---------- */
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .t{font-weight:700}
+.row .s{font-size:12.5px;color:var(--muted);margin-top:2px}
+.row .acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.empty{text-align:center;padding:28px 12px;color:var(--muted);border:1px dashed #cfdccf;border-radius:14px;background:#fbfcfa}
+.empty .e{font-size:34px;margin-bottom:6px}
+
+/* ---------- Plant cards ---------- */
+.plants{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.plant{border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;background:#fff;transition:border-color .15s,box-shadow .15s,transform .15s;position:relative}
+.plant:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.plant.active{border:2px solid var(--green-600);background:var(--green-50)}
+.plant h4{margin:0 0 2px;font-size:16px}
+.plant .meta{font-size:12.5px;color:var(--muted)}
+.plant .bar{height:7px;background:#e8efe6;border-radius:10px;overflow:hidden;margin:12px 0 6px}
+.plant .bar i{display:block;height:100%;background:linear-gradient(90deg,#4caf70,#2b7a4f);border-radius:10px}
+.plant .age{position:absolute;right:12px;top:12px}
+
+/* ---------- Catalog ---------- */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.chip{background:#fff;color:var(--ink);border:1px solid var(--line);padding:8px 13px;border-radius:30px;font-weight:600;font-size:13px}
+.chip.active{background:var(--green-700);color:#fff;border-color:var(--green-700)}
+.search{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search input{max-width:420px}
+.item-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.product{cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:transform .15s,box-shadow .15s}
+.product:hover{transform:translateY(-2px);box-shadow:0 2px 4px #14301f10,0 14px 30px #14301f1a}
+.product .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.product .emoji{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:var(--green-50);flex:none}
+.product h4{margin:0;font-size:15.5px;line-height:1.3}
+.product p{margin:0;font-size:13px;color:var(--muted)}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.tag{font-size:11px;border-radius:8px;padding:3px 8px;background:#f0f4ef;color:#49604f;font-weight:700}
+.tag.hot{background:#fff1e0;color:#9a5a12}
+.warning-note{background:#fff7e6;border:1px solid #f3dca6;color:#7a5314;border-radius:12px;padding:10px 12px;font-size:12.5px;margin:8px 0}
+
+/* ---------- Phases ---------- */
+.phase{position:relative;padding:18px;border-radius:var(--radius);border:1px solid var(--line);background:#fff}
+.phase.current{border:2px solid var(--green-600);background:linear-gradient(180deg,var(--green-50),#fff)}
+.phase .num{width:34px;height:34px;border-radius:50%;background:var(--green-100);color:var(--green-800);display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+.phase h3{margin:0 0 4px;font-size:16px}
+.phase .range{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.phase dl{margin:0;display:grid;gap:8px}
+.phase dt{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:800}
+.phase dd{margin:2px 0 0;font-size:13.5px}
+
+/* ---------- Bars ---------- */
+.bars{display:flex;align-items:flex-end;gap:8px;height:140px;padding-top:8px}
+.bars .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.bars .col{width:100%;max-width:42px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,#5cb97f,#2b7a4f);min-height:4px}
+.bars .lbl{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.bars .val{font-size:11px;font-weight:800;color:var(--green-800)}
+
+/* ---------- Modal & toast ---------- */
+.modal{position:fixed;inset:0;background:#0f241acc;display:none;align-items:center;justify-content:center;padding:16px;z-index:40}
+.modal.show{display:flex}
+.dialog{background:#fff;border-radius:20px;padding:22px;width:min(640px,100%);max-height:90vh;overflow:auto;box-shadow:0 30px 80px #0a1f1466}
+.dialog h3{margin:0 0 14px;font-size:19px}
+.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap}
+.detail h4{margin:14px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.detail p{margin:0 0 4px}
+.toast{display:none;position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:var(--green-800);color:#fff;padding:12px 18px;border-radius:14px;z-index:50;box-shadow:0 10px 30px #0a1f1466;max-width:92vw;font-size:14px}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1040px){.g-4{grid-template-columns:repeat(2,1fr)}.g-2,.g-3{grid-template-columns:1fr}}
+@media (max-width:820px){
+  .app{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .main{padding:16px 14px 110px}
+  .topbar h1{font-size:21px}
+  .top-actions select{min-width:0;width:100%}
+  .bottomnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:25;box-shadow:0 -6px 20px #14301f14}
+  .bottomnav button{background:transparent;color:var(--muted);padding:6px 2px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700}
+  .bottomnav button .ico{font-size:19px}
+  .bottomnav button.active{color:var(--green-700);background:var(--green-50)}
+}
+@media (max-width:560px){
+  .g-4{grid-template-columns:repeat(2,1fr)}
+  .stat .v{font-size:24px}
+  .formgrid{grid-template-columns:1fr}
+  .hero .big{display:none}
+  .row{flex-direction:column;align-items:flex-start}
+  .row .acts{justify-content:flex-start}
+  .item-grid{grid-template-columns:1fr}
+  .plants{grid-template-columns:1fr}
+  .auth-card{padding:22px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN / DAFTAR ============ -->
+<div id="authView" class="auth-wrap">
+  <section class="auth-card">
+    <div class="brand"><div class="logo">🌱</div><div><b>MONITOR PALAWIJA PRO</b><small>Pendamping kebun dalam genggaman</small></div></div>
+    <h2 id="authTitle">Selamat datang</h2>
+    <p id="authDesc" class="sub">Masuk untuk mengelola kebun Anda.</p>
+    <form id="authForm">
+      <div class="field" id="nameField" hidden><label>Nama Anda</label><input id="authName" maxlength="100"></div>
+      <div class="field"><label>Email</label><input id="authEmail" type="email" required autocomplete="email"></div>
+      <div class="field"><label>Kata sandi (minimal 8 karakter)</label><input id="authPassword" type="password" required minlength="8" autocomplete="current-password"></div>
+      <button id="authSubmit" type="submit" style="width:100%;margin-top:12px">Masuk</button>
+    </form>
+    <div id="verifyBox" hidden>
+      <div class="field"><label>Kode verifikasi dari email</label><input id="verifyCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 digit kode"></div>
+      <button id="verifyBtn" style="width:100%;margin-top:10px">Verifikasi email</button>
+    </div>
+    <div class="switch"><span id="switchText">Belum punya akun?</span> <a id="switchAuth">Daftar sekarang</a></div>
+    <p class="fine">Pendaftaran memerlukan verifikasi email. Data kebun hanya dapat dilihat oleh pemilik akun.</p>
+  </section>
+</div>
+
+<!-- ============ APLIKASI ============ -->
+<div id="appView" class="hidden">
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><div class="logo">🌱</div><div><b>MONITOR PALAWIJA</b><small>Pusat kendali kebun</small></div></div>
+      <nav class="nav" id="navDesktop">
+        <button data-tab="dashboard"><span class="ico">🏠</span>Dasbor</button>
+        <button data-tab="kebun"><span class="ico">🌾</span>Kebun saya</button>
+        <button data-tab="jadwal"><span class="ico">📅</span>Jadwal perawatan<span class="count" id="navDue" hidden></span></button>
+        <button data-tab="katalog"><span class="ico">🧪</span>Katalog pupuk & pestisida</button>
+        <button data-tab="fase"><span class="ico">🧭</span>Panduan fase tanam</button>
+        <button data-tab="catatan"><span class="ico">📝</span>Catatan & pemantauan</button>
+        <button data-tab="laporan"><span class="ico">📤</span>Laporan & ekspor</button>
+      </nav>
+      <div class="foot">
+        <div id="userEmail" style="word-break:break-all;margin-bottom:2px"></div>
+        <button class="sm" id="logoutBtn">Keluar</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><h1 id="pageTitle">Dasbor</h1><p id="pageSub">Ringkasan seluruh kebun Anda</p></div>
+        <div class="top-actions">
+          <select id="plantPicker" aria-label="Pilih kebun"></select>
+          <button id="primaryAction">＋ Tambah kebun</button>
+        </div>
+      </header>
+
+      <!-- DASBOR -->
+      <section id="tab-dashboard" class="tab">
+        <div class="card hero" style="margin-bottom:14px">
+          <div><h2>Rawat hari ini,<br>panen lebih terarah.</h2><p id="heroText">Pantau umur tanaman, jadwal perawatan, dan perkembangan kebun.</p></div>
+          <div class="big">🌾</div>
+        </div>
+        <div class="grid g-4" style="margin-bottom:14px">
+          <article class="card stat"><div class="bubble">🌾</div><div class="k">Kebun</div><div class="v" id="statPlants">0</div><div class="d">Kebun terdaftar</div></article>
+          <article class="card stat"><div class="bubble">🌱</div><div class="k">Tanaman</div><div class="v" id="statTotal">0</div><div class="d">Batang tanaman</div></article>
+          <article class="card stat" id="statDueCard"><div class="bubble">⏰</div><div class="k">Perlu aksi</div><div class="v" id="statDue">0</div><div class="d">Jadwal hari ini atau terlambat</div></article>
+          <article class="card stat"><div class="bubble">💚</div><div class="k">Kondisi</div><div class="v" id="statHealthy">—</div><div class="d">Rata-rata tanaman sehat</div></article>
+        </div>
+        <div class="grid g-2">
+          <section class="card">
+            <div class="card-h"><div><h3>Harus dikerjakan</h3><p>Jadwal yang jatuh tempo hari ini atau sudah lewat</p></div></div>
+            <div id="dueList"></div>
+          </section>
+          <section class="card">
+            <div class="card-h"><div><h3>Fase kebun terpilih</h3><p id="phaseSub">Pilih kebun untuk melihat fase</p></div></div>
+            <div id="phaseBox"></div>
+          </section>
+        </div>
+        <div class="grid g-2" style="margin-top:14px">
+          <section class="card">
+            <div class="card-h"><div><h3>Perkembangan tanaman</h3><p>Persentase tanaman sehat pada pengamatan terakhir</p></div></div>
+            <div id="chartBox"></div>
+          </section>
+          <section class="card">
+            <div class="card-h"><div><h3>Aktivitas terbaru</h3><p>Catatan kebun yang terakhir ditambahkan</p></div></div>
+            <div id="recentLogs"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- KEBUN -->
+      <section id="tab-kebun" class="tab hidden">
+        <div class="card" style="margin-bottom:14px">
+          <div class="card-h"><div><h3>Daftar kebun</h3><p>Klik kebun untuk melihat rinciannya</p></div></div>
+          <div class="plants" id="plants"></div>
+        </div>
+        <div id="plantDetail"></div>
+      </section>
+
+      <!-- JADWAL -->
+      <section id="tab-jadwal" class="tab hidden">
+        <div class="card-h" style="margin-bottom:10px"><div><h3 style="margin:0">Jadwal perawatan</h3><p class="muted small" style="margin:2px 0 0">Pupuk, penyemprotan, dan kegiatan lain untuk kebun terpilih</p></div><button class="ghost sm" id="addScheduleBtn">＋ Tambah jadwal</button></div>
+        <div class="card" id="scheduleList"></div>
+      </section>
+
+      <!-- KATALOG -->
+      <section id="tab-katalog" class="tab hidden">
+        <div class="card" style="margin-bottom:14px">
+          <div class="search">
+            <input id="catSearch" type="search" placeholder="Cari nama produk, bahan aktif, atau hama (contoh: thrips)">
+          </div>
+          <div class="chips" id="catChips"></div>
+          <p class="small muted" style="margin:0">Panduan umum. Dosis dan masa henti semprot mengikuti label produk. Gunakan sesuai aturan pakai dan pakai alat pelindung diri.</p>
+        </div>
+        <div class="item-grid" id="catGrid"></div>
+      </section>
+
+      <!-- FASE -->
+      <section id="tab-fase" class="tab hidden">
+        <div class="grid g-3" id="faseGrid"></div>
+      </section>
+
+      <!-- CATATAN -->
+      <section id="tab-catatan" class="tab hidden">
+        <div class="grid g-2">
+          <section class="card">
+            <div class="card-h"><div><h3>Catatan kegiatan</h3><p>Riwayat aktivitas kebun terpilih</p></div><button class="ghost sm" id="addLogBtn">＋ Catat</button></div>
+            <div id="logsFull"></div>
+          </section>
+          <section class="card">
+            <div class="card-h"><div><h3>Pengamatan tanaman</h3><p>Kondisi tanaman dari waktu ke waktu</p></div><button class="ghost sm" id="addObsBtn">＋ Pantau</button></div>
+            <div id="obsFull"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- LAPORAN -->
+      <section id="tab-laporan" class="tab hidden">
+        <div class="grid g-2">
+          <section class="card">
+            <div class="card-h"><div><h3>Unduh laporan</h3><p>Simpan seluruh data kebun Anda dalam satu file</p></div></div>
+            <p class="muted">Laporan berisi data kebun, jadwal, dan catatan dalam format JSON. Simpan sebagai cadangan atau bahan pembukuan.</p>
+            <button id="reportBtn" style="width:100%">↓ Unduh laporan (JSON)</button>
+          </section>
+          <section class="card">
+            <div class="card-h"><div><h3>Ringkasan</h3><p>Angka utama untuk seluruh kebun</p></div></div>
+            <div id="reportSummary"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="bottomnav" id="navMobile">
+    <button data-tab="dashboard"><span class="ico">🏠</span>Dasbor</button>
+    <button data-tab="kebun"><span class="ico">🌾</span>Kebun</button>
+    <button data-tab="jadwal"><span class="ico">📅</span>Jadwal</button>
+    <button data-tab="katalog"><span class="ico">🧪</span>Katalog</button>
+    <button data-tab="catatan"><span class="ico">📝</span>Catatan</button>
+  </nav>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <section class="dialog">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <div class="dialog-actions">
+      <button class="ghost" id="cancelModal">Tutup</button>
+      <button id="saveModal">Simpan</button>
+    </div>
+  </section>
+</div>
+<div id="toast" class="toast"></div>
+
 <script type="module">
 import { createAuthClient } from "https://esm.sh/@neon/auth@0.10.0";
-const $=id=>document.getElementById(id);let auth=null,session=null,data={plants:[]},selected=null,modalAction=null,registering=false,pendingEmail="";
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function toast(s){const t=$("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",3000)}
-async function start(){try{const c=await fetch("/api/config").then(r=>r.json());auth=createAuthClient(c.auth_url,{fetchOptions:{credentials:"include"}});const x=await auth.getSession();session=x?.data?.session||null;if(session){$("authView").classList.remove("show");$("appView").hidden=false;$("userEmail").textContent=session.user?.email||"";await load()}else showAuth()}catch(e){showAuth();toast("Konfigurasi login belum siap. Periksa pengaturan server.")}}
-function showAuth(){$("appView").hidden=true;$("authView").classList.add("show");authMode(false)}
-function authMode(v){registering=v;$("verifyBox").hidden=true;$("authForm").hidden=false;$("switchAuth").parentElement.hidden=false;$("authTitle").textContent=v?"Buat akun baru":"Selamat datang";$("authDesc").textContent=v?"Daftar agar data kebun tersimpan aman.":"Masuk untuk melihat dan mengelola kebun Anda.";$("nameField").hidden=!v;$("authName").required=v;$("authSubmit").textContent=v?"Daftar akun":"Masuk";$("switchText").textContent=v?"Sudah punya akun?":"Belum punya akun?";$("switchAuth").textContent=v?"Masuk":"Daftar sekarang"}
-$("switchAuth").onclick=()=>authMode(!registering);$("verifyBtn").onclick=async()=>{try{await auth.emailOtp.verifyEmail({email:pendingEmail,otp:$("verifyCode").value.trim()});toast("Email berhasil diverifikasi.");await start()}catch(e){toast(e.message||"Kode verifikasi tidak valid.")}};
-$("authForm").onsubmit=async e=>{e.preventDefault();$("authSubmit").disabled=true;try{const email=$("authEmail").value.trim(),password=$("authPassword").value;if(registering){await auth.signUp.email({email,password,name:$("authName").value.trim()});pendingEmail=email;$("verifyBox").hidden=false;$("authForm").hidden=true;$("switchAuth").parentElement.hidden=true;toast("Kode verifikasi dikirim ke email Anda.")}else{await auth.signIn.email({email,password});await start()}}catch(e){toast(e.message||"Login gagal.")}finally{$("authSubmit").disabled=false}};
-async function getToken(){try{const result=await auth.token();if(result?.error)throw result.error;const token=result?.data?.token;if(!token)throw Error("Neon Auth tidak mengembalikan JWT. Silakan masuk ulang.");return token}catch(e){throw Error("Gagal mengambil token akses dari Neon Auth: "+(e?.message||String(e)))}}
-async function api(path,opts={}){const t=await getToken();const method=(opts.method||"GET").toUpperCase();const r=await fetch(path,{...opts,headers:{"Content-Type":"application/json","Authorization":"Bearer "+t,...(opts.headers||{})}});const raw=await r.text();let b={};try{b=raw?JSON.parse(raw):{}}catch{}if(!r.ok){const detail=b.detail||raw.replace(/\s+/g," ").slice(0,220)||r.statusText||"Tanpa keterangan";throw Error("HTTP "+r.status+" pada "+method+" "+path+": "+detail)}return b}
-async function load(){try{data=await api("/api/dashboard");if(!selected||!data.plants.some(p=>p.id===selected))selected=data.plants[0]?.id||null;render()}catch(e){toast(e.message);if(e.message.includes("login")||e.message.includes("Sesi"))showAuth()}}
-function current(){return data.plants.find(p=>p.id===selected)||null}
-function render(){const ps=data.plants||[],total=ps.reduce((a,p)=>a+p.total,0),healthy=ps.reduce((a,p)=>a+p.healthy,0),due=ps.reduce((a,p)=>a+p.due_count,0);$("statPlants").textContent=ps.length;$("statTotal").textContent=total;$("statDue").textContent=due;$("statHealthy").textContent=total?Math.round(healthy/total*100)+"%":"—";
-$("plants").innerHTML=ps.length?ps.map(p=>'<article class="plant '+(p.id===selected?"active":"")+'" data-id="'+p.id+'"><h4>'+esc(p.name)+'</h4><p>'+esc(p.crop_type)+' · '+p.age_hst+' HST</p><p>'+esc(p.location||"Lokasi belum diisi")+'</p><span class="tag">'+p.healthy+'/'+p.total+' tanaman sehat</span></article>').join(""):'<div class="empty" style="grid-column:1/-1">🌱<br>Belum ada kebun. Tambahkan kebun pertama Anda.</div>';
-document.querySelectorAll("[data-id]").forEach(el=>el.onclick=()=>{selected=el.dataset.id;render()});const p=current();$("selectedTitle").textContent=p?"Jadwal · "+p.name:"Jadwal perawatan";
-$("schedules").innerHTML=p&&p.schedules.length?p.schedules.map(s=>{let st=s.days_left<0?'<span class="status late">Terlambat '+(-s.days_left)+' hari</span>':s.days_left===0?'<span class="status due">Hari ini</span>':'<span class="status ok">'+s.days_left+' hari lagi</span>';return '<div class="item"><div><b>'+esc(s.name)+'</b><small>'+esc(s.category)+' · '+esc(s.note)+' · terakhir '+s.last_done+'</small></div><div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">'+st+'<button class="small" data-done="'+s.id+'">✓</button><button class="danger small" data-del="'+s.id+'">×</button></div></div>'}).join(""):p?'<div class="empty">Belum ada jadwal untuk kebun ini.</div>':'<div class="empty">Pilih atau tambahkan kebun terlebih dahulu.</div>';
-document.querySelectorAll("[data-done]").forEach(b=>b.onclick=async()=>{try{await api("/api/schedules/"+b.dataset.done+"/done",{method:"POST"});await load();toast("Jadwal ditandai selesai.")}catch(e){toast(e.message)}});document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(confirm("Hapus jadwal ini?"))try{await api("/api/schedules/"+b.dataset.del,{method:"DELETE"});await load()}catch(e){toast(e.message)}});
-$("logs").innerHTML=p&&p.logs.length?p.logs.slice(0,10).map(l=>'<div class="item"><div><b>'+esc(l.title)+'</b><small>'+l.log_date+' · '+esc(l.category)+'<br>'+esc(l.text)+'</small></div></div>').join(""):'<div class="empty">Belum ada catatan.</div>';
-$("observations").innerHTML=p&&p.observations.length?p.observations.slice(0,8).map(o=>'<div class="item"><div><b>'+o.observed_on+'</b><small>Sehat '+o.healthy+'/'+o.total+(o.height_cm?' · Tinggi '+o.height_cm+' cm':'')+(o.flowering?' · Berbunga':'')+(o.fruiting?' · Berbuah':'')+'</small></div></div>').join(""):'<div class="empty">Belum ada pengamatan.</div>';
-["addScheduleBtn","addLogBtn","addObsBtn","reportBtn"].forEach(id=>$(id).disabled=!p)}
-function modal(title,body,fn){$("modalTitle").textContent=title;$("modalBody").innerHTML=body;$("modal").classList.add("show");modalAction=fn}
-function close(){ $("modal").classList.remove("show");modalAction=null}
-$("cancelModal").onclick=close;$("modal").onclick=e=>{if(e.target===$("modal"))close()};$("saveModal").onclick=async()=>{try{if(modalAction)await modalAction()}catch(e){toast(e.message)}};
-const today=new Date().toISOString().slice(0,10);
-$("addPlantBtn").onclick=()=>modal("Tambah kebun",'<div class="formgrid"><div class="field"><label>Nama kebun</label><input id="n" required placeholder="Kebun Blok A"></div><div class="field"><label>Jenis tanaman</label><input id="c" value="Cabai Rawit Merah"></div><div class="field"><label>Tanggal tanam</label><input id="d" type="date" value="'+today+'"></div><div class="field"><label>Lokasi</label><input id="l"></div><div class="field"><label>Luas (m²)</label><input id="a" type="number" min="0"></div><div class="field"><label>Total tanaman</label><input id="t" type="number" min="0" value="0"></div><div class="field"><label>Tanaman sehat</label><input id="h" type="number" min="0" value="0"></div><div class="field full"><label>Catatan awal</label><textarea id="nt"></textarea></div></div>',async()=>{let r=await api("/api/plants",{method:"POST",body:JSON.stringify({name:$("n").value,crop_type:$("c").value,planted_on:$("d").value,location:$("l").value,area_m2:$("a").value?Number($("a").value):null,total:Number($("t").value),healthy:Number($("h").value),notes:$("nt").value})});selected=r.plant.id;close();await load();toast("Kebun berhasil ditambahkan.")});
-$("addScheduleBtn").onclick=()=>{let p=current();if(!p)return;modal("Tambah jadwal",'<div class="formgrid"><div class="field full"><label>Nama kegiatan</label><input id="sn" placeholder="Kocor pupuk NPK"></div><div class="field"><label>Kategori</label><select id="sc"><option>pemupukan</option><option>penyemprotan</option><option>penyiangan</option><option>penyiraman</option><option>pencegahan</option><option>lainnya</option></select></div><div class="field"><label>Ulang setiap (hari)</label><input id="se" type="number" min="1" max="365" value="7"></div><div class="field full"><label>Catatan</label><textarea id="snote"></textarea></div></div>',async()=>{await api("/api/plants/"+p.id+"/schedules",{method:"POST",body:JSON.stringify({name:$("sn").value,category:$("sc").value,note:$("snote").value,every_days:Number($("se").value)})});close();await load();toast("Jadwal disimpan.")})};
-$("addLogBtn").onclick=()=>{let p=current();if(!p)return;modal("Catat kegiatan",'<div class="formgrid"><div class="field"><label>Kategori</label><select id="lc"><option>pemupukan</option><option>penyemprotan</option><option>hama-penyakit</option><option>panen</option><option>catatan</option></select></div><div class="field"><label>Tanggal</label><input id="ld" type="date" value="'+today+'"></div><div class="field full"><label>Judul</label><input id="lt" value="Catatan kebun"></div><div class="field full"><label>Detail kegiatan</label><textarea id="lx"></textarea></div></div>',async()=>{await api("/api/plants/"+p.id+"/logs",{method:"POST",body:JSON.stringify({category:$("lc").value,title:$("lt").value,text:$("lx").value,log_date:$("ld").value})});close();await load();toast("Catatan disimpan.")})};
-$("addObsBtn").onclick=()=>{let p=current();if(!p)return;modal("Pantau pertumbuhan",'<div class="formgrid"><div class="field"><label>Tanaman sehat</label><input id="oh" type="number" min="0" value="'+p.healthy+'"></div><div class="field"><label>Total tanaman</label><input id="ot" type="number" min="0" value="'+p.total+'"></div><div class="field"><label>Tinggi rata-rata (cm)</label><input id="ohc" type="number" min="0" step=".1"></div><div class="field"><label>Tanggal</label><input id="od" type="date" value="'+today+'"></div><div class="field"><label><input id="of" type="checkbox" style="width:auto"> Berbunga</label></div><div class="field"><label><input id="or" type="checkbox" style="width:auto"> Berbuah</label></div><div class="field full"><label>Catatan</label><textarea id="on"></textarea></div></div>',async()=>{let h=Number($("oh").value),t=Number($("ot").value);if(h>t)throw Error("Jumlah sehat tidak boleh melebihi total.");await api("/api/plants/"+p.id+"/observations",{method:"POST",body:JSON.stringify({healthy:h,total:t,height_cm:$("ohc").value?Number($("ohc").value):null,observed_on:$("od").value,flowering:$("of").checked,fruiting:$("or").checked,notes:$("on").value})});close();await load();toast("Pengamatan tersimpan.")})};
-async function download(){try{let d=await api("/api/export"),a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:"application/json"}));a.href=u;a.download="laporan-monitor-palawija.json";a.click();URL.revokeObjectURL(u);toast("Laporan berhasil dibuat.")}catch(e){toast(e.message)}}
-$("exportBtn").onclick=download;$("reportBtn").onclick=download;$("logoutBtn").onclick=async()=>{try{await auth.signOut()}finally{session=null;showAuth()}};
-if("serviceWorker"in navigator)navigator.serviceWorker.register("/static/sw.js").catch(()=>{});start();
-</script></body></html>
+
+/* ================= Status aplikasi ================= */
+const $ = id => document.getElementById(id);
+let auth = null, session = null, data = { plants: [], today: "" };
+let selected = null, modalAction = null, registering = false, pendingEmail = "";
+let currentTab = "dashboard";
+let kategoriCache = null;
+
+const TITLES = {
+  dashboard: ["Dasbor", "Ringkasan seluruh kebun Anda"],
+  kebun: ["Kebun saya", "Kelola kebun dan lihat rinciannya"],
+  jadwal: ["Jadwal perawatan", "Pupuk, penyemprotan, dan kegiatan lain"],
+  katalog: ["Katalog pupuk & pestisida", "Cari produk, bahan aktif, dan sasarannya"],
+  fase: ["Panduan fase tanam", "Apa yang perlu dilakukan di setiap tahap"],
+  catatan: ["Catatan & pemantauan", "Riwayat kegiatan dan kondisi tanaman"],
+  laporan: ["Laporan & ekspor", "Unduh data kebun Anda"]
+};
+
+/* ================= Utilitas ================= */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg; t.style.display = "block";
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.style.display = "none", 3000);
+}
+function todayISO() { return new Date().toISOString().slice(0, 10); }
+function current() { return data.plants.find(p => p.id === selected) || null; }
+function phaseOf(age) {
+  if (age == null) return null;
+  if (age <= 30) return "vegetatif-awal";
+  if (age <= 45) return "vegetatif-lanjut";
+  return "generatif";
+}
+
+/* ================= Autentikasi (Neon Auth, tidak diubah) ================= */
+async function start() {
+  try {
+    const c = await fetch("/api/config").then(r => r.json());
+    auth = createAuthClient(c.auth_url, { fetchOptions: { credentials: "include" } });
+    const x = await auth.getSession();
+    session = x?.data?.session || null;
+    if (session) {
+      $("authView").classList.remove("show");
+      $("appView").classList.remove("hidden");
+      $("userEmail").textContent = session.user?.email || "";
+      await load();
+    } else showAuth();
+  } catch (e) {
+    showAuth();
+    toast("Konfigurasi login belum siap. Periksa pengaturan server.");
+  }
+}
+function showAuth() {
+  $("appView").classList.add("hidden");
+  $("authView").classList.add("show");
+  authMode(false);
+}
+function authMode(v) {
+  registering = v;
+  $("verifyBox").hidden = true;
+  $("authForm").hidden = false;
+  $("switchAuth").parentElement.hidden = false;
+  $("authTitle").textContent = v ? "Buat akun baru" : "Selamat datang";
+  $("authDesc").textContent = v ? "Daftar agar data kebun tersimpan aman." : "Masuk untuk melihat dan mengelola kebun Anda.";
+  $("nameField").hidden = !v;
+  $("authName").required = v;
+  $("authSubmit").textContent = v ? "Daftar akun" : "Masuk";
+  $("switchText").textContent = v ? "Sudah punya akun?" : "Belum punya akun?";
+  $("switchAuth").textContent = v ? "Masuk" : "Daftar sekarang";
+}
+$("switchAuth").onclick = () => authMode(!registering);
+$("verifyBtn").onclick = async () => {
+  try {
+    await auth.emailOtp.verifyEmail({ email: pendingEmail, otp: $("verifyCode").value.trim() });
+    toast("Email berhasil diverifikasi.");
+    await start();
+  } catch (e) { toast(e.message || "Kode verifikasi tidak valid."); }
+};
+$("authForm").onsubmit = async e => {
+  e.preventDefault();
+  $("authSubmit").disabled = true;
+  try {
+    const email = $("authEmail").value.trim(), password = $("authPassword").value;
+    if (registering) {
+      await auth.signUp.email({ email, password, name: $("authName").value.trim() });
+      pendingEmail = email;
+      $("verifyBox").hidden = false;
+      $("authForm").hidden = true;
+      $("switchAuth").parentElement.hidden = true;
+      toast("Kode verifikasi dikirim ke email Anda.");
+    } else {
+      await auth.signIn.email({ email, password });
+      await start();
+    }
+  } catch (e) { toast(e.message || "Login gagal."); }
+  finally { $("authSubmit").disabled = false; }
+};
+async function getToken() {
+  try {
+    const result = await auth.token();
+    if (result?.error) throw result.error;
+    const token = result?.data?.token;
+    if (!token) throw Error("Neon Auth tidak mengembalikan JWT. Silakan masuk ulang.");
+    return token;
+  } catch (e) {
+    throw Error("Gagal mengambil token akses dari Neon Auth: " + (e?.message || String(e)));
+  }
+}
+async function api(path, opts = {}) {
+  const t = await getToken();
+  const method = (opts.method || "GET").toUpperCase();
+  const r = await fetch(path, { ...opts, headers: { "Content-Type": "application/json", "Authorization": "Bearer " + t, ...(opts.headers || {}) } });
+  const raw = await r.text();
+  let b = {};
+  try { b = raw ? JSON.parse(raw) : {}; } catch {}
+  if (!r.ok) {
+    const detail = b.detail || raw.replace(/\s+/g, " ").slice(0, 220) || r.statusText || "Tanpa keterangan";
+    throw Error("HTTP " + r.status + " pada " + method + " " + path + ": " + detail);
+  }
+  return b;
+}
+/* Katalog bersifat publik (tanpa login) */
+async function publicApi(path) {
+  const r = await fetch(path);
+  if (!r.ok) throw Error("Katalog tidak dapat dimuat (HTTP " + r.status + ").");
+  return r.json();
+}
+
+/* ================= Muat data ================= */
+async function load() {
+  try {
+    data = await api("/api/dashboard");
+    if (!selected || !data.plants.some(p => p.id === selected)) selected = data.plants[0]?.id || null;
+    render();
+  } catch (e) {
+    toast(e.message);
+    if (e.message.includes("login") || e.message.includes("Sesi")) showAuth();
+  }
+}
+
+/* ================= Render ================= */
+function render() {
+  renderPicker();
+  renderNavBadge();
+  renderDashboard();
+  renderKebun();
+  renderJadwal();
+  renderCatatan();
+  renderLaporan();
+  renderFase();
+  setTab(currentTab, false);
+}
+function renderPicker() {
+  const ps = data.plants;
+  $("plantPicker").innerHTML = ps.length
+    ? ps.map(p => `<option value="${esc(p.id)}" ${p.id === selected ? "selected" : ""}>${esc(p.name)}</option>`).join("")
+    : `<option value="">Belum ada kebun</option>`;
+  $("plantPicker").disabled = !ps.length;
+}
+function renderNavBadge() {
+  const due = data.plants.reduce((a, p) => a + p.due_count, 0);
+  const b = $("navDue");
+  b.hidden = due === 0;
+  b.textContent = due;
+}
+function renderDashboard() {
+  const ps = data.plants;
+  const total = ps.reduce((a, p) => a + p.total, 0);
+  const healthy = ps.reduce((a, p) => a + p.healthy, 0);
+  const due = ps.reduce((a, p) => a + p.due_count, 0);
+  $("statPlants").textContent = ps.length;
+  $("statTotal").textContent = total;
+  $("statDue").textContent = due;
+  $("statDueCard").classList.toggle("warn", due > 0);
+  $("statHealthy").textContent = total ? Math.round(healthy / total * 100) + "%" : "—";
+  $("heroText").textContent = ps.length
+    ? `Anda memiliki ${ps.length} kebun dengan ${total} tanaman. ${due ? due + " jadwal perlu dikerjakan." : "Semua jadwal aman."}`
+    : "Mulai dengan menambahkan kebun pertama Anda.";
+
+  // Harus dikerjakan
+  const dueItems = [];
+  ps.forEach(p => p.schedules.filter(s => s.days_left <= 0).forEach(s => dueItems.push({ p, s })));
+  $("dueList").innerHTML = dueItems.length
+    ? dueItems.map(({ p, s }) => `
+        <div class="row">
+          <div><div class="t">${esc(s.name)}</div><div class="s">${esc(p.name)} · ${esc(s.category)} · ${esc(s.note || "")}</div></div>
+          <div class="acts">${s.overdue ? `<span class="pill late">Terlambat ${-s.days_left} hari</span>` : `<span class="pill due">Hari ini</span>`}
+          <button class="sm" data-done="${esc(s.id)}">✓ Selesai</button></div>
+        </div>`).join("")
+    : `<div class="empty"><div class="e">✅</div>Tidak ada pekerjaan yang tertunda.</div>`;
+
+  // Fase kebun terpilih
+  const p = current();
+  $("phaseSub").textContent = p ? `${p.name} · ${p.age_hst} HST` : "Pilih kebun untuk melihat fase";
+  $("phaseBox").innerHTML = p ? phaseCard(p) : `<div class="empty">Belum ada kebun dipilih.</div>`;
+
+  // Grafik kesehatan
+  const pts = (p?.observations || []).slice(0, 8).reverse();
+  $("chartBox").innerHTML = pts.length
+    ? `<div class="bars">${pts.map(o => {
+        const pct = o.total ? Math.round(o.healthy / o.total * 100) : 0;
+        return `<div class="b"><div class="val">${pct}%</div><div class="col" style="height:${Math.max(pct, 4)}%"></div><div class="lbl">${esc(o.observed_on.slice(5))}</div></div>`;
+      }).join("")}</div>`
+    : `<div class="empty"><div class="e">📈</div>Belum ada pengamatan. Catat kondisi tanaman di menu Catatan.</div>`;
+
+  // Aktivitas terbaru
+  const logs = ps.flatMap(pl => pl.logs.map(l => ({ ...l, plant: pl.name })))
+    .sort((a, b) => (b.log_date + (b.created_at || "")).localeCompare(a.log_date + (a.created_at || "")))
+    .slice(0, 6);
+  $("recentLogs").innerHTML = logs.length
+    ? logs.map(l => `<div class="row"><div><div class="t">${esc(l.title)}</div><div class="s">${esc(l.plant)} · ${esc(l.log_date)} · ${esc(l.category)}</div></div></div>`).join("")
+    : `<div class="empty"><div class="e">📝</div>Belum ada aktivitas.</div>`;
+}
+function phaseCard(p) {
+  const cur = phaseOf(p.age_hst);
+  const fases = window._fase || [];
+  if (!fases.length) return `<div class="empty">Memuat panduan fase…</div>`;
+  const f = fases.find(x => x.id === cur);
+  if (!f) return "";
+  return `
+    <div class="phase current" style="padding:14px">
+      <span class="pill ok" style="margin-bottom:8px">Fase saat ini</span>
+      <h3>${esc(f.nama)}</h3>
+      <div class="range">${esc(f.rentang)}</div>
+      <dl>
+        <div><dt>Fokus</dt><dd>${esc(f.fokus)}</dd></div>
+        <div><dt>Nutrisi utama</dt><dd>${esc(f.nutrisi)}</dd></div>
+        <div><dt>Waspada hama & penyakit</dt><dd>${f.waspada.map(esc).join(", ")}</dd></div>
+      </dl>
+    </div>`;
+}
+function renderKebun() {
+  const ps = data.plants;
+  $("plants").innerHTML = ps.length
+    ? ps.map(p => {
+        const pct = p.total ? Math.round(p.healthy / p.total * 100) : 0;
+        return `<article class="plant ${p.id === selected ? "active" : ""}" data-id="${esc(p.id)}">
+          <span class="pill gray age">${p.age_hst} HST</span>
+          <h4>${esc(p.name)}</h4>
+          <div class="meta">${esc(p.crop_type)} · ${esc(p.location || "Lokasi belum diisi")}</div>
+          <div class="bar"><i style="width:${pct}%"></i></div>
+          <div class="meta">${p.healthy}/${p.total} tanaman sehat (${pct}%)</div>
+          ${p.due_count ? `<span class="pill due" style="margin-top:8px">${p.due_count} jadwal perlu aksi</span>` : `<span class="pill ok" style="margin-top:8px">Jadwal aman</span>`}
+        </article>`;
+      }).join("")
+    : `<div class="empty" style="grid-column:1/-1"><div class="e">🌱</div>Belum ada kebun. Tambahkan kebun pertama Anda.</div>`;
+  document.querySelectorAll("[data-id]").forEach(el => el.onclick = () => { selected = el.dataset.id; render(); });
+
+  const p = current();
+  if (!p) { $("plantDetail").innerHTML = ""; return; }
+  const pct = p.total ? Math.round(p.healthy / p.total * 100) : 0;
+  $("plantDetail").innerHTML = `
+    <div class="grid g-2">
+      <section class="card">
+        <div class="card-h">
+          <div><h3>${esc(p.name)}</h3><p>${esc(p.crop_type)} · ditanam ${esc(p.planted_on)} (${p.age_hst} HST)</p></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="ghost sm" id="editPlantBtn">✏️ Ubah</button>
+            <button class="danger sm" id="delPlantBtn">Hapus</button>
+          </div>
+        </div>
+        <div class="detail">
+          <p class="muted small">Lokasi: ${esc(p.location || "—")} · Luas: ${p.area_m2 ? esc(p.area_m2) + " m²" : "—"}</p>
+          <p class="muted small">Catatan: ${esc(p.notes || "—")}</p>
+        </div>
+        <div style="margin-top:14px" class="bar"><i style="width:${pct}%"></i></div>
+        <p class="small muted" style="margin:6px 0 0">${p.healthy} dari ${p.total} tanaman sehat (${pct}%)</p>
+      </section>
+      <section class="card">
+        <div class="card-h"><div><h3>Fase tanam</h3><p>Panduan untuk umur ${p.age_hst} HST</p></div></div>
+        ${phaseCard(p)}
+      </section>
+    </div>`;
+  $("editPlantBtn").onclick = () => plantModal(p);
+  $("delPlantBtn").onclick = async () => {
+    if (!confirm(`Hapus kebun "${p.name}" beserta jadwal dan catatannya?`)) return;
+    try { await api("/api/plants/" + p.id, { method: "DELETE" }); selected = null; await load(); toast("Kebun dihapus."); }
+    catch (e) { toast(e.message); }
+  };
+}
+function renderJadwal() {
+  const p = current();
+  if (!p) { $("scheduleList").innerHTML = `<div class="empty"><div class="e">📅</div>Pilih atau tambahkan kebun terlebih dahulu.</div>`; return; }
+  $("scheduleList").innerHTML = p.schedules.length
+    ? p.schedules.map(s => {
+        const st = s.days_left < 0 ? `<span class="pill late">Terlambat ${-s.days_left} hari</span>`
+                 : s.days_left === 0 ? `<span class="pill due">Hari ini</span>`
+                 : `<span class="pill ok">${s.days_left} hari lagi</span>`;
+        return `<div class="row">
+          <div><div class="t">${esc(s.name)}</div><div class="s">${esc(s.category)} · setiap ${s.every_days} hari · terakhir ${esc(s.last_done)}${s.note ? " · " + esc(s.note) : ""}</div></div>
+          <div class="acts">${st}<button class="sm" data-done="${esc(s.id)}">✓ Selesai</button><button class="danger sm" data-del="${esc(s.id)}">Hapus</button></div>
+        </div>`;
+      }).join("")
+    : `<div class="empty"><div class="e">📅</div>Belum ada jadwal untuk kebun ini.</div>`;
+}
+function renderCatatan() {
+  const p = current();
+  $("logsFull").innerHTML = p && p.logs.length
+    ? p.logs.map(l => `<div class="row"><div><div class="t">${esc(l.title)}</div><div class="s">${esc(l.log_date)} · ${esc(l.category)}</div><div style="margin-top:4px">${esc(l.text)}</div></div></div>`).join("")
+    : `<div class="empty"><div class="e">📝</div>Belum ada catatan.</div>`;
+  $("obsFull").innerHTML = p && p.observations.length
+    ? p.observations.map(o => `<div class="row"><div><div class="t">${esc(o.observed_on)}</div><div class="s">Sehat ${o.healthy}/${o.total}${o.height_cm ? " · Tinggi " + esc(o.height_cm) + " cm" : ""}${o.flowering ? " · Berbunga" : ""}${o.fruiting ? " · Berbuah" : ""}</div>${o.notes ? `<div style="margin-top:4px">${esc(o.notes)}</div>` : ""}</div></div>`).join("")
+    : `<div class="empty"><div class="e">📈</div>Belum ada pengamatan.</div>`;
+}
+function renderLaporan() {
+  const ps = data.plants;
+  const total = ps.reduce((a, p) => a + p.total, 0);
+  const healthy = ps.reduce((a, p) => a + p.healthy, 0);
+  const schedules = ps.reduce((a, p) => a + p.schedules.length, 0);
+  const logs = ps.reduce((a, p) => a + p.logs.length, 0);
+  $("reportSummary").innerHTML = `
+    <div class="row"><span class="t">Jumlah kebun</span><b>${ps.length}</b></div>
+    <div class="row"><span class="t">Total tanaman</span><b>${total}</b></div>
+    <div class="row"><span class="t">Tanaman sehat</span><b>${healthy}</b></div>
+    <div class="row"><span class="t">Jadwal aktif</span><b>${schedules}</b></div>
+    <div class="row"><span class="t">Catatan kegiatan</span><b>${logs}</b></div>`;
+}
+async function renderFase() {
+  if (!window._fase) {
+    try { window._fase = (await publicApi("/api/catalog/fase")).fase; }
+    catch (e) { $("faseGrid").innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
+    renderDashboard(); renderKebun();
+  }
+  const cur = current() ? phaseOf(current().age_hst) : null;
+  $("faseGrid").innerHTML = window._fase.map((f, i) => `
+    <article class="phase ${f.id === cur ? "current" : ""}">
+      <div class="num">${i + 1}</div>
+      ${f.id === cur ? `<span class="pill ok" style="margin-bottom:8px">Fase kebun terpilih</span>` : ""}
+      <h3>${esc(f.nama)}</h3>
+      <div class="range">${esc(f.rentang)}</div>
+      <dl>
+        <div><dt>Fokus</dt><dd>${esc(f.fokus)}</dd></div>
+        <div><dt>Nutrisi utama</dt><dd>${esc(f.nutrisi)}</dd></div>
+        <div><dt>Waspada</dt><dd>${f.waspada.map(esc).join(", ")}</dd></div>
+      </dl>
+    </article>`).join("");
+}
+
+/* ================= Katalog ================= */
+let catState = { kategori: "", q: "" };
+async function loadKategori() {
+  if (kategoriCache) return kategoriCache;
+  kategoriCache = (await publicApi("/api/catalog/kategori")).kategori;
+  return kategoriCache;
+}
+async function renderKatalog() {
+  try {
+    const kats = await loadKategori();
+    $("catChips").innerHTML = [{ id: "", nama: "Semua", ikon: "📦" }, ...kats].map(k =>
+      `<button class="chip ${catState.kategori === k.id ? "active" : ""}" data-kat="${esc(k.id)}">${k.ikon} ${esc(k.nama)}</button>`).join("");
+    document.querySelectorAll("[data-kat]").forEach(b => b.onclick = () => { catState.kategori = b.dataset.kat; renderKatalog(); });
+    const qs = new URLSearchParams();
+    if (catState.kategori) qs.set("kategori", catState.kategori);
+    if (catState.q) qs.set("q", catState.q);
+    const res = await publicApi("/api/catalog?" + qs.toString());
+    const kmap = Object.fromEntries(kats.map(k => [k.id, k]));
+    $("catGrid").innerHTML = res.items.length
+      ? res.items.map(i => `
+        <article class="card product" data-item="${esc(i.id)}">
+          <div class="top">
+            <div class="emoji">${kmap[i.kategori]?.ikon || "🧪"}</div>
+            <span class="tag">${esc(kmap[i.kategori]?.nama || "")}</span>
+          </div>
+          <h4>${esc(i.nama)}</h4>
+          <p>${esc(i.kegunaan)}</p>
+          <div class="tags">${i.bahan_aktif.slice(0, 3).map(b => `<span class="tag">${esc(b)}</span>`).join("")}</div>
+          ${i.sasaran ? `<div class="tags">${i.sasaran.slice(0, 3).map(s => `<span class="tag hot">🎯 ${esc(s)}</span>`).join("")}</div>` : ""}
+        </article>`).join("")
+      : `<div class="empty" style="grid-column:1/-1"><div class="e">🔎</div>Tidak ada produk yang cocok. Coba kata kunci lain.</div>`;
+    document.querySelectorAll("[data-item]").forEach(el => el.onclick = () => showItem(el.dataset.item, res.items, kmap));
+  } catch (e) { $("catGrid").innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
+}
+function showItem(id, items, kmap) {
+  const i = items.find(x => x.id === id);
+  if (!i) return;
+  $("modalTitle").textContent = i.nama;
+  $("modalBody").innerHTML = `
+    <div class="detail">
+      <span class="tag">${esc(kmap[i.kategori]?.nama || "")}</span>
+      <h4>Kegunaan</h4><p>${esc(i.kegunaan)}</p>
+      <h4>Bahan aktif / kandungan</h4><p>${i.bahan_aktif.map(esc).join(", ")}</p>
+      ${i.sasaran ? `<h4>Sasaran hama atau penyakit</h4><p>${i.sasaran.map(esc).join(", ")}</p>` : ""}
+      <h4>Fase yang disarankan</h4><p>${i.fase.map(esc).join(", ")}</p>
+      <div class="warning-note">⚠️ <b>Catatan keamanan:</b> ${esc(i.catatan)} Dosis, cara aplikasi, dan masa henti semprot (PHI) wajib mengikuti label produk. Pakai alat pelindung diri saat menyemprot.</div>
+    </div>`;
+  $("saveModal").hidden = true;
+  $("cancelModal").textContent = "Tutup";
+  $("modal").classList.add("show");
+  modalAction = null;
+}
+
+/* ================= Modal umum ================= */
+function openModal(title, body, action, saveLabel = "Simpan") {
+  $("modalTitle").textContent = title;
+  $("modalBody").innerHTML = body;
+  $("saveModal").hidden = false;
+  $("saveModal").textContent = saveLabel;
+  $("cancelModal").textContent = "Batal";
+  $("modal").classList.add("show");
+  modalAction = action;
+}
+function closeModal() { $("modal").classList.remove("show"); modalAction = null; }
+$("cancelModal").onclick = closeModal;
+$("modal").onclick = e => { if (e.target === $("modal")) closeModal(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+$("saveModal").onclick = async () => {
+  try { if (modalAction) await modalAction(); }
+  catch (e) { toast(e.message); }
+};
+
+function plantModal(p = null) {
+  const v = k => p ? esc(p[k] ?? "") : "";
+  openModal(p ? "Ubah kebun" : "Tambah kebun", `
+    <div class="formgrid">
+      <div class="field"><label>Nama kebun</label><input id="n" required placeholder="Kebun Blok A" value="${v("name")}"></div>
+      <div class="field"><label>Jenis tanaman</label><input id="c" value="${p ? v("crop_type") : "Cabai Rawit Merah"}"></div>
+      <div class="field"><label>Tanggal tanam</label><input id="d" type="date" value="${p ? esc(p.planted_on) : todayISO()}"></div>
+      <div class="field"><label>Lokasi</label><input id="l" value="${v("location")}"></div>
+      <div class="field"><label>Luas (m²)</label><input id="a" type="number" min="0" value="${p?.area_m2 ?? ""}"></div>
+      <div class="field"><label>Total tanaman</label><input id="t" type="number" min="0" value="${p?.total ?? 0}"></div>
+      <div class="field"><label>Tanaman sehat</label><input id="h" type="number" min="0" value="${p?.healthy ?? 0}"></div>
+      <div class="field full"><label>Catatan</label><textarea id="nt">${p ? esc(p.notes || "") : ""}</textarea></div>
+    </div>`, async () => {
+    const body = {
+      name: $("n").value.trim(), crop_type: $("c").value.trim(), planted_on: $("d").value,
+      location: $("l").value.trim(), area_m2: $("a").value ? Number($("a").value) : null,
+      total: Number($("t").value || 0), healthy: Number($("h").value || 0), notes: $("nt").value.trim()
+    };
+    if (!body.name) throw Error("Nama kebun wajib diisi.");
+    if (body.healthy > body.total) throw Error("Jumlah sehat tidak boleh melebihi total tanaman.");
+    if (p) { await api("/api/plants/" + p.id, { method: "PATCH", body: JSON.stringify(body) }); }
+    else {
+      const r = await api("/api/plants", { method: "POST", body: JSON.stringify(body) });
+      selected = r.plant.id;
+    }
+    closeModal(); await load(); toast(p ? "Kebun diperbarui." : "Kebun berhasil ditambahkan.");
+  });
+}
+function scheduleModal() {
+  const p = current();
+  if (!p) return toast("Pilih kebun terlebih dahulu.");
+  openModal("Tambah jadwal", `
+    <div class="formgrid">
+      <div class="field full"><label>Nama kegiatan</label><input id="sn" placeholder="Contoh: Kocor pupuk NPK"></div>
+      <div class="field"><label>Kategori</label><select id="sc">
+        <option value="pemupukan">Pemupukan</option><option value="penyemprotan">Penyemprotan</option>
+        <option value="penyiraman">Penyiraman</option><option value="penyiangan">Penyiangan</option>
+        <option value="pencegahan">Pencegahan hama & penyakit</option><option value="lainnya">Lainnya</option></select></div>
+      <div class="field"><label>Ulang setiap (hari)</label><input id="se" type="number" min="1" max="365" value="7"></div>
+      <div class="field full"><label>Catatan</label><textarea id="snote" placeholder="Contoh: pagi hari, semprot bawah daun"></textarea></div>
+    </div>`, async () => {
+    const name = $("sn").value.trim();
+    if (!name) throw Error("Nama kegiatan wajib diisi.");
+    await api("/api/plants/" + p.id + "/schedules", { method: "POST", body: JSON.stringify({ name, category: $("sc").value, note: $("snote").value.trim(), every_days: Number($("se").value) }) });
+    closeModal(); await load(); toast("Jadwal disimpan.");
+  });
+}
+function logModal() {
+  const p = current();
+  if (!p) return toast("Pilih kebun terlebih dahulu.");
+  openModal("Catat kegiatan", `
+    <div class="formgrid">
+      <div class="field"><label>Kategori</label><select id="lc">
+        <option value="pemupukan">Pemupukan</option><option value="penyemprotan">Penyemprotan</option>
+        <option value="hama-penyakit">Hama & penyakit</option><option value="panen">Panen</option><option value="catatan">Catatan umum</option></select></div>
+      <div class="field"><label>Tanggal</label><input id="ld" type="date" value="${todayISO()}"></div>
+      <div class="field full"><label>Judul</label><input id="lt" value="Catatan kebun"></div>
+      <div class="field full"><label>Detail kegiatan</label><textarea id="lx" placeholder="Apa yang dilakukan dan hasilnya"></textarea></div>
+    </div>`, async () => {
+    const text = $("lx").value.trim();
+    if (!text) throw Error("Detail kegiatan wajib diisi.");
+    await api("/api/plants/" + p.id + "/logs", { method: "POST", body: JSON.stringify({ category: $("lc").value, title: $("lt").value.trim() || "Catatan kebun", text, log_date: $("ld").value }) });
+    closeModal(); await load(); toast("Catatan disimpan.");
+  });
+}
+function obsModal() {
+  const p = current();
+  if (!p) return toast("Pilih kebun terlebih dahulu.");
+  openModal("Pantau pertumbuhan", `
+    <div class="formgrid">
+      <div class="field"><label>Tanaman sehat</label><input id="oh" type="number" min="0" value="${p.healthy}"></div>
+      <div class="field"><label>Total tanaman</label><input id="ot" type="number" min="0" value="${p.total}"></div>
+      <div class="field"><label>Tinggi rata-rata (cm)</label><input id="ohc" type="number" min="0" step=".1"></div>
+      <div class="field"><label>Tanggal</label><input id="od" type="date" value="${todayISO()}"></div>
+      <div class="field"><label><input id="of" type="checkbox" style="width:auto"> Sudah berbunga</label></div>
+      <div class="field"><label><input id="or" type="checkbox" style="width:auto"> Sudah berbuah</label></div>
+      <div class="field full"><label>Catatan</label><textarea id="on" placeholder="Contoh: daun bawah mulai kuning"></textarea></div>
+    </div>`, async () => {
+    const h = Number($("oh").value), t = Number($("ot").value);
+    if (h > t) throw Error("Jumlah sehat tidak boleh melebihi total.");
+    await api("/api/plants/" + p.id + "/observations", { method: "POST", body: JSON.stringify({ healthy: h, total: t, height_cm: $("ohc").value ? Number($("ohc").value) : null, observed_on: $("od").value, flowering: $("of").checked, fruiting: $("or").checked, notes: $("on").value.trim() }) });
+    closeModal(); await load(); toast("Pengamatan tersimpan.");
+  });
+}
+
+/* ================= Navigasi ================= */
+function setTab(tab, scroll = true) {
+  currentTab = tab;
+  document.querySelectorAll(".tab").forEach(s => s.classList.add("hidden"));
+  $("tab-" + tab).classList.remove("hidden");
+  document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  $("pageTitle").textContent = TITLES[tab][0];
+  $("pageSub").textContent = TITLES[tab][1];
+  const primary = $("primaryAction");
+  const actions = {
+    dashboard: ["＋ Tambah kebun", plantModal], kebun: ["＋ Tambah kebun", plantModal],
+    jadwal: ["＋ Tambah jadwal", scheduleModal], katalog: null, fase: null,
+    catatan: ["＋ Catat kegiatan", logModal], laporan: null
+  };
+  const a = actions[tab];
+  primary.classList.toggle("hidden", !a);
+  if (a) { primary.textContent = a[0]; primary.onclick = () => a[1](); }
+  if (tab === "katalog") renderKatalog();
+  if (tab === "fase") renderFase();
+  if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
+$("plantPicker").onchange = e => { selected = e.target.value; render(); };
+$("catSearch").oninput = e => { catState.q = e.target.value.trim(); clearTimeout(window._sT); window._sT = setTimeout(renderKatalog, 250); };
+$("addScheduleBtn").onclick = scheduleModal;
+$("addLogBtn").onclick = logModal;
+$("addObsBtn").onclick = obsModal;
+$("reportBtn").onclick = downloadReport;
+
+document.addEventListener("click", async e => {
+  const done = e.target.closest("[data-done]");
+  if (done) {
+    try { await api("/api/schedules/" + done.dataset.done + "/done", { method: "POST" }); await load(); toast("Jadwal ditandai selesai."); }
+    catch (err) { toast(err.message); }
+    return;
+  }
+  const del = e.target.closest("[data-del]");
+  if (del && confirm("Hapus jadwal ini?")) {
+    try { await api("/api/schedules/" + del.dataset.del, { method: "DELETE" }); await load(); }
+    catch (err) { toast(err.message); }
+  }
+});
+
+async function downloadReport() {
+  try {
+    const d = await api("/api/export");
+    const a = document.createElement("a");
+    const url = URL.createObjectURL(new Blob([JSON.stringify(d, null, 2)], { type: "application/json" }));
+    a.href = url; a.download = "laporan-monitor-palawija.json"; a.click();
+    URL.revokeObjectURL(url);
+    toast("Laporan berhasil dibuat.");
+  } catch (e) { toast(e.message); }
+}
+$("logoutBtn").onclick = async () => {
+  try { await auth.signOut(); } finally { session = null; showAuth(); }
+};
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("/static/sw.js").catch(() => {});
+start();
+</script>
+</body>
+</html>

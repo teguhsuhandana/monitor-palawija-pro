@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "app.vercel.monitor_palawija_pro.twa",
+    "sha256_cert_fingerprints": ["DF:E2:7E:5D:87:C7:A8:E5:2F:AE:18:29:A5:B9:97:6D:4F:0B:FD:08:85:BD:9F:FC:5C:AC:F6:D2:81:3C:16:53"]
+  }
+}]

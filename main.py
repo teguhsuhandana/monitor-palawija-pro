@@ -672,3 +672,7 @@ def rebuild_timeline(plant_id: str, user=Depends(current_user), conn=Depends(db)
     Kegiatan yang sudah selesai, dilewati, atau buatan sendiri tidak diubah."""
     plant = owned_plant(conn, plant_id, user["id"])
     return {"ok": True, "ditambahkan": rebuild_pending_timeline(conn, plant, user["id"])}
+
+@app.get("/.well-known/assetlinks.json", include_in_schema=False)
+def assetlinks():
+    return FileResponse("static/.well-known/assetlinks.json", media_type="application/json")

@@ -348,7 +348,7 @@ def task_out(t, today):
 def generate_timeline_for(conn, plant, owner_id):
     """Menambahkan kegiatan protokol yang belum ada. Aman dijalankan berulang (tidak duplikat)."""
     added = 0
-    for st in build_timeline(plant["planted_on"]):
+    for st in build_timeline(plant["planted_on"], plant.get("crop_type", "")):
         row = conn.execute(
             """INSERT INTO palawija_tasks(plant_id,owner_id,sumber,kode,hst,jenis,kategori,nama,catatan,due_on)
                VALUES (%s,%s,'protokol',%s,%s,%s,%s,%s,%s,%s)

@@ -37,7 +37,7 @@ def test_tanggal_dihitung_dari_hst():
 def test_pupuk_npk_berkala_setiap_7_hari():
     tl = protocol.build_timeline(TANAM)
     npk = [t["hst"] for t in tl if t["kode"] == "npk-vegetatif"]
-    assert npk == [7, 14, 21, 28]
+    assert npk == [7, 14, 21, 28, 35, 42]  # jadwal NPK diperpanjang sampai 42 HST (keputusan desain)
 
 
 def test_pembenah_sebelum_tanam():

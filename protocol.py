@@ -231,7 +231,7 @@ def _buat_cabai(veg_akhir, gen_mulai, ca_mulai, panen_mulai, panen_akhir, interv
         out.append(c)
     return out
 
-PROTOKOL_RAWIT_SETAN = _buat_cabai(42, 45, 55, 90, 180, 5, "Panen cabai rawit setan/merah bertahap (mulai 90 HST, petik 5 hari sekali)", "Cabai rawit tipe frutescens (Ori/Kaliber/Dewata) berumur panjang; petik tangkai buah penuh saat merah cerah.")
+PROTOKOL_RAWIT_SETAN = _buat_cabai(42, 45, 55, 115, 160, 5, "Panen cabai rawit setan/merah bertahap (mulai 115 HST, petik 5 hari sekali)", "Cabai rawit tipe frutescens (Ori/Kaliber/Dewata) berumur panjang; petik tangkai buah penuh saat merah cerah.")
 PROTOKOL_RAWIT_HIJAU = _buat_cabai(35, 35, 45, 80, 150, 5, "Panen cabai rawit hijau/biasa bertahap (mulai 80 HST, petik 5 hari sekali)", "Dipetik saat buah hijau tua padat bernas sebelum berubah warna.")
 PROTOKOL_CABAI_KERITING = _buat_cabai(30, 30, 42, 75, 140, 4, "Panen cabai merah keriting (CMK) bertahap (mulai 75 HST, petik 4 hari sekali)", "Waspada antraknosa/patek saat tajuk rimbun; panen pagi hari.")
 PROTOKOL_CABAI_BESAR = _buat_cabai(28, 28, 38, 68, 125, 4, "Panen cabai merah/hijau besar (CMB) bertahap (mulai 68 HST, petik 4 hari sekali)", "Tipe genjah berbuah besar; jaga kecukupan Kalsium dan perangkap lalat buah.")

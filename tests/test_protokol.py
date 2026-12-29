@@ -16,8 +16,8 @@ TANAM = date(2026, 11, 23)
 KAT_VALID = {k["id"] for k in catalog.KATEGORI}
 
 PEMETAAN = [
-    ("Cabai Rawit Merah", "Cabai rawit"),
-    ("Cabai Merah Keriting (CMK)", "Cabai merah"),
+    ("Cabai Rawit Merah", "Cabai rawit setan / merah"),
+    ("Cabai Merah Keriting (CMK)", "Cabai merah keriting (CMK)"),
     ("Tomat", "Tomat"),
     ("Terong", "Terong"),
     ("Padi Sawah", "Padi"),
@@ -133,3 +133,10 @@ def test_cabai_punya_langkah_bersumber_bptp():
     for nama in ("PROTOKOL", "PROTOKOL_CABAI_MERAH"):
         kode = {st["kode"] for st in getattr(protocol, nama)}
         assert {"perangkap-kuning", "perangkap-lalat-buah", "trichoderma-tanam", "trichoderma-bunga"} <= kode, nama
+
+
+def test_rawit_setan_panen_sesuai_sumber_bptp():
+    """Rawit merah/setan memakai protokol khusus, panennya tetap 115–160 HST (BPTP Bengkulu, Kementan 2021)."""
+    panen = [st for st in protocol.PROTOKOL_RAWIT_SETAN if st["jenis"] == "panen"][0]
+    assert panen["hst_mulai"] == 115
+    assert panen["hst_selesai"] == 160

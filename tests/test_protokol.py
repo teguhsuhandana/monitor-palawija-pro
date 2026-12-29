@@ -126,3 +126,10 @@ def test_cabai_merah_panen_70_90_hst():
     assert panen["hst_selesai"] <= 100
     kode = {t["kode"] for t in protocol.build_timeline(TANAM, "Cabai Merah Keriting (CMK)")}
     assert "panen" in kode and "npk-vegetatif" in kode
+
+
+def test_cabai_punya_langkah_bersumber_bptp():
+    """Langkah yang bersumber dari BPTP Bengkulu (Kementan) 2021 harus ada di kedua protokol cabai."""
+    for nama in ("PROTOKOL", "PROTOKOL_CABAI_MERAH"):
+        kode = {st["kode"] for st in getattr(protocol, nama)}
+        assert {"perangkap-kuning", "perangkap-lalat-buah", "trichoderma-tanam", "trichoderma-bunga"} <= kode, nama

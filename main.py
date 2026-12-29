@@ -16,6 +16,7 @@ from psycopg.rows import dict_row
 from pydantic import BaseModel, Field
 
 from protocol import build_timeline, PROBLEMS, PROBLEM_BY_KODE
+from leaf_ai import ai_enabled, build_request, call_gemini, parse_result
 from catalog import ITEMS as CATALOG_ITEMS, KATEGORI as CATALOG_KATEGORI
 
 BASE = __import__("pathlib").Path(__file__).parent
@@ -523,3 +524,32 @@ def delete_task(task_id: str, user=Depends(current_user), conn=Depends(db)):
 def add_missing_protocol(plant_id: str, user=Depends(current_user), conn=Depends(db)):
     plant = owned_plant(conn, plant_id, user["id"])
     return {"ok": True, "ditambahkan": generate_timeline_for(conn, plant, user["id"])}
+
+
+# ============================================================
+# Analisis foto daun dengan AI (aktif jika GEMINI_API_KEY diisi)
+# ============================================================
+class LeafIn(BaseModel):
+    image_base64: str = Field(min_length=100, max_length=2_000_000)
+    mime_type: Literal["image/jpeg", "image/png", "image/webp"] = "image/jpeg"
+
+
+@app.post("/api/plants/{plant_id}/leaf-check")
+def leaf_check(plant_id: str, body: LeafIn, user=Depends(current_user), conn=Depends(db)):
+    if not ai_enabled():
+        raise HTTPException(503, "Fitur analisis foto belum diaktifkan. Pemilik aplikasi perlu mengisi GEMINI_API_KEY di Vercel.")
+    owned_plant(conn, plant_id, user["id"])
+    try:
+        raw = call_gemini(build_request(body.image_base64, body.mime_type))
+    except Exception as exc:
+        logger.exception("Gemini request failed (exception_type=%s)", type(exc).__name__)
+        raise HTTPException(502, "Layanan analisis foto tidak merespons. Coba lagi beberapa saat lagi.") from exc
+    try:
+        result = parse_result(raw)
+    except ValueError as exc:
+        raise HTTPException(502, "Hasil analisis tidak dapat dibaca. Coba foto yang lebih jelas dan dekat.") from exc
+    top = result["kemungkinan"][0]["keyakinan"] if result["kemungkinan"] else None
+    conn.execute(
+        "INSERT INTO palawija_leaf_checks(plant_id,owner_id,result,confidence) VALUES (%s,%s,%s,%s)",
+        (plant_id, user["id"], json.dumps(result, ensure_ascii=False), top))
+    return {"ok": True, "hasil": result}

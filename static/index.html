@@ -348,6 +348,20 @@ label{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.2px}
 
       <!-- HAMA -->
       <section id="tab-hama" class="tab hidden">
+        <section class="card" style="margin-bottom:14px">
+          <div class="card-h"><div><h3>Foto daun (AI)</h3><p>Ambil foto daun yang mencurigakan. Hasilnya estimasi untuk membantu keputusan.</p></div></div>
+          <div class="grid g-2">
+            <div>
+              <label style="display:block;border:2px dashed #b9d6bf;border-radius:14px;padding:18px;text-align:center;cursor:pointer;color:var(--muted)">
+                📷 Ambil foto atau pilih dari galeri
+                <input id="leafFile" type="file" accept="image/*" capture="environment" style="display:none">
+              </label>
+              <img id="leafPreview" alt="" style="width:100%;border-radius:12px;margin-top:10px;display:none">
+              <button id="leafBtn" style="width:100%;margin-top:10px">Analisis foto</button>
+            </div>
+            <div id="leafResult"><div class="empty">Hasil analisis akan tampil di sini.</div></div>
+          </div>
+        </section>
         <div class="grid g-2">
           <section class="card"><div class="card-h"><div><h3>Pilih masalah</h3><p>Hama, penyakit, atau gulma yang Anda temukan</p></div></div><div id="problemList"></div></section>
           <section class="card" id="problemDetail"><div class="empty"><div class="e">🦠</div>Pilih masalah di sebelah kiri untuk melihat gejala dan produk yang cocok.</div></section>
@@ -1105,6 +1119,58 @@ async function showProblem(kode) {
   } catch (e) { $("problemDetail").innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
 }
 
+/* ================= Analisis foto daun (AI) ================= */
+async function compressImage(file, maxSide = 1024, quality = 0.82) {
+  const img = await new Promise((res, rej) => {
+    const i = new Image();
+    i.onload = () => res(i);
+    i.onerror = () => rej(Error("Foto tidak bisa dibaca. Coba foto lain."));
+    i.src = URL.createObjectURL(file);
+  });
+  const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+  const c = document.createElement("canvas");
+  c.width = Math.round(img.width * scale);
+  c.height = Math.round(img.height * scale);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", quality).split(",")[1];
+}
+function leafPreview() {
+  const f = $("leafFile").files[0];
+  if (!f) return;
+  const img = $("leafPreview");
+  img.src = URL.createObjectURL(f);
+  img.style.display = "block";
+}
+async function analyzeLeaf() {
+  const p = current();
+  if (!p) return toast("Pilih kebun terlebih dahulu.");
+  const file = $("leafFile").files[0];
+  if (!file) return toast("Ambil atau pilih foto daun dulu.");
+  $("leafResult").innerHTML = `<div class="empty">Menganalisis foto… (bisa 10–30 detik)</div>`;
+  try {
+    const b64 = await compressImage(file);
+    const r = await api("/api/plants/" + p.id + "/leaf-check", { method: "POST", body: JSON.stringify({ image_base64: b64, mime_type: "image/jpeg" }) });
+    renderLeafResult(r.hasil);
+  } catch (e) {
+    $("leafResult").innerHTML = `<div class="empty">${esc(e.message)}</div>`;
+  }
+}
+function renderLeafResult(h) {
+  const kondisi = { sehat: ["ok", "Tampak sehat"], dicurigai: ["late", "Ada yang dicurigai"], tidak_jelas: ["gray", "Belum jelas"] }[h.kondisi] || ["gray", "Belum jelas"];
+  $("leafResult").innerHTML = `
+    <div style="margin-bottom:8px"><span class="pill ${kondisi[0]}">${kondisi[1]}</span></div>
+    ${h.kemungkinan.length ? h.kemungkinan.map(k => `
+      <div class="row ${k.kode ? "problem" : ""}" ${k.kode ? `data-prob="${esc(k.kode)}"` : ""}>
+        <div><div class="t">${esc(k.nama || "Tidak teridentifikasi")}</div><div class="s">${esc(k.gejala_terlihat)}</div></div>
+        <span class="pill info">${Math.round(k.keyakinan * 100)}%</span>
+      </div>`).join("")
+      : `<div class="muted small">Tidak ada kemungkinan yang kuat dari foto ini.</div>`}
+    <h4 class="grp">Saran umum</h4><p>${esc(h.saran_umum)}</p>
+    ${h.perlu_ahli ? `<div class="warning-note">⚠️ Disarankan konsultasi dengan penyuluh pertanian.</div>` : ""}
+    <p class="small muted">${esc(h.disclaimer)}</p>
+    <p class="small muted">Ketuk masalah di atas untuk melihat produk yang cocok.</p>`;
+}
+
 /* ================= Navigasi ================= */
 function setTab(tab, scroll = true) {
   currentTab = tab;
@@ -1176,6 +1242,8 @@ $("logoutBtn").onclick = async () => {
   try { await auth.signOut(); } finally { session = null; showAuth(); }
 };
 
+$("leafFile").onchange = leafPreview;
+$("leafBtn").onclick = analyzeLeaf;
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/static/sw.js").catch(() => {});
 start();
 </script>

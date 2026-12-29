@@ -1006,6 +1006,7 @@ function plantModal(p = null) {
       <div class="field"><label>Tanaman sehat</label><input id="h" type="number" min="0" value="${p?.healthy ?? 0}"></div>
       <div class="field full"><label>Catatan</label><textarea id="nt">${p ? esc(p.notes || "") : ""}</textarea></div>
     </div>`, async () => {
+    let pesanSimpan = "Kebun berhasil diperbarui.";
     const body = {
       name: $("n").value.trim(), crop_type: $("c").value.trim(), planted_on: $("d").value,
       location: $("l").value.trim(), area_m2: $("a").value ? Number($("a").value) : null,
@@ -1017,8 +1018,11 @@ function plantModal(p = null) {
     else {
       const r = await api("/api/plants", { method: "POST", body: JSON.stringify(body) });
       selected = r.plant.id;
+      pesanSimpan = r.protokol && r.protokol !== "Umum"
+        ? `Kebun ditambahkan. Jadwal memakai panduan ${r.protokol}.`
+        : "Kebun ditambahkan. Jenis tanaman belum punya panduan khusus, jadi memakai panduan umum. Periksa jadwalnya.";
     }
-    closeModal(); await load(); toast(p ? "Kebun diperbarui." : "Kebun berhasil ditambahkan.");
+    closeModal(); await load(); toast(p ? "Kebun diperbarui." : pesanSimpan);
   });
 }
 function scheduleModal() {

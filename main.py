@@ -16,7 +16,8 @@ from jwt import PyJWKClient
 from psycopg.rows import dict_row
 from pydantic import BaseModel, Field
 
-from protocol import build_timeline, PROBLEMS, PROBLEM_BY_KODE
+from protocol import build_timeline, nama_protokol, PROBLEMS, PROBLEM_BY_KODE
+from psycopg import sql as pgsql
 from leaf_ai import GeminiError, ai_enabled, build_request, call_gemini, cek_koneksi, parse_result
 from push_reminders import build_message, send as push_send, vapid_ready
 from catalog import ITEMS as CATALOG_ITEMS, KATEGORI as CATALOG_KATEGORI
@@ -190,7 +191,7 @@ def create_plant(body: PlantIn, user=Depends(current_user), conn=Depends(db)):
         (user["id"], body.name.strip(), body.crop_type.strip(), body.planted_on, body.location.strip(),
          body.area_m2, body.healthy, body.total, body.notes.strip())).fetchone()
     generate_timeline_for(conn, row, user["id"])
-    return {"ok": True, "plant": row}
+    return {"ok": True, "plant": row, "protokol": nama_protokol(row["crop_type"])}
 
 
 @app.patch("/api/plants/{plant_id}")
@@ -203,7 +204,7 @@ def update_plant(plant_id: str, body: PlantIn, user=Depends(current_user), conn=
            healthy=%s,total=%s,notes=%s,updated_at=now() WHERE id=%s AND owner_id=%s RETURNING *""",
         (body.name.strip(), body.crop_type.strip(), body.planted_on, body.location.strip(), body.area_m2,
          body.healthy, body.total, body.notes.strip(), plant_id, user["id"])).fetchone()
-    if old["planted_on"] != body.planted_on:
+    if old["planted_on"] != body.planted_on or old["crop_type"] != body.crop_type.strip():
         rebuild_pending_timeline(conn, row, user["id"])
     return {"ok": True, "plant": row}
 
@@ -503,11 +504,10 @@ def update_task(task_id: str, body: TaskPatch, user=Depends(current_user), conn=
         raise HTTPException(422, "Tidak ada perubahan yang dikirim.")
     if "status" in fields:
         fields["done_on"] = local_today() if fields["status"] == "selesai" else None
-    sets = ", ".join(f"{k}=%s" for k in fields)
-    values = list(fields.values()) + [task_id, user["id"]]
-    row = conn.execute(
-        f"UPDATE palawija_tasks SET {sets}, updated_at=now() WHERE id=%s AND owner_id=%s RETURNING *",
-        values[:-2] + [task_id, user["id"]]).fetchone()
+    # Nama kolom disusun aman lewat psycopg.sql (bukan penyisipan teks biasa)
+    sets = pgsql.SQL(", ").join(pgsql.SQL("{} = %s").format(pgsql.Identifier(k)) for k in fields)
+    query = pgsql.SQL("UPDATE palawija_tasks SET {}, updated_at=now() WHERE id=%s AND owner_id=%s RETURNING *").format(sets)
+    row = conn.execute(query, [*fields.values(), task_id, user["id"]]).fetchone()
     if not row:
         raise HTTPException(404, "Kegiatan tidak ditemukan.")
     return {"ok": True, "task": task_out(row, local_today())}
@@ -541,6 +541,13 @@ def leaf_check(plant_id: str, body: LeafIn, user=Depends(current_user), conn=Dep
     if not ai_enabled():
         raise HTTPException(503, "Fitur analisis foto belum diaktifkan. Pemilik aplikasi perlu mengisi GEMINI_API_KEY di Vercel.")
     owned_plant(conn, plant_id, user["id"])
+    batas = int(os.getenv("LEAF_DAILY_LIMIT", "20"))
+    awal_hari = datetime.combine(local_today(), datetime.min.time()).replace(tzinfo=ZoneInfo("Asia/Jakarta"))
+    sudah = conn.execute(
+        "SELECT count(*) AS n FROM palawija_leaf_checks WHERE owner_id=%s AND checked_at >= %s",
+        (user["id"], awal_hari)).fetchone()["n"]
+    if sudah >= batas:
+        raise HTTPException(429, f"Batas analisis foto hari ini ({batas} kali) sudah tercapai. Coba lagi besok.")
     try:
         raw = call_gemini(build_request(body.image_base64, body.mime_type))
     except GeminiError as exc:

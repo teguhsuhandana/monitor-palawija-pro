@@ -80,12 +80,131 @@ PROBLEM_BY_KODE = {p["kode"]: p for p in PROBLEMS}
 
 PROTOKOL_KACANG = [{'kode': 'dasar-kacang', 'hst_mulai': 0, 'hst_selesai': 0, 'interval': 0, 'jenis': 'pemupukan', 'kategori': 'pupuk-vegetatif', 'nama': 'Pupuk dasar: NPK Phonska / SP-36 + KCl (Urea sedikit saja)', 'catatan': 'Kacang-kacangan mengikat Nitrogen sendiri lewat bintil akar.'}, {'kode': 'hama-kacang', 'hst_mulai': 14, 'hst_selesai': 56, 'interval': 14, 'jenis': 'pengamatan', 'kategori': 'insektisida', 'nama': 'Pantau ulat jengkal, penggerek polong, kepik hijau & karat daun', 'catatan': 'Semprot sore hari jika ditemukan ulat atau kepik penghisap polong.'}, {'kode': 'polong-kacang', 'hst_mulai': 35, 'hst_selesai': 35, 'interval': 0, 'jenis': 'pemupukan', 'kategori': 'pupuk-generatif', 'nama': 'Pupuk pengisian polong: KNO3 / MKP + Kalsium Boron', 'catatan': 'Mencegah polong hampa dan meningkatkan bobot biji.'}, {'kode': 'panen-kacang', 'hst_mulai': 65, 'hst_selesai': 90, 'interval': 10, 'jenis': 'panen', 'kategori': '', 'nama': 'Panen (65 HST kacang hijau / 85-90 HST kedelai & kacang tanah)', 'catatan': 'Cek 90% polong mengering kecoklatan.'}]
 PROTOKOL_UMBI = [{'kode': 'dasar-umbi', 'hst_mulai': -7, 'hst_selesai': -7, 'interval': 0, 'jenis': 'pembenah', 'kategori': 'pembenah-tanah', 'nama': 'Olah guludan dalam: dolomit & pupuk kandang matang', 'catatan': 'Tanah gembur penting agar umbi singkong/ubi jalar membesar optimal.'}, {'kode': 'pupuk-umbi-1', 'hst_mulai': 21, 'hst_selesai': 21, 'interval': 0, 'jenis': 'pemupukan', 'kategori': 'pupuk-vegetatif', 'nama': 'Pupuk susulan 1: NPK Phonska + Urea', 'catatan': 'Bersihkan gulma di sekitar guludan.'}, {'kode': 'pupuk-umbi-2', 'hst_mulai': 60, 'hst_selesai': 60, 'interval': 0, 'jenis': 'pemupukan', 'kategori': 'pupuk-generatif', 'nama': 'Pupuk pembesaran umbi: KCl / ZK tinggi + pembumbunan', 'catatan': 'Kalium tinggi memaksimalkan kadar pati dan bobot umbi.'}, {'kode': 'panen-umbi', 'hst_mulai': 120, 'hst_selesai': 270, 'interval': 30, 'jenis': 'panen', 'kategori': '', 'nama': 'Panen umbi (120 HST ubi jalar / 240-270 HST singkong)', 'catatan': 'Sesuaikan waktu panen dengan varietas yang ditanam.'}]
-def build_timeline(planted_on: date, crop_type: str = ''):
+PROTOKOL_PADI = [{'kode': 'olah-padi', 'hst_mulai': -7, 'hst_selesai': -7, 'interval': 0, 'jenis': 'pembenah', 'kategori': 'pembenah-tanah', 'nama': 'Olah tanah, dolomit & kompos sawah', 'catatan': 'Ratakan lumpur dan bersihkan gulma pematang.'}, {'kode': 'keong-padi', 'hst_mulai': 0, 'hst_selesai': 7, 'interval': 7, 'jenis': 'pencegahan', 'kategori': 'insektisida', 'nama': 'Kendalikan keong mas (air macak-macak)', 'catatan': 'Pasang saringan di pintu masuk air.'}, {'kode': 'pupuk-padi-1', 'hst_mulai': 7, 'hst_selesai': 7, 'interval': 0, 'jenis': 'pemupukan', 'kategori': 'pupuk-vegetatif', 'nama': 'Pupuk susulan 1: NPK Phonska + Urea + Zinc', 'catatan': 'Mendorong anakan dan cegah asem-aseman.'}, {'kode': 'gulma-padi', 'hst_mulai': 14, 'hst_selesai': 14, 'interval': 0, 'jenis': 'pencegahan', 'kategori': 'herbisida', 'nama': 'Kendalikan gulma sawah (herbisida selektif)', 'catatan': 'Kondisikan air macak-macak saat semprot.'}, {'kode': 'hama-padi-1', 'hst_mulai': 14, 'hst_selesai': 42, 'interval': 7, 'jenis': 'pengamatan', 'kategori': 'insektisida', 'nama': 'Pantau sundep, wereng & pelipat daun', 'catatan': 'Arahkan semprotan ke pangkal batang.'}, {'kode': 'pupuk-padi-2', 'hst_mulai': 25, 'hst_selesai': 25, 'interval': 0, 'jenis': 'pemupukan', 'kategori': 'pupuk-vegetatif', 'nama': 'Pupuk susulan 2: NPK + Urea secukupnya', 'catatan': 'Kurangi Urea jika cuaca sering hujan/mendung.'}, {'kode': 'pupuk-padi-3', 'hst_mulai': 45, 'hst_selesai': 45, 'interval': 0, 'jenis': 'pemupukan', 'kategori': 'pupuk-generatif', 'nama': 'Pupuk bunting: KCl / KNO3 + Silika', 'catatan': 'Memperkokoh batang dan pengisian malai.'}, {'kode': 'blas-padi', 'hst_mulai': 50, 'hst_selesai': 65, 'interval': 15, 'jenis': 'pencegahan', 'kategori': 'fungisida', 'nama': 'Fungisida cegah blas leher malai', 'catatan': 'Semprot menjelang malai keluar (bunting akhir).'}, {'kode': 'walang-padi', 'hst_mulai': 65, 'hst_selesai': 95, 'interval': 10, 'jenis': 'pengamatan', 'kategori': 'insektisida', 'nama': 'Pantau walang sangit, beluk & tikus sawah', 'catatan': 'Keringkan lahan 10-14 hari sebelum panen.'}, {'kode': 'panen-padi', 'hst_mulai': 105, 'hst_selesai': 115, 'interval': 10, 'jenis': 'panen', 'kategori': '', 'nama': 'Panen padi (90% gabah menguning)', 'catatan': 'Sesuaikan dengan umur varietas padi.'}]
+PROTOKOL_JAGUNG = [{'kode': 'benih-jagung', 'hst_mulai': 0, 'hst_selesai': 0, 'interval': 0, 'jenis': 'pencegahan', 'kategori': 'fungisida', 'nama': 'Perlakuan benih cegah penyakit bulai', 'catatan': 'Campur fungisida metalaksil/dimetomorf sebelum tanam.'}, {'kode': 'pupuk-jagung-1', 'hst_mulai': 7, 'hst_selesai': 7, 'interval': 0, 'jenis': 'pemupukan', 'kategori': 'pupuk-vegetatif', 'nama': 'Pupuk susulan 1: NPK Phonska + Urea', 'catatan': 'Tugal di samping tanaman lalu tutup tanah.'}, {'kode': 'faw-jagung', 'hst_mulai': 10, 'hst_selesai': 45, 'interval': 7, 'jenis': 'pengamatan', 'kategori': 'insektisida', 'nama': 'Pantau pucuk dari ulat FAW & bulai', 'catatan': 'Semprot langsung ke dalam corong pucuk daun.'}, {'kode': 'pupuk-jagung-2', 'hst_mulai': 28, 'hst_selesai': 28, 'interval': 0, 'jenis': 'pemupukan', 'kategori': 'pupuk-vegetatif', 'nama': 'Pupuk susulan 2 + pembumbunan batang', 'catatan': 'Timbun pangkal batang agar akar kokoh.'}, {'kode': 'pupuk-jagung-3', 'hst_mulai': 45, 'hst_selesai': 45, 'interval': 0, 'jenis': 'pemupukan', 'kategori': 'pupuk-generatif', 'nama': 'Pupuk fase berbunga: KCl / KNO3 + Boron', 'catatan': 'Membantu pengisian biji tongkol sampai ujung.'}, {'kode': 'panen-jagung', 'hst_mulai': 75, 'hst_selesai': 95, 'interval': 10, 'jenis': 'panen', 'kategori': '', 'nama': 'Panen jagung (75 HST manis / 95 HST pipil)', 'catatan': 'Cek kelobot mengering sebelum dipanen.'}]
+PROTOKOL_BAWANG = [{'kode': 'bedeng-bawang', 'hst_mulai': -7, 'hst_selesai': -7, 'interval': 0, 'jenis': 'pembenah', 'kategori': 'pembenah-tanah', 'nama': 'Olah bedengan: dolomit, kohe & Trichoderma', 'catatan': 'Pastikan saluran drainase dalam.'}, {'kode': 'pupuk-bawang-1', 'hst_mulai': 10, 'hst_selesai': 10, 'interval': 0, 'jenis': 'pemupukan', 'kategori': 'pupuk-vegetatif', 'nama': 'Pupuk susulan 1: NPK + ZA (anakan)', 'catatan': 'Siram bersih daun setelah tabur pupuk.'}, {'kode': 'hama-bawang', 'hst_mulai': 14, 'hst_selesai': 49, 'interval': 7, 'jenis': 'pengamatan', 'kategori': 'insektisida', 'nama': 'Pantau ulat bawang, grandong, trotol & moler', 'catatan': 'Semprot sore hari untuk ulat bawang.'}, {'kode': 'pupuk-bawang-2', 'hst_mulai': 25, 'hst_selesai': 25, 'interval': 0, 'jenis': 'pemupukan', 'kategori': 'pupuk-generatif', 'nama': 'Pupuk umbi: NPK + ZK / KNO3', 'catatan': 'Kurangi Nitrogen tinggi agar umbi padat.'}, {'kode': 'pupuk-bawang-3', 'hst_mulai': 40, 'hst_selesai': 40, 'interval': 0, 'jenis': 'pemupukan', 'kategori': 'pupuk-generatif', 'nama': 'Pembesaran umbi: MKP / ZK + Kalsium', 'catatan': 'Mencerahkan warna dan bobot umbi.'}, {'kode': 'panen-bawang', 'hst_mulai': 58, 'hst_selesai': 65, 'interval': 7, 'jenis': 'panen', 'kategori': '', 'nama': 'Panen bawang merah (60% leher rebah)', 'catatan': 'Lakukan penjemuran sebelum simpan.'}]
+PROTOKOL_MELON = [{'kode': 'dasar-melon', 'hst_mulai': -7, 'hst_selesai': -7, 'interval': 0, 'jenis': 'pembenah', 'kategori': 'pembenah-tanah', 'nama': 'Pupuk dasar bedengan: dolomit, kompos & SP-36', 'catatan': 'Pasang mulsa plastik hitam perak.'}, {'kode': 'kocor-melon-1', 'hst_mulai': 7, 'hst_selesai': 21, 'interval': 7, 'jenis': 'pemupukan', 'kategori': 'pupuk-vegetatif', 'nama': 'Kocor NPK 16-16-16 + asam humat', 'catatan': 'Pantau kumbang oteng-oteng di daun muda.'}, {'kode': 'polinasi-melon', 'hst_mulai': 25, 'hst_selesai': 32, 'interval': 7, 'jenis': 'pengamatan', 'kategori': 'fungisida', 'nama': 'Seleksi buah, polinasi & cegah embun bulu', 'catatan': 'Hindari semprot pagi saat bunga mekar.'}, {'kode': 'buah-melon', 'hst_mulai': 35, 'hst_selesai': 52, 'interval': 7, 'jenis': 'pemupukan', 'kategori': 'pupuk-generatif', 'nama': 'Kocor kalium tinggi (KNO3 / ZK) & Kalsium', 'catatan': 'Meningkatkan rasa manis dan cegah pecah buah.'}, {'kode': 'panen-melon', 'hst_mulai': 60, 'hst_selesai': 65, 'interval': 5, 'jenis': 'panen', 'kategori': '', 'nama': 'Panen semangka / melon / mentimun', 'catatan': 'Kurangi siram 5 hari sebelum panen.'}]
+PROTOKOL_TEBU = [{'kode': 'pupuk-tebu-1', 'hst_mulai': 14, 'hst_selesai': 14, 'interval': 0, 'jenis': 'pemupukan', 'kategori': 'pupuk-vegetatif', 'nama': 'Pupuk tebu 1: NPK Phonska + ZA + kontrol uret', 'catatan': 'Tutup pupuk dengan tanah di alur.'}, {'kode': 'pupuk-tebu-2', 'hst_mulai': 45, 'hst_selesai': 45, 'interval': 0, 'jenis': 'pemupukan', 'kategori': 'pupuk-vegetatif', 'nama': 'Pupuk tebu 2 + pembumbunan & penyiangan', 'catatan': 'Timbun pangkal rumpun agar kokoh.'}, {'kode': 'klentek-tebu', 'hst_mulai': 120, 'hst_selesai': 210, 'interval': 45, 'jenis': 'pengamatan', 'kategori': 'insektisida', 'nama': 'Klentek daun kering & pantau penggerek batang', 'catatan': 'Meningkatkan sirkulasi udara dan rendemen.'}, {'kode': 'panen-tebu', 'hst_mulai': 320, 'hst_selesai': 350, 'interval': 15, 'jenis': 'panen', 'kategori': '', 'nama': 'Tebang panen tebu masak', 'catatan': 'Tebang mepet pangkal tanah.'}]
+
+
+PROTOKOL_TOMAT = [
+    {"kode": "dasar-tomat", "hst_mulai": -7, "hst_selesai": -7, "interval": 0, "jenis": "pembenah",
+     "kategori": "pembenah-tanah", "nama": "Olah bedengan: dolomit/kapur (sesuai uji pH) & kompos matang",
+     "catatan": "Tomat butuh tanah gembur dan drainase baik. Pastikan saluran air berfungsi."},
+    {"kode": "pupuk-dasar-tomat", "hst_mulai": 0, "hst_selesai": 0, "interval": 0, "jenis": "pemupukan",
+     "kategori": "pupuk-vegetatif", "nama": "Pupuk dasar saat tanam: kompos + SP-36",
+     "catatan": "Campur ke lubang tanam. Pasang ajir atau turus saat tanam."},
+    {"kode": "npk-tomat", "hst_mulai": 7, "hst_selesai": 35, "interval": 7, "jenis": "pemupukan",
+     "kategori": "pupuk-vegetatif", "nama": "Kocor NPK 16-16-16 (vegetatif)",
+     "catatan": "Berikan di sekitar perakaran, pagi hari, saat tanah lembap."},
+    {"kode": "pantau-hama-tomat", "hst_mulai": 14, "hst_selesai": 70, "interval": 7, "jenis": "pengamatan",
+     "kategori": "", "nama": "Pantau kutu kebul, thrips, dan ulat grayak (bawah daun)",
+     "catatan": "Jika ditemukan, buka menu Hama & penyakit untuk rekomendasi produk."},
+    {"kode": "fungisida-tomat", "hst_mulai": 21, "hst_selesai": 70, "interval": 10, "jenis": "pencegahan",
+     "kategori": "fungisida", "nama": "Fungisida pencegahan bercak daun & busuk daun (ganti golongan)",
+     "catatan": "Rotasi bahan aktif. Semprot saat cuaca lembap dan berawan."},
+    {"kode": "bakterisida-tomat", "hst_mulai": 21, "hst_selesai": 70, "interval": 14, "jenis": "pencegahan",
+     "kategori": "bakterisida", "nama": "Bakterisida pencegahan layu bakteri (berselang dengan fungisida)",
+     "catatan": "Cabut dan musnahkan tanaman yang layu mendadak. Bakterisida hanya membantu pencegahan."},
+    {"kode": "pemangkasan-tomat", "hst_mulai": 21, "hst_selesai": 60, "interval": 7, "jenis": "lainnya",
+     "kategori": "", "nama": "Pangkas wiwilan (tunas air) & ikat ke ajir",
+     "catatan": "Sisakan 1–2 batang utama agar buah lebih besar dan sehat."},
+    {"kode": "peralihan-tomat", "hst_mulai": 35, "hst_selesai": 35, "interval": 0, "jenis": "pemupukan",
+     "kategori": "pupuk-generatif", "nama": "Peralihan: kurangi urea, mulai pupuk kalium (NPK 13-0-46 / KNO3)",
+     "catatan": "Saat bunga mulai muncul. Terlalu banyak Nitrogen membuat daun lebat tetapi buah sedikit."},
+    {"kode": "kalium-tomat", "hst_mulai": 40, "hst_selesai": 90, "interval": 7, "jenis": "pemupukan",
+     "kategori": "pupuk-generatif", "nama": "Kalium tinggi untuk pembentukan & kematangan buah (KNO3 / MKP)",
+     "catatan": "Ikuti label produk untuk dosis dan cara aplikasi."},
+    {"kode": "kalsium-tomat", "hst_mulai": 50, "hst_selesai": 90, "interval": 14, "jenis": "pemupukan",
+     "kategori": "pupuk-generatif", "nama": "Kalsium nitrat (cegah busuk ujung buah)",
+     "catatan": "Busuk ujung buah sering karena kekurangan kalsium saat penyiraman tidak teratur."},
+    {"kode": "panen-tomat", "hst_mulai": 70, "hst_selesai": 120, "interval": 7, "jenis": "panen",
+     "kategori": "", "nama": "Panen bertahap saat buah mulai memerah",
+     "catatan": "Panen setiap 2–3 hari. Estimasi panen bisa berbeda menurut varietas dan cuaca."},
+]
+
+PROTOKOL_TERONG = [
+    {"kode": "dasar-terong", "hst_mulai": -7, "hst_selesai": -7, "interval": 0, "jenis": "pembenah",
+     "kategori": "pembenah-tanah", "nama": "Olah bedengan: dolomit/kapur (sesuai uji pH) & kompos matang",
+     "catatan": "Terong menyukai tanah subur dengan drainase baik."},
+    {"kode": "pupuk-dasar-terong", "hst_mulai": 0, "hst_selesai": 0, "interval": 0, "jenis": "pemupukan",
+     "kategori": "pupuk-vegetatif", "nama": "Pupuk dasar saat tanam: kompos + SP-36",
+     "catatan": "Campur ke lubang tanam sebelum bibit ditanam."},
+    {"kode": "npk-terong", "hst_mulai": 7, "hst_selesai": 35, "interval": 7, "jenis": "pemupukan",
+     "kategori": "pupuk-vegetatif", "nama": "Kocor NPK 16-16-16 (vegetatif)",
+     "catatan": "Melingkar di sekitar perakaran, pagi hari."},
+    {"kode": "pantau-hama-terong", "hst_mulai": 14, "hst_selesai": 70, "interval": 7, "jenis": "pengamatan",
+     "kategori": "", "nama": "Pantau kutu daun, tungau, dan ulat buah (terong) di bawah daun dan pucuk",
+     "catatan": "Jika ditemukan, buka menu Hama & penyakit untuk rekomendasi produk."},
+    {"kode": "fungisida-terong", "hst_mulai": 21, "hst_selesai": 70, "interval": 10, "jenis": "pencegahan",
+     "kategori": "fungisida", "nama": "Fungisida pencegahan bercak daun & layu (ganti golongan)",
+     "catatan": "Rotasi bahan aktif agar tidak resisten."},
+    {"kode": "peralihan-terong", "hst_mulai": 40, "hst_selesai": 40, "interval": 0, "jenis": "pemupukan",
+     "kategori": "pupuk-generatif", "nama": "Peralihan: kurangi urea, mulai pupuk kalium (KNO3)",
+     "catatan": "Saat bunga dan buah mulai terbentuk."},
+    {"kode": "kalium-terong", "hst_mulai": 45, "hst_selesai": 90, "interval": 7, "jenis": "pemupukan",
+     "kategori": "pupuk-generatif", "nama": "Kalium tinggi untuk pengisian buah (NPK 13-0-46 / MKP)",
+     "catatan": "Ikuti label produk untuk dosis dan cara aplikasi."},
+    {"kode": "panen-terong", "hst_mulai": 70, "hst_selesai": 150, "interval": 5, "jenis": "panen",
+     "kategori": "", "nama": "Panen saat buah mengkilap dan ukuran sesuai varietas",
+     "catatan": "Panen lewat dari waktunya membuat buah keras dan berbiji banyak."},
+]
+
+PROTOKOL_UMUM = [
+    {"kode": "dasar-umum", "hst_mulai": 0, "hst_selesai": 0, "interval": 0, "jenis": "pemupukan",
+     "kategori": "pembenah-tanah", "nama": "Pupuk dasar saat tanam: kompos/pupuk kandang + SP-36",
+     "catatan": "Panduan umum. Sesuaikan dengan hasil uji tanah dan kebiasaan setempat."},
+    {"kode": "npk-umum", "hst_mulai": 7, "hst_selesai": 35, "interval": 7, "jenis": "pemupukan",
+     "kategori": "pupuk-vegetatif", "nama": "Pupuk NPK seimbang (vegetatif)",
+     "catatan": "Berikan di sekitar perakaran saat tanah lembap."},
+    {"kode": "pantau-hama-umum", "hst_mulai": 14, "hst_selesai": 60, "interval": 7, "jenis": "pengamatan",
+     "kategori": "", "nama": "Pantau hama dan penyakit di bawah daun dan pucuk",
+     "catatan": "Jika ditemukan, buka menu Hama & penyakit untuk rekomendasi produk."},
+    {"kode": "fungisida-umum", "hst_mulai": 21, "hst_selesai": 60, "interval": 14, "jenis": "pencegahan",
+     "kategori": "fungisida", "nama": "Fungisida pencegahan penyakit daun (ganti golongan)",
+     "catatan": "Rotasi bahan aktif agar tidak resisten."},
+    {"kode": "kalium-umum", "hst_mulai": 45, "hst_selesai": 75, "interval": 7, "jenis": "pemupukan",
+     "kategori": "pupuk-generatif", "nama": "Pupuk kalium untuk pembungaan dan pengisian hasil",
+     "catatan": "Ikuti label produk untuk dosis dan cara aplikasi."},
+    {"kode": "panen-umum", "hst_mulai": 75, "hst_selesai": 120, "interval": 10, "jenis": "panen",
+     "kategori": "", "nama": "Panen sesuai umur dan ciri kematangan varietas",
+     "catatan": "Panduan umum. Umur panen berbeda tiap jenis tanaman dan varietas."},
+]
+
+# Pemilih protokol. Urutan aturan penting: yang lebih spesifik ditaruh lebih dulu.
+ATURAN_PROTOKOL = [
+    (("padi",), "Padi", "PROTOKOL_PADI"),
+    (("jagung",), "Jagung", "PROTOKOL_JAGUNG"),
+    (("kedelai", "kacang"), "Kacang-kacangan", "PROTOKOL_KACANG"),
+    (("ubi", "singkong", "talas"), "Umbi-umbian", "PROTOKOL_UMBI"),
+    (("bawang",), "Bawang", "PROTOKOL_BAWANG"),
+    (("semangka", "melon", "timun", "gambas", "pare", "oyong"), "Labu-labuan", "PROTOKOL_MELON"),
+    (("tebu",), "Tebu", "PROTOKOL_TEBU"),
+    (("tomat",), "Tomat", "PROTOKOL_TOMAT"),
+    (("terong",), "Terong", "PROTOKOL_TERONG"),
+    (("cabai", "cabe"), "Cabai", "PROTOKOL"),
+]
+
+
+def pilih_protokol(crop_type: str):
+    """Mengembalikan (nama panduan, daftar langkah). Tanaman tak dikenal memakai panduan umum."""
+    n = (crop_type or "").lower()
+    for kata, nama, var in ATURAN_PROTOKOL:
+        if any(k in n for k in kata):
+            return nama, globals()[var]
+    return "Umum", PROTOKOL_UMUM
+
+
+def nama_protokol(crop_type: str) -> str:
+    return pilih_protokol(crop_type)[0]
+
+
+def build_timeline(planted_on: date, crop_type: str = "Cabai Rawit Merah"):
     """Mengubah protokol menjadi daftar kegiatan bertanggal. Tanpa duplikat."""
+    _, langkah_langkah = pilih_protokol(crop_type)
     hasil = []
     vistas = set()
-    n=(crop_type or '').lower(); p=PROTOKOL_PADI if 'padi' in n else PROTOKOL_KACANG if any(k in n for k in ('kedelai','kacang')) else PROTOKOL_UMBI if any(k in n for k in ('ubi','singkong','talas')) else PROTOKOL_JAGUNG if 'jagung' in n else PROTOKOL_KACANG if any(k in n for k in ('kedelai','kacang')) else PROTOKOL_UMBI if any(k in n for k in ('ubi','singkong','talas')) else PROTOKOL_BAWANG if 'bawang' in n else PROTOKOL_KACANG if any(k in n for k in ('kedelai','kacang')) else PROTOKOL_UMBI if any(k in n for k in ('ubi','singkong','talas')) else PROTOKOL_MELON if any(k in n for k in ('semangka','melon','timun')) else PROTOKOL_KACANG if any(k in n for k in ('kedelai','kacang')) else PROTOKOL_UMBI if any(k in n for k in ('ubi','singkong','talas')) else PROTOKOL_TEBU if 'tebu' in n else PROTOKOL_KACANG if any(k in n for k in ('kedelai','kacang')) else PROTOKOL_UMBI if any(k in n for k in ('ubi','singkong','talas')) else PROTOKOL
-    for langkah in p:
+    for langkah in langkah_langkah:
         if langkah["interval"] == 0:
             hst_list = [langkah["hst_mulai"]]
         else:
@@ -96,19 +215,10 @@ def build_timeline(planted_on: date, crop_type: str = ''):
                 continue
             vistas.add(kunci)
             hasil.append({
-                "kode": langkah["kode"],
-                "hst": hst,
+                "kode": langkah["kode"], "hst": hst,
                 "due_on": planted_on + timedelta(days=hst),
-                "jenis": langkah["jenis"],
-                "kategori": langkah["kategori"],
-                "nama": langkah["nama"],
-                "catatan": langkah["catatan"],
+                "jenis": langkah["jenis"], "kategori": langkah["kategori"],
+                "nama": langkah["nama"], "catatan": langkah["catatan"],
             })
     hasil.sort(key=lambda x: (x["due_on"], x["kode"]))
     return hasil
-
-PROTOKOL_PADI = [{'kode': 'olah-padi', 'hst_mulai': -7, 'hst_selesai': -7, 'interval': 0, 'jenis': 'pembenah', 'kategori': 'pembenah-tanah', 'nama': 'Olah tanah, dolomit & kompos sawah', 'catatan': 'Ratakan lumpur dan bersihkan gulma pematang.'}, {'kode': 'keong-padi', 'hst_mulai': 0, 'hst_selesai': 7, 'interval': 7, 'jenis': 'pencegahan', 'kategori': 'insektisida', 'nama': 'Kendalikan keong mas (air macak-macak)', 'catatan': 'Pasang saringan di pintu masuk air.'}, {'kode': 'pupuk-padi-1', 'hst_mulai': 7, 'hst_selesai': 7, 'interval': 0, 'jenis': 'pemupukan', 'kategori': 'pupuk-vegetatif', 'nama': 'Pupuk susulan 1: NPK Phonska + Urea + Zinc', 'catatan': 'Mendorong anakan dan cegah asem-aseman.'}, {'kode': 'gulma-padi', 'hst_mulai': 14, 'hst_selesai': 14, 'interval': 0, 'jenis': 'pencegahan', 'kategori': 'herbisida', 'nama': 'Kendalikan gulma sawah (herbisida selektif)', 'catatan': 'Kondisikan air macak-macak saat semprot.'}, {'kode': 'hama-padi-1', 'hst_mulai': 14, 'hst_selesai': 42, 'interval': 7, 'jenis': 'pengamatan', 'kategori': 'insektisida', 'nama': 'Pantau sundep, wereng & pelipat daun', 'catatan': 'Arahkan semprotan ke pangkal batang.'}, {'kode': 'pupuk-padi-2', 'hst_mulai': 25, 'hst_selesai': 25, 'interval': 0, 'jenis': 'pemupukan', 'kategori': 'pupuk-vegetatif', 'nama': 'Pupuk susulan 2: NPK + Urea secukupnya', 'catatan': 'Kurangi Urea jika cuaca sering hujan/mendung.'}, {'kode': 'pupuk-padi-3', 'hst_mulai': 45, 'hst_selesai': 45, 'interval': 0, 'jenis': 'pemupukan', 'kategori': 'pupuk-generatif', 'nama': 'Pupuk bunting: KCl / KNO3 + Silika', 'catatan': 'Memperkokoh batang dan pengisian malai.'}, {'kode': 'blas-padi', 'hst_mulai': 50, 'hst_selesai': 65, 'interval': 15, 'jenis': 'pencegahan', 'kategori': 'fungisida', 'nama': 'Fungisida cegah blas leher malai', 'catatan': 'Semprot menjelang malai keluar (bunting akhir).'}, {'kode': 'walang-padi', 'hst_mulai': 65, 'hst_selesai': 95, 'interval': 10, 'jenis': 'pengamatan', 'kategori': 'insektisida', 'nama': 'Pantau walang sangit, beluk & tikus sawah', 'catatan': 'Keringkan lahan 10-14 hari sebelum panen.'}, {'kode': 'panen-padi', 'hst_mulai': 105, 'hst_selesai': 115, 'interval': 10, 'jenis': 'panen', 'kategori': '', 'nama': 'Panen padi (90% gabah menguning)', 'catatan': 'Sesuaikan dengan umur varietas padi.'}]
-PROTOKOL_JAGUNG = [{'kode': 'benih-jagung', 'hst_mulai': 0, 'hst_selesai': 0, 'interval': 0, 'jenis': 'pencegahan', 'kategori': 'fungisida', 'nama': 'Perlakuan benih cegah penyakit bulai', 'catatan': 'Campur fungisida metalaksil/dimetomorf sebelum tanam.'}, {'kode': 'pupuk-jagung-1', 'hst_mulai': 7, 'hst_selesai': 7, 'interval': 0, 'jenis': 'pemupukan', 'kategori': 'pupuk-vegetatif', 'nama': 'Pupuk susulan 1: NPK Phonska + Urea', 'catatan': 'Tugal di samping tanaman lalu tutup tanah.'}, {'kode': 'faw-jagung', 'hst_mulai': 10, 'hst_selesai': 45, 'interval': 7, 'jenis': 'pengamatan', 'kategori': 'insektisida', 'nama': 'Pantau pucuk dari ulat FAW & bulai', 'catatan': 'Semprot langsung ke dalam corong pucuk daun.'}, {'kode': 'pupuk-jagung-2', 'hst_mulai': 28, 'hst_selesai': 28, 'interval': 0, 'jenis': 'pemupukan', 'kategori': 'pupuk-vegetatif', 'nama': 'Pupuk susulan 2 + pembumbunan batang', 'catatan': 'Timbun pangkal batang agar akar kokoh.'}, {'kode': 'pupuk-jagung-3', 'hst_mulai': 45, 'hst_selesai': 45, 'interval': 0, 'jenis': 'pemupukan', 'kategori': 'pupuk-generatif', 'nama': 'Pupuk fase berbunga: KCl / KNO3 + Boron', 'catatan': 'Membantu pengisian biji tongkol sampai ujung.'}, {'kode': 'panen-jagung', 'hst_mulai': 75, 'hst_selesai': 95, 'interval': 10, 'jenis': 'panen', 'kategori': '', 'nama': 'Panen jagung (75 HST manis / 95 HST pipil)', 'catatan': 'Cek kelobot mengering sebelum dipanen.'}]
-PROTOKOL_BAWANG = [{'kode': 'bedeng-bawang', 'hst_mulai': -7, 'hst_selesai': -7, 'interval': 0, 'jenis': 'pembenah', 'kategori': 'pembenah-tanah', 'nama': 'Olah bedengan: dolomit, kohe & Trichoderma', 'catatan': 'Pastikan saluran drainase dalam.'}, {'kode': 'pupuk-bawang-1', 'hst_mulai': 10, 'hst_selesai': 10, 'interval': 0, 'jenis': 'pemupukan', 'kategori': 'pupuk-vegetatif', 'nama': 'Pupuk susulan 1: NPK + ZA (anakan)', 'catatan': 'Siram bersih daun setelah tabur pupuk.'}, {'kode': 'hama-bawang', 'hst_mulai': 14, 'hst_selesai': 49, 'interval': 7, 'jenis': 'pengamatan', 'kategori': 'insektisida', 'nama': 'Pantau ulat bawang, grandong, trotol & moler', 'catatan': 'Semprot sore hari untuk ulat bawang.'}, {'kode': 'pupuk-bawang-2', 'hst_mulai': 25, 'hst_selesai': 25, 'interval': 0, 'jenis': 'pemupukan', 'kategori': 'pupuk-generatif', 'nama': 'Pupuk umbi: NPK + ZK / KNO3', 'catatan': 'Kurangi Nitrogen tinggi agar umbi padat.'}, {'kode': 'pupuk-bawang-3', 'hst_mulai': 40, 'hst_selesai': 40, 'interval': 0, 'jenis': 'pemupukan', 'kategori': 'pupuk-generatif', 'nama': 'Pembesaran umbi: MKP / ZK + Kalsium', 'catatan': 'Mencerahkan warna dan bobot umbi.'}, {'kode': 'panen-bawang', 'hst_mulai': 58, 'hst_selesai': 65, 'interval': 7, 'jenis': 'panen', 'kategori': '', 'nama': 'Panen bawang merah (60% leher rebah)', 'catatan': 'Lakukan penjemuran sebelum simpan.'}]
-PROTOKOL_MELON = [{'kode': 'dasar-melon', 'hst_mulai': -7, 'hst_selesai': -7, 'interval': 0, 'jenis': 'pembenah', 'kategori': 'pembenah-tanah', 'nama': 'Pupuk dasar bedengan: dolomit, kompos & SP-36', 'catatan': 'Pasang mulsa plastik hitam perak.'}, {'kode': 'kocor-melon-1', 'hst_mulai': 7, 'hst_selesai': 21, 'interval': 7, 'jenis': 'pemupukan', 'kategori': 'pupuk-vegetatif', 'nama': 'Kocor NPK 16-16-16 + asam humat', 'catatan': 'Pantau kumbang oteng-oteng di daun muda.'}, {'kode': 'polinasi-melon', 'hst_mulai': 25, 'hst_selesai': 32, 'interval': 7, 'jenis': 'pengamatan', 'kategori': 'fungisida', 'nama': 'Seleksi buah, polinasi & cegah embun bulu', 'catatan': 'Hindari semprot pagi saat bunga mekar.'}, {'kode': 'buah-melon', 'hst_mulai': 35, 'hst_selesai': 52, 'interval': 7, 'jenis': 'pemupukan', 'kategori': 'pupuk-generatif', 'nama': 'Kocor kalium tinggi (KNO3 / ZK) & Kalsium', 'catatan': 'Meningkatkan rasa manis dan cegah pecah buah.'}, {'kode': 'panen-melon', 'hst_mulai': 60, 'hst_selesai': 65, 'interval': 5, 'jenis': 'panen', 'kategori': '', 'nama': 'Panen semangka / melon / mentimun', 'catatan': 'Kurangi siram 5 hari sebelum panen.'}]
-PROTOKOL_TEBU = [{'kode': 'pupuk-tebu-1', 'hst_mulai': 14, 'hst_selesai': 14, 'interval': 0, 'jenis': 'pemupukan', 'kategori': 'pupuk-vegetatif', 'nama': 'Pupuk tebu 1: NPK Phonska + ZA + kontrol uret', 'catatan': 'Tutup pupuk dengan tanah di alur.'}, {'kode': 'pupuk-tebu-2', 'hst_mulai': 45, 'hst_selesai': 45, 'interval': 0, 'jenis': 'pemupukan', 'kategori': 'pupuk-vegetatif', 'nama': 'Pupuk tebu 2 + pembumbunan & penyiangan', 'catatan': 'Timbun pangkal rumpun agar kokoh.'}, {'kode': 'klentek-tebu', 'hst_mulai': 120, 'hst_selesai': 210, 'interval': 45, 'jenis': 'pengamatan', 'kategori': 'insektisida', 'nama': 'Klentek daun kering & pantau penggerek batang', 'catatan': 'Meningkatkan sirkulasi udara dan rendemen.'}, {'kode': 'panen-tebu', 'hst_mulai': 320, 'hst_selesai': 350, 'interval': 15, 'jenis': 'panen', 'kategori': '', 'nama': 'Tebang panen tebu masak', 'catatan': 'Tebang mepet pangkal tanah.'}]

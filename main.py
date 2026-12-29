@@ -664,3 +664,11 @@ def cron_reminders(authorization: Optional[str] = Header(default=None), conn=Dep
 def ai_status(user=Depends(current_user)):
     """Cek apakah kunci dan model Gemini berfungsi (dipakai tombol 'Cek layanan AI')."""
     return cek_koneksi()
+
+
+@app.post("/api/plants/{plant_id}/timeline/susun-ulang")
+def rebuild_timeline(plant_id: str, user=Depends(current_user), conn=Depends(db)):
+    """Menghitung ulang kegiatan protokol yang belum dikerjakan (mis. setelah panduan diperbaiki).
+    Kegiatan yang sudah selesai, dilewati, atau buatan sendiri tidak diubah."""
+    plant = owned_plant(conn, plant_id, user["id"])
+    return {"ok": True, "ditambahkan": rebuild_pending_timeline(conn, plant, user["id"])}

@@ -366,7 +366,7 @@ button.sm .ic,button.ghost .ic{color:currentColor}
             <div><h3>Timeline kegiatan</h3><p>Pemupukan dan pencegahan sesuai tahap tanam. Bisa digeser atau diubah.</p></div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button class="ghost sm" id="btnPengingat"><svg class="ic sm"><use href="#i-bell"/></svg> Pengingat HP</button>
-              <button class="ghost sm" id="btnProtokol">⟳ Buat jadwal protokol</button>
+              <button class="ghost sm" id="btnProtokol">⟳ Susun ulang jadwal protokol</button>
               <button class="sm" id="btnKegiatan">＋ Kegiatan</button>
             </div>
           </div>
@@ -1441,7 +1441,8 @@ $("addLogBtn").onclick = logModal;
 $("addObsBtn").onclick = obsModal;
 $("btnProtokol").onclick = async () => {
   const p = current(); if (!p) return toast("Pilih kebun terlebih dahulu.");
-  try { const r = await api("/api/plants/" + p.id + "/timeline/tambah-protokol", { method: "POST" });
+  if (!confirm("Susun ulang jadwal protokol?\n\nKegiatan protokol yang BELUM dikerjakan akan dihitung ulang sesuai panduan terbaru. Kegiatan yang sudah selesai, dilewati, atau buatan sendiri tidak berubah.")) return;
+  try { const r = await api("/api/plants/" + p.id + "/timeline/susun-ulang", { method: "POST" });
     await load(); toast(r.ditambahkan ? r.ditambahkan + " kegiatan protokol ditambahkan." : "Jadwal protokol sudah lengkap."); }
   catch (e) { toast(e.message); } };
 $("btnKegiatan").onclick = () => taskModal();

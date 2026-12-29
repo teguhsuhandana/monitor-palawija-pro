@@ -14,7 +14,7 @@ from protocol import PROBLEMS
 KODE_VALID = {p["kode"] for p in PROBLEMS}
 DAFTAR = "\n".join(f'- {p["kode"]}: {p["nama"]} ({p["jenis"]})' for p in PROBLEMS)
 
-PROMPT = f"""Anda membantu petani cabai rawit di Indonesia. Lihat foto daun atau tanaman ini dan beri estimasi kondisinya.
+PROMPT = f"""Anda membantu petani di Indonesia (padi sawah, palawija, hortikultura seperti cabai, tomat, terong, bawang merah, semangka, melon, serta tebu). Lihat foto daun atau tanaman ini dan beri estimasi kondisinya.
 Pilih kemungkinan HANYA dari daftar kode berikut bila cocok, atau "lainnya" bila tidak ada yang cocok:
 {DAFTAR}
 Jawab HANYA dengan JSON valid tanpa teks lain, dengan bentuk:
@@ -60,7 +60,7 @@ PESAN_HTTP = {
 
 def call_gemini(payload: dict, timeout: int = 25) -> str:
     key = os.environ.get("GEMINI_API_KEY", "").strip()
-    model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip()
+    model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     req = urllib.request.Request(
         url, data=json.dumps(payload).encode("utf-8"), method="POST",

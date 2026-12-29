@@ -379,7 +379,7 @@ button.sm .ic,button.ghost .ic{color:currentColor}
           <div class="chips" id="catChips"></div>
           <p class="small muted" style="margin:0">Panduan umum. Dosis dan masa henti semprot mengikuti label produk. Gunakan sesuai aturan pakai dan pakai alat pelindung diri.</p>
         </div>
-        <div class="item-grid" id="catGrid"></div>
+        <div class="item-grid" id="catGrid" style="max-height:calc(100vh - 310px);overflow-y:auto;padding-right:4px"></div>
       </section>
 
       <!-- FASE -->
@@ -485,8 +485,64 @@ function toast(msg) {
 }
 function todayISO() { return new Date().toISOString().slice(0, 10); }
 function current() { return data.plants.find(p => p.id === selected) || null; }
+
+const FASE_KOMODITAS = {
+  padi: [
+    {id:"vegetatif-awal", nama:"Vegetatif awal (Pembentukan anakan)", rentang:"0–35 HST", batas:35, fokus:"Pertumbuhan akar, pemulihan pindah tanam & anakan produktif", nutrisi:"NPK Phonska, Urea terukur, SP-36, Zinc (Zn)", waspada:["Keong mas","Sundep (penggerek batang)","Asem-aseman","Gulma sawah"]},
+    {id:"vegetatif-lanjut", nama:"Vegetatif lanjut & Bunting (Inisiasi malai)", rentang:"36–65 HST", batas:65, fokus:"Pemanjangan batang, pembentukan malai & ketahanan rebah", nutrisi:"Kurangi Urea, tambah Kalium (KCl/KNO3) & Silika cair", waspada:["Wereng batang coklat","Blas daun & leher malai","Kresek (HDB)","Hawar pelepah"]},
+    {id:"generatif", nama:"Generatif (Pengisian & pematangan bulir)", rentang:"66–115 HST", batas:999, fokus:"Pengisian gabah bernas, bobot bulir & pengeringan menjelang panen", nutrisi:"Kalium tinggi (KCl/KNO3), Boron & Silika", waspada:["Walang sangit","Beluk","Tikus sawah","Burung pipit"]}
+  ],
+  jagung: [
+    {id:"vegetatif-awal", nama:"Vegetatif awal (Pertumbuhan daun & akar)", rentang:"0–28 HST", batas:28, fokus:"Perakaran kuat, pertumbuhan batang & daun muda serempak", nutrisi:"NPK Phonska, Urea susulan 1 & pembenah tanah", waspada:["Penyakit bulai","Ulat grayak FAW pucuk","Ulat tanah","Gulma"]},
+    {id:"vegetatif-lanjut", nama:"Vegetatif lanjut & Pembungaan (Tasseling)", rentang:"29–50 HST", batas:50, fokus:"Pembumbunan akar tunjang & pembentukan bunga jantan/betina", nutrisi:"NPK susulan 2, Urea & Boron untuk penyerbukan", waspada:["Ulat FAW","Penggerek batang","Hawar daun Turcicum"]},
+    {id:"generatif", nama:"Generatif (Pengisian tongkol & biji)", rentang:"51–95 HST", batas:999, fokus:"Pengisian biji penuh sampai ujung tongkol & pemasakan pipil", nutrisi:"Kalium tinggi (KCl/KNO3) & Fosfat", waspada:["Penggerek tongkol","Karat daun","Tikus"]}
+  ],
+  bawang: [
+    {id:"vegetatif-awal", nama:"Vegetatif awal (Tunas & anakan rumpun)", rentang:"0–20 HST", batas:20, fokus:"Perakaran sehat, pertumbuhan daun tegak & perbanyakan anakan", nutrisi:"NPK seimbang, ZA (Nitrogen + Sulfur) & asam humat", waspada:["Layu Fusarium / Moler","Ulat bawang","Orong-orong"]},
+    {id:"vegetatif-lanjut", nama:"Vegetatif lanjut & Inisiasi umbi", rentang:"21–38 HST", batas:38, fokus:"Pembentukan bakal umbi & ketahanan daun terhadap jamur", nutrisi:"NPK, ZK (Kalium Sulfat) & KNO3", waspada:["Ulat bawang","Lalat grandong","Bercak ungu (Trotol)"]},
+    {id:"generatif", nama:"Generatif (Pembesaran & pemadatan umbi)", rentang:"39–65 HST", batas:999, fokus:"Pembesaran bobot umbi, warna kulit cerah & umbi padat", nutrisi:"Kalium tinggi bebas klor (ZK/MKP) & Kalsium Boron", waspada:["Otomatis (Antraknosa)","Embun bulu","Busuk umbi"]}
+  ],
+  melon: [
+    {id:"vegetatif-awal", nama:"Vegetatif awal (Pertumbuhan sulur & daun)", rentang:"0–22 HST", batas:22, fokus:"Perakaran kuat & pemanjangan sulur utama/cabang produktif", nutrisi:"NPK 16-16-16, asam humat & pupuk daun vegetatif", waspada:["Kumbang oteng-oteng","Kutu kebul & virus","Rebah semai"]},
+    {id:"vegetatif-lanjut", nama:"Pembungaan & Polinasi (Seleksi buah)", rentang:"23–35 HST", batas:35, fokus:"Penyerbukan bunga, seleksi calon buah terbaik & pemangkasan", nutrisi:"MKP, KNO3 & Kalsium Boron (kurangi Nitrogen tinggi)", waspada:["Embun bulu (Downy)","Embun tepung","Thrips","Kutu daun"]},
+    {id:"generatif", nama:"Generatif (Pembesaran buah & pemanis Brix)", rentang:"36–65 HST", batas:999, fokus:"Pembesaran ukuran buah, pembentukan net & peningkatan rasa manis", nutrisi:"Kalium tinggi (ZK/KNO3) & Kalsium Nitrat cegah pecah buah", waspada:["Lalat buah","Antraknosa","Busuk batang berlendir"]}
+  ],
+  kacang: [
+    {id:"vegetatif-awal", nama:"Vegetatif awal (Pembentukan bintil akar)", rentang:"0–25 HST", batas:25, fokus:"Pertumbuhan awal tanaman & pembentukan bintil pengikat Nitrogen", nutrisi:"NPK Phonska / SP-36 + KCl (Urea sedikit saja)", waspada:["Lalat bibit","Kutu daun","Gulma"]},
+    {id:"vegetatif-lanjut", nama:"Pembungaan & Pembentukan polong", rentang:"26–45 HST", batas:45, fokus:"Merangsang pembungaan serempak & ginofor masuk ke tanah", nutrisi:"Fosfat, Kalium & Kalsium (penting untuk kacang tanah)", waspada:["Ulat jengkal","Ulat grayak","Bercak daun"]},
+    {id:"generatif", nama:"Generatif (Pengisian biji polong)", rentang:"46–90 HST", batas:999, fokus:"Pengisian biji penuh bernas di dalam polong sampai matang", nutrisi:"KNO3 / MKP & pupuk mikro Boron", waspada:["Penggerek polong","Kepik hijau","Karat daun"]}
+  ],
+  umbi: [
+    {id:"vegetatif-awal", nama:"Vegetatif awal (Pertumbuhan tunas & akar)", rentang:"0–45 HST", batas:45, fokus:"Pertumbuhan tunas awal & pembentukan bakal umbi di guludan", nutrisi:"Kompos matang, Dolomit & NPK dasar", waspada:["Uret / Lundi tanah","Tungau merah","Gulma"]},
+    {id:"vegetatif-lanjut", nama:"Vegetatif lanjut (Pembentukan tajuk & umbi)", rentang:"46–110 HST", batas:110, fokus:"Pembentukan kanopi daun & pembumbunan guludan", nutrisi:"NPK Phonska & Urea susulan", waspada:["Tungau","Kutu putih","Bercak daun"]},
+    {id:"generatif", nama:"Generatif (Pembesaran umbi & kadar pati)", rentang:"111–270 HST", batas:999, fokus:"Akumulasi pati dan pembesaran bobot maksimal umbi", nutrisi:"Kalium tinggi (KCl / ZK)", waspada:["Busuk umbi","Tikus / babi hutan"]}
+  ],
+  tebu: [
+    {id:"vegetatif-awal", nama:"Pertunasan & Anakan awal", rentang:"0–60 HST", batas:60, fokus:"Perkecambahan mata tunas serempak & pembentukan anakan", nutrisi:"NPK Phonska, ZA & kontrol hama tanah", waspada:["Uret (Lundi)","Penggerek pucuk","Gulma"]},
+    {id:"vegetatif-lanjut", nama:"Pemanjangan batang & Pembumbunan", rentang:"61–210 HST", batas:210, fokus:"Pertumbuhan ruas batang tinggi & klentek daun kering", nutrisi:"ZA susulan, KCl & pembumbunan guludan", waspada:["Penggerek batang","Luka api (Smut)","Pokkahbung"]},
+    {id:"generatif", nama:"Pemasakan batang (Peningkatan rendemen)", rentang:"211–350 HST", batas:999, fokus:"Akumulasi sukrosa (gula) di batang menjelang tebang", nutrisi:"Kalium tinggi (ZK/KCl) & pengurangan air", waspada:["Tikus","Kutu bulu putih"]}
+  ]
+};
+function faseListFor(crop) {
+  const n = (crop || "").toLowerCase();
+  if (n.includes("padi")) return FASE_KOMODITAS.padi;
+  if (n.includes("jagung")) return FASE_KOMODITAS.jagung;
+  if (n.includes("bawang")) return FASE_KOMODITAS.bawang;
+  if (["semangka","melon","timun","mentimun","labu","pare"].some(k => n.includes(k))) return FASE_KOMODITAS.melon;
+  if (["kedelai","kacang"].some(k => n.includes(k))) return FASE_KOMODITAS.kacang;
+  if (["ubi","singkong","talas"].some(k => n.includes(k))) return FASE_KOMODITAS.umbi;
+  if (n.includes("tebu")) return FASE_KOMODITAS.tebu;
+  return window._fase || [];
+}
+
 function phaseOf(age) {
   if (age == null) return null;
+  const list = faseListFor(current() && current().crop_type);
+  if (list.length === 3 && list[0].batas) {
+    if (age <= list[0].batas) return "vegetatif-awal";
+    if (age <= list[1].batas) return "vegetatif-lanjut";
+    return "generatif";
+  }
   if (age <= 30) return "vegetatif-awal";
   if (age <= 45) return "vegetatif-lanjut";
   return "generatif";
@@ -823,7 +879,8 @@ async function renderFase() {
     renderDashboard(); renderKebun();
   }
   const cur = current() ? phaseOf(current().age_hst) : null;
-  $("faseGrid").innerHTML = window._fase.map((f, i) => `
+  const listFase = faseListFor(current() && current().crop_type);
+  $("faseGrid").innerHTML = listFase.map((f, i) => `
     <article class="phase ${f.id === cur ? "current" : ""}">
       <div class="num">${i + 1}</div>
       ${f.id === cur ? `<span class="pill ok" style="margin-bottom:8px">Fase kebun terpilih</span>` : ""}

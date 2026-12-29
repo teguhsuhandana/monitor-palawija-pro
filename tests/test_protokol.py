@@ -26,6 +26,8 @@ PEMETAAN = [
     ("Kacang Tanah", "Kacang-kacangan"),
     ("Ubi Kayu / Singkong", "Umbi-umbian"),
     ("Bawang Merah", "Bawang"),
+    ("Bawang Daun", "Bawang daun"),
+    ("Daun Bawang", "Bawang daun"),
     ("Semangka", "Labu-labuan"),
     ("Pare", "Labu-labuan"),
     ("Gambas / Oyong", "Labu-labuan"),
@@ -92,3 +94,19 @@ def test_rekomendasi_setiap_masalah_ada_di_katalog():
     for prob in protocol.PROBLEMS:
         ada = [i for i in catalog.ITEMS if i["kategori"] in prob["kategori"]]
         assert ada, prob["kode"]
+
+
+def test_tomat_panen_sesuai_sop_kementan():
+    """SOP Tomat 2021: panen 75–90 HST, lalu 3–5 hari sekali; semprot dihentikan 7 hari sebelum panen."""
+    panen = [st for st in protocol.PROTOKOL_TOMAT if st["jenis"] == "panen"][0]
+    assert panen["hst_mulai"] == 75
+    assert panen["interval"] in (3, 4, 5)
+    for st in protocol.PROTOKOL_TOMAT:
+        if st["jenis"] in ("pencegahan",):
+            assert st["hst_selesai"] <= panen["hst_mulai"] - 7, st["kode"]
+
+
+def test_bawang_daun_bukan_bawang_merah():
+    kode = {t["kode"] for t in protocol.build_timeline(TANAM, "Bawang Daun")}
+    assert "panen-bawang-daun" in kode
+    assert "panen-bawang" not in kode

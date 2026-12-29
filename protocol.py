@@ -100,10 +100,10 @@ PROTOKOL_TOMAT = [
     {"kode": "pantau-hama-tomat", "hst_mulai": 14, "hst_selesai": 70, "interval": 7, "jenis": "pengamatan",
      "kategori": "", "nama": "Pantau kutu kebul, thrips, dan ulat grayak (bawah daun)",
      "catatan": "Jika ditemukan, buka menu Hama & penyakit untuk rekomendasi produk."},
-    {"kode": "fungisida-tomat", "hst_mulai": 21, "hst_selesai": 70, "interval": 10, "jenis": "pencegahan",
+    {"kode": "fungisida-tomat", "hst_mulai": 21, "hst_selesai": 68, "interval": 10, "jenis": "pencegahan",
      "kategori": "fungisida", "nama": "Fungisida pencegahan bercak daun & busuk daun (ganti golongan)",
-     "catatan": "Rotasi bahan aktif. Semprot saat cuaca lembap dan berawan."},
-    {"kode": "bakterisida-tomat", "hst_mulai": 21, "hst_selesai": 70, "interval": 14, "jenis": "pencegahan",
+     "catatan": "Rotasi bahan aktif. Hentikan semprot 7 hari sebelum panen (SOP Tomat, Kementan 2021)."},
+    {"kode": "bakterisida-tomat", "hst_mulai": 21, "hst_selesai": 68, "interval": 14, "jenis": "pencegahan",
      "kategori": "bakterisida", "nama": "Bakterisida pencegahan layu bakteri (berselang dengan fungisida)",
      "catatan": "Cabut dan musnahkan tanaman yang layu mendadak. Bakterisida hanya membantu pencegahan."},
     {"kode": "pemangkasan-tomat", "hst_mulai": 21, "hst_selesai": 60, "interval": 7, "jenis": "lainnya",
@@ -118,9 +118,9 @@ PROTOKOL_TOMAT = [
     {"kode": "kalsium-tomat", "hst_mulai": 50, "hst_selesai": 90, "interval": 14, "jenis": "pemupukan",
      "kategori": "pupuk-generatif", "nama": "Kalsium nitrat (cegah busuk ujung buah)",
      "catatan": "Busuk ujung buah sering karena kekurangan kalsium saat penyiraman tidak teratur."},
-    {"kode": "panen-tomat", "hst_mulai": 70, "hst_selesai": 120, "interval": 7, "jenis": "panen",
-     "kategori": "", "nama": "Panen bertahap saat buah mulai memerah",
-     "catatan": "Panen setiap 2–3 hari. Estimasi panen bisa berbeda menurut varietas dan cuaca."},
+    {"kode": "panen-tomat", "hst_mulai": 75, "hst_selesai": 120, "interval": 4, "jenis": "panen",
+     "kategori": "", "nama": "Panen bertahap saat buah mulai memerah (75–90 HST, lalu 3–5 hari sekali)",
+     "catatan": "Sumber: SOP Budidaya Tomat, Direktorat Sayuran dan Tanaman Obat, Ditjen Hortikultura, Kementan 2021. Panen saat tidak hujan."},
 ]
 
 PROTOKOL_TERONG = [
@@ -147,7 +147,7 @@ PROTOKOL_TERONG = [
      "catatan": "Ikuti label produk untuk dosis dan cara aplikasi."},
     {"kode": "panen-terong", "hst_mulai": 70, "hst_selesai": 150, "interval": 5, "jenis": "panen",
      "kategori": "", "nama": "Panen saat buah mengkilap dan ukuran sesuai varietas",
-     "catatan": "Panen lewat dari waktunya membuat buah keras dan berbiji banyak."},
+     "catatan": "Frekuensi 3–7 hari sekali (BBPP Binuang, Kementan). Umur panen tergantung varietas; cek kebiasaan setempat."},
 ]
 
 PROTOKOL_UMUM = [
@@ -171,12 +171,31 @@ PROTOKOL_UMUM = [
      "catatan": "Panduan umum. Umur panen berbeda tiap jenis tanaman dan varietas."},
 ]
 
+PROTOKOL_BAWANG_DAUN = [
+    {"kode": "dasar-bawang-daun", "hst_mulai": -7, "hst_selesai": -7, "interval": 0, "jenis": "pembenah",
+     "kategori": "pembenah-tanah", "nama": "Olah bedengan: kompos matang & pupuk kandang",
+     "catatan": "Perkiraan panduan. Belum diverifikasi sumber resmi; sesuaikan dengan penyuluh setempat."},
+    {"kode": "npk-bawang-daun", "hst_mulai": 7, "hst_selesai": 28, "interval": 7, "jenis": "pemupukan",
+     "kategori": "pupuk-vegetatif", "nama": "Pupuk NPK / Urea susulan (vegetatif daun)",
+     "catatan": "Perkiraan panduan. Berikan saat tanah lembap, lalu siram ringan."},
+    {"kode": "pantau-bawang-daun", "hst_mulai": 14, "hst_selesai": 40, "interval": 7, "jenis": "pengamatan",
+     "kategori": "", "nama": "Pantau ulat, thrips, dan busuk daun",
+     "catatan": "Jika ditemukan, buka menu Hama & penyakit untuk rekomendasi produk."},
+    {"kode": "fungisida-bawang-daun", "hst_mulai": 21, "hst_selesai": 35, "interval": 14, "jenis": "pencegahan",
+     "kategori": "fungisida", "nama": "Fungisida pencegahan bercak daun (jika lembap)",
+     "catatan": "Perkiraan panduan. Ikuti label produk untuk masa henti semprot."},
+    {"kode": "panen-bawang-daun", "hst_mulai": 40, "hst_selesai": 60, "interval": 7, "jenis": "panen",
+     "kategori": "", "nama": "Panen daun saat tinggi dan ukuran sesuai pasar",
+     "catatan": "Perkiraan panduan (umur 40–60 HST). Belum diverifikasi sumber resmi; cek kebiasaan setempat."},
+]
+
 # Pemilih protokol. Urutan aturan penting: yang lebih spesifik ditaruh lebih dulu.
 ATURAN_PROTOKOL = [
     (("padi",), "Padi", "PROTOKOL_PADI"),
     (("jagung",), "Jagung", "PROTOKOL_JAGUNG"),
     (("kedelai", "kacang"), "Kacang-kacangan", "PROTOKOL_KACANG"),
     (("ubi", "singkong", "talas"), "Umbi-umbian", "PROTOKOL_UMBI"),
+    (("bawang daun", "daun bawang"), "Bawang daun", "PROTOKOL_BAWANG_DAUN"),
     (("bawang",), "Bawang", "PROTOKOL_BAWANG"),
     (("semangka", "melon", "timun", "gambas", "pare", "oyong"), "Labu-labuan", "PROTOKOL_MELON"),
     (("tebu",), "Tebu", "PROTOKOL_TEBU"),

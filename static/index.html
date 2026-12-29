@@ -1337,7 +1337,39 @@ function renderLeafResult(h) {
     <h4 class="grp">Saran umum</h4><p>${esc(h.saran_umum)}</p>
     ${h.perlu_ahli ? `<div class="warning-note">⚠️ Disarankan konsultasi dengan penyuluh pertanian.</div>` : ""}
     <p class="small muted">${esc(h.disclaimer)}</p>
-    <p class="small muted">Ketuk masalah di atas untuk melihat produk yang cocok.</p>`;
+    <div id="leafRekomBox" style="margin-top:10px"></div><p class="small muted">Ketuk masalah di atas untuk filter lengkap di bawah.</p>`;
+  renderLeafRekom(h);
+}
+
+
+async function renderLeafRekom(h) {
+  const box = $("leafRekomBox");
+  if (!box || !h || !h.kemungkinan || !h.kemungkinan.length) return;
+  const top = h.kemungkinan.find(x => x.kode) || h.kemungkinan[0];
+  if (!top || !top.kode) return;
+  try {
+    const [probs, cat] = await Promise.all([
+      window._probs ? Promise.resolve(window._probs) : publicApi("/api/protocol/problems").then(r => window._probs = r.problems),
+      window._allCat ? Promise.resolve(window._allCat) : publicApi("/api/catalog").then(r => window._allCat = r.items)
+    ]);
+    const prob = probs.find(p => p.kode === top.kode);
+    if (!prob) return;
+    const kunci = (prob.nama + " " + prob.kode).toLowerCase();
+    let cocok = cat.filter(i => prob.kategori.includes(i.kategori) && (i.sasaran || []).some(s => kunci.includes(s.toLowerCase()) || s.toLowerCase().includes(prob.kode.replace("-", " "))));
+    if (!cocok.length) cocok = cat.filter(i => prob.kategori.includes(i.kategori)).slice(0, 5);
+    box.innerHTML = `
+      <div class="card" style="background:#f4faf6;border:1px solid #cce5d4;padding:12px 14px;margin-top:8px">
+        <h4 class="grp" style="margin-top:0;color:#1b6b3a">Pencegahan &amp; Penanganan (${esc(prob.nama)})</h4>
+        <p style="margin:4px 0 10px;font-size:13.5px">${esc(prob.catatan)}</p>
+        <h4 class="grp" style="color:#1b6b3a">Rekomendasi Obat, Bahan Aktif &amp; Pupuk</h4>
+        ${cocok.slice(0, 6).map(i => `
+          <div style="padding:7px 0;border-bottom:1px solid #dcebe1">
+            <div style="font-weight:600;font-size:13.5px">${esc(i.nama)} <span class="pill" style="font-size:11px">${esc(i.kategori)}</span></div>
+            <div class="small" style="color:#1b6b3a;margin:2px 0">Bahan aktif / Kandungan: <b>${esc((i.bahan_aktif || []).join(", "))}</b></div>
+            <div class="small muted">${esc(i.kegunaan)}</div>
+          </div>`).join("")}
+      </div>`;
+  } catch (e) {}
 }
 
 /* ================= Navigasi ================= */

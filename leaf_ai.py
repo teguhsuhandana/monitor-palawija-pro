@@ -19,7 +19,7 @@ Pilih kemungkinan HANYA dari daftar kode berikut bila cocok, atau "lainnya" bila
 {DAFTAR}
 Jawab HANYA dengan JSON valid tanpa teks lain, dengan bentuk:
 {{"kondisi": "sehat" atau "dicurigai" atau "tidak_jelas", "kemungkinan": [{{"kode": "...", "nama": "...", "keyakinan": 0.0 sampai 1.0, "gejala_terlihat": "..."}}], "saran_umum": "...", "perlu_ahli": true atau false}}
-Jika foto tidak jelas, isi kondisi dengan "tidak_jelas" dan jelaskan di saran_umum. Jangan menyebut dosis."""
+Pada bagian saran_umum, berikan penjelasan terstruktur dan spesifik meliputi: (1) Pencegahan & sanitasi kebun, (2) Cara pengobatan/pengendalian, dan (3) Rekomendasi bahan aktif pestisida/fungisida/bakterisida atau pupuk pendukung yang sesuai. Jika foto tidak jelas, isi kondisi dengan "tidak_jelas" dan jelaskan di saran_umum. Jangan menyebut angka dosis."""
 
 DISCLAIMER = "Estimasi dari foto, bukan diagnosis pasti. Konfirmasi dengan penyuluh pertanian jika ragu."
 
@@ -125,7 +125,7 @@ def parse_result(text: str) -> dict:
     return {
         "kondisi": kondisi,
         "kemungkinan": kemungkinan,
-        "saran_umum": str(obj.get("saran_umum", ""))[:800],
+        "saran_umum": str(obj.get("saran_umum", ""))[:1500],
         "perlu_ahli": bool(obj.get("perlu_ahli", False)),
         "disclaimer": DISCLAIMER,
     }

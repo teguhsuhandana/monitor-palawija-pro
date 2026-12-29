@@ -19,6 +19,7 @@ KATEGORI = [
     {"id": "bakterisida", "nama": "Bakterisida", "grup": "Pestisida", "ikon": "🦠"},
     {"id": "akarisida", "nama": "Akarisida", "grup": "Pestisida", "ikon": "🕷️"},
     {"id": "biologis", "nama": "Pengendalian hayati", "grup": "Pestisida", "ikon": "🧫"},
+    {"id": "herbisida", "nama": "Herbisida", "grup": "Pestisida", "ikon": "🌾"},
 ]
 
 ITEMS = [
@@ -154,6 +155,12 @@ ITEMS = [
      "fase": ["Vegetatif", "Generatif"], "sasaran": ["Tungau"],
      "kegunaan": "Akarisida untuk populasi tungau yang meningkat.",
      "catatan": "Ulangi sesuai label jika serangan masih ada."},
+
+    # ---------- Herbisida ----------
+    {"id": "glifosat", "kategori": "herbisida", "nama": "Glifosat", "bahan_aktif": ["Glifosat"],
+     "fase": ["Vegetatif", "Generatif"], "sasaran": ["Gulma berdaun lebar dan rumput"],
+     "kegunaan": "Membasmi gulma di sekitar tanaman, bukan untuk area tanaman yang sedang tumbuh.",
+     "catatan": "Semprot dengan pelindung diri, terlindung dari angin, dan jauhkan dari daun tanaman cabai."},
 
     # ---------- Pengendalian hayati ----------
     {"id": "beauveria", "kategori": "biologis", "nama": "Beauveria bassiana", "bahan_aktif": ["Jamur entomopatogen"],

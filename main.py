@@ -17,6 +17,7 @@ from pydantic import BaseModel, Field
 
 from protocol import build_timeline, PROBLEMS, PROBLEM_BY_KODE
 from leaf_ai import ai_enabled, build_request, call_gemini, parse_result
+from push_reminders import build_message, send as push_send, vapid_ready
 from catalog import ITEMS as CATALOG_ITEMS, KATEGORI as CATALOG_KATEGORI
 
 BASE = __import__("pathlib").Path(__file__).parent
@@ -553,3 +554,99 @@ def leaf_check(plant_id: str, body: LeafIn, user=Depends(current_user), conn=Dep
         "INSERT INTO palawija_leaf_checks(plant_id,owner_id,result,confidence) VALUES (%s,%s,%s,%s)",
         (plant_id, user["id"], json.dumps(result, ensure_ascii=False), top))
     return {"ok": True, "hasil": result}
+
+
+# ============================================================
+# Pengingat jadwal lewat notifikasi HP (Web Push)
+# ============================================================
+class PushKeys(BaseModel):
+    p256dh: str = Field(min_length=10, max_length=200)
+    auth: str = Field(min_length=5, max_length=200)
+
+
+class PushSubIn(BaseModel):
+    endpoint: str = Field(min_length=20, max_length=2000)
+    keys: PushKeys
+
+
+class PushEndIn(BaseModel):
+    endpoint: str = Field(min_length=20, max_length=2000)
+
+
+@app.get("/api/push/public-key")
+def push_public_key():
+    return {"key": os.getenv("VAPID_PUBLIC_KEY", "").strip(), "aktif": vapid_ready()}
+
+
+@app.post("/api/push/subscribe")
+def push_subscribe(body: PushSubIn, user=Depends(current_user), conn=Depends(db)):
+    conn.execute(
+        """INSERT INTO palawija_push_subscriptions(owner_id, endpoint, p256dh, auth)
+           VALUES (%s,%s,%s,%s)
+           ON CONFLICT (endpoint) DO UPDATE SET owner_id=EXCLUDED.owner_id, p256dh=EXCLUDED.p256dh, auth=EXCLUDED.auth""",
+        (user["id"], body.endpoint, body.keys.p256dh, body.keys.auth))
+    return {"ok": True}
+
+
+@app.post("/api/push/unsubscribe")
+def push_unsubscribe(body: PushEndIn, user=Depends(current_user), conn=Depends(db)):
+    conn.execute("DELETE FROM palawija_push_subscriptions WHERE endpoint=%s AND owner_id=%s",
+                 (body.endpoint, user["id"]))
+    return {"ok": True}
+
+
+def _pending_counts(conn, owner_id, today):
+    """Jumlah kegiatan yang perlu dikerjakan hari ini (termasuk yang terlambat)."""
+    t = conn.execute(
+        """SELECT count(*) FILTER (WHERE due_on <= %s) AS hari_ini,
+                  count(*) FILTER (WHERE due_on < %s) AS terlambat
+           FROM palawija_tasks WHERE owner_id=%s AND status='terjadwal' AND due_on <= %s""",
+        (today, today, owner_id, today)).fetchone()
+    j = conn.execute(
+        """SELECT count(*) FILTER (WHERE last_done + every_days <= %s) AS hari_ini,
+                  count(*) FILTER (WHERE last_done + every_days < %s) AS terlambat
+           FROM palawija_schedules WHERE owner_id=%s""",
+        (today, today, owner_id)).fetchone()
+    return t["hari_ini"] + j["hari_ini"], t["terlambat"] + j["terlambat"]
+
+
+@app.post("/api/push/test")
+def push_test(user=Depends(current_user), conn=Depends(db)):
+    if not vapid_ready():
+        raise HTTPException(503, "Pengingat belum diaktifkan oleh pemilik aplikasi (kunci VAPID belum diisi).")
+    subs = conn.execute("SELECT * FROM palawija_push_subscriptions WHERE owner_id=%s", (user["id"],)).fetchall()
+    if not subs:
+        raise HTTPException(404, "Belum ada perangkat yang mengaktifkan pengingat.")
+    payload = {"title": "Monitor Palawija: uji pengingat", "body": "Pengingat sudah aktif di perangkat ini.", "url": "/"}
+    for sub in subs:
+        if push_send(sub, payload) == "gone":
+            conn.execute("DELETE FROM palawija_push_subscriptions WHERE id=%s", (sub["id"],))
+    return {"ok": True, "perangkat": len(subs)}
+
+
+@app.get("/api/cron/reminders")
+def cron_reminders(authorization: Optional[str] = Header(default=None), conn=Depends(db)):
+    """Dipanggil otomatis setiap pagi oleh Vercel Cron. Wajib membawa CRON_SECRET."""
+    secret = os.getenv("CRON_SECRET", "").strip()
+    if not secret or authorization != f"Bearer {secret}":
+        raise HTTPException(401, "Tidak diizinkan.")
+    if not vapid_ready():
+        return {"ok": False, "alasan": "VAPID belum diisi"}
+    today = local_today()
+    owners = conn.execute("SELECT DISTINCT owner_id FROM palawija_push_subscriptions").fetchall()
+    terkirim = gagal = 0
+    for row in owners:
+        hari_ini, terlambat = _pending_counts(conn, row["owner_id"], today)
+        payload = build_message(hari_ini, terlambat)
+        if not payload:
+            continue
+        subs = conn.execute("SELECT * FROM palawija_push_subscriptions WHERE owner_id=%s", (row["owner_id"],)).fetchall()
+        for sub in subs:
+            hasil = push_send(sub, payload)
+            if hasil == "ok":
+                terkirim += 1
+            else:
+                gagal += 1
+                if hasil == "gone":
+                    conn.execute("DELETE FROM palawija_push_subscriptions WHERE id=%s", (sub["id"],))
+    return {"ok": True, "terkirim": terkirim, "gagal": gagal, "tanggal": today.isoformat()}

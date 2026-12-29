@@ -211,6 +211,31 @@ for _st in PROTOKOL:
                    "catatan": "Sumber: BPTP Bengkulu (Kementan) 2021. Panen pagi hari, tidak saat hujan."})
     PROTOKOL_CABAI_MERAH.append(_c)
 
+
+def _buat_cabai(veg_akhir, gen_mulai, ca_mulai, panen_mulai, panen_akhir, interval_panen, label_panen, cat_panen):
+    out = []
+    for st in PROTOKOL:
+        c = dict(st)
+        if c["kode"] == "npk-vegetatif":
+            c["hst_selesai"] = veg_akhir
+        elif c["kode"] == "peralihan-generatif":
+            c["hst_mulai"] = c["hst_selesai"] = gen_mulai
+        elif c["kode"] == "kalium-generatif":
+            c["hst_mulai"] = gen_mulai + 5
+            c["hst_selesai"] = panen_mulai + 15
+        elif c["kode"] == "kalsium-buah":
+            c["hst_mulai"] = ca_mulai
+            c["hst_selesai"] = panen_mulai + 20
+        elif c["kode"] == "panen":
+            c.update({"hst_mulai": panen_mulai, "hst_selesai": panen_akhir, "interval": interval_panen, "nama": label_panen, "catatan": cat_panen})
+        out.append(c)
+    return out
+
+PROTOKOL_RAWIT_SETAN = _buat_cabai(42, 45, 55, 90, 180, 5, "Panen cabai rawit setan/merah bertahap (mulai 90 HST, petik 5 hari sekali)", "Cabai rawit tipe frutescens (Ori/Kaliber/Dewata) berumur panjang; petik tangkai buah penuh saat merah cerah.")
+PROTOKOL_RAWIT_HIJAU = _buat_cabai(35, 35, 45, 80, 150, 5, "Panen cabai rawit hijau/biasa bertahap (mulai 80 HST, petik 5 hari sekali)", "Dipetik saat buah hijau tua padat bernas sebelum berubah warna.")
+PROTOKOL_CABAI_KERITING = _buat_cabai(30, 30, 42, 75, 140, 4, "Panen cabai merah keriting (CMK) bertahap (mulai 75 HST, petik 4 hari sekali)", "Waspada antraknosa/patek saat tajuk rimbun; panen pagi hari.")
+PROTOKOL_CABAI_BESAR = _buat_cabai(28, 28, 38, 68, 125, 4, "Panen cabai merah/hijau besar (CMB) bertahap (mulai 68 HST, petik 4 hari sekali)", "Tipe genjah berbuah besar; jaga kecukupan Kalsium dan perangkap lalat buah.")
+
 # Pemilih protokol. Urutan aturan penting: yang lebih spesifik ditaruh lebih dulu.
 ATURAN_PROTOKOL = [
     (("padi",), "Padi", "PROTOKOL_PADI"),
@@ -223,7 +248,11 @@ ATURAN_PROTOKOL = [
     (("tebu",), "Tebu", "PROTOKOL_TEBU"),
     (("tomat",), "Tomat", "PROTOKOL_TOMAT"),
     (("terong",), "Terong", "PROTOKOL_TERONG"),
+    (("rawit hijau", "rawit biasa"), "Cabai rawit hijau", "PROTOKOL_RAWIT_HIJAU"),
+    (("rawit setan", "rawit domba", "rawit merah"), "Cabai rawit setan / merah", "PROTOKOL_RAWIT_SETAN"),
     (("rawit",), "Cabai rawit", "PROTOKOL"),
+    (("keriting", "cmk"), "Cabai merah keriting (CMK)", "PROTOKOL_CABAI_KERITING"),
+    (("besar", "cmb", "hijau besar", "gendot"), "Cabai besar (CMB)", "PROTOKOL_CABAI_BESAR"),
     (("cabai", "cabe"), "Cabai merah", "PROTOKOL_CABAI_MERAH"),
 ]
 

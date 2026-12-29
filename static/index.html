@@ -493,6 +493,27 @@ function todayISO() { return new Date().toISOString().slice(0, 10); }
 function current() { return data.plants.find(p => p.id === selected) || null; }
 
 const FASE_KOMODITAS = {
+  rawit_setan: [
+    {id:"vegetatif-awal", nama:"Vegetatif awal (Pembentukan cabang Y & tajuk)", rentang:"0–45 HST", batas:45, fokus:"Pertumbuhan akar dalam, batang kokoh & percabangan produktif maksimal", nutrisi:"NPK 16-16-16, asam humat & pupuk daun vegetatif (jangan terburu-buru Kalium tinggi)", waspada:["Kutu kebul & virus kuning (Gemini)","Thrips","Tungau","Layu bakteri/fusarium"]},
+    {id:"vegetatif-lanjut", nama:"Pembungaan & Pembentukan buah awal", rentang:"46–70 HST", batas:70, fokus:"Merangsang pembungaan serempak di setiap ketiak cabang & cegah rontok", nutrisi:"Peralihan ke KNO3 / NPK 13-0-46, MKP & Kalsium Boron", waspada:["Thrips & tungau pucuk","Ulat grayak","Bercak daun Cercospora"]},
+    {id:"generatif", nama:"Generatif & Panen berkelanjutan (Umur panjang)", rentang:"71–180+ HST", batas:999, fokus:"Pemasakan buah merah serempak & menjaga tunas bunga baru terus muncul", nutrisi:"Kalium tinggi (KNO3/ZK), Kalsium Nitrat & pupuk mikro rutin pascapetik", waspada:["Lalat buah","Antraknosa (patek)","Ulat buah","Busuk phytophthora"]}
+  ],
+  rawit_hijau: [
+    {id:"vegetatif-awal", nama:"Vegetatif awal (Tunas & percabangan)", rentang:"0–35 HST", batas:35, fokus:"Perakaran kuat dan pembentukan kanopi daun hijau sehat", nutrisi:"NPK 16-16-16 & pupuk daun multi-nutrisi", waspada:["Thrips","Kutu daun","Rebah semai","Gulma"]},
+    {id:"vegetatif-lanjut", nama:"Pembungaan & Pengisian buah muda", rentang:"36–55 HST", batas:55, fokus:"Pembentukan bakal buah lebat & pencegahan kerontokan bunga", nutrisi:"KNO3, MKP & Kalsium Boron", waspada:["Tungau","Ulat daun","Bercak daun"]},
+    {id:"generatif", nama:"Generatif & Panen petik hijau berkala", rentang:"56–150 HST", batas:999, fokus:"Pembesaran buah hijau bernas & regenerasi bunga setelah petik", nutrisi:"NPK seimbang + Kalium & Kalsium", waspada:["Lalat buah","Ulat buah","Antraknosa"]}
+  ],
+  cmk: [
+    {id:"vegetatif-awal", nama:"Vegetatif awal (Pembentukan tajuk)", rentang:"0–30 HST", batas:30, fokus:"Pertumbuhan batang utama kokoh & percabangan seimbang", nutrisi:"NPK 16-16-16 & asam humat", waspada:["Thrips","Kutu kebul (virus kuning)","Layu fusarium"]},
+    {id:"vegetatif-lanjut", nama:"Pembungaan & Pembentukan buah keriting", rentang:"31–50 HST", batas:50, fokus:"Pemanjangan buah keriting & perlindungan tajuk rimbun dari jamur", nutrisi:"NPK 13-0-46 / KNO3, MKP & Kalsium Boron", waspada:["Antraknosa (patek)","Bercak daun Cercospora","Tungau"]},
+    {id:"generatif", nama:"Generatif & Panen merah bertahap", rentang:"51–140 HST", batas:999, fokus:"Pematangan buah merah menyala, bobot buah & ketahanan simpan", nutrisi:"Kalium tinggi & Kalsium Nitrat (cegah busuk ujung buah)", waspada:["Antraknosa","Lalat buah","Ulat buah"]}
+  ],
+  cmb: [
+    {id:"vegetatif-awal", nama:"Vegetatif awal (Genjah)", rentang:"0–28 HST", batas:28, fokus:"Perakaran cepat & batang kokoh menopang buah besar", nutrisi:"NPK 16-16-16 & pupuk daun", waspada:["Thrips","Kutu daun","Layu bakteri"]},
+    {id:"vegetatif-lanjut", nama:"Pembungaan & Pembesaran buah awal", rentang:"29–45 HST", batas:45, fokus:"Pembentukan dinding buah tebal & pencegahan busuk ujung buah", nutrisi:"KNO3, MKP & Kalsium Nitrat intensif", waspada:["Busuk ujung buah (kurang Kalsium)","Lalat buah","Busuk phytophthora"]},
+    {id:"generatif", nama:"Generatif & Panen buah besar", rentang:"46–125 HST", batas:999, fokus:"Bobot maksimal buah besar & warna mengilap", nutrisi:"Kalium tinggi (ZK/KNO3) & Kalsium", waspada:["Lalat buah","Antraknosa","Ulat buah"]}
+  ],
+
   tomat: [
     {id:"vegetatif-awal", nama:"Vegetatif awal (Perakaran & pasang ajir)", rentang:"0–30 HST", batas:30, fokus:"Perakaran kuat, pemasangan ajir/turus sejak awal", nutrisi:"NPK 16-16-16 berkala, kompos matang, SP-36 saat tanam", waspada:["Kutu kebul","Layu bakteri","Ulat grayak"]},
     {id:"vegetatif-lanjut", nama:"Vegetatif lanjut & pembungaan", rentang:"31–45 HST", batas:45, fokus:"Pembungaan dan pemangkasan wiwilan (tunas air)", nutrisi:"Kurangi urea, mulai kalium (KNO3 / MKP)", waspada:["Thrips","Bercak daun","Busuk daun"]},
@@ -546,6 +567,11 @@ const FASE_KOMODITAS = {
 };
 function faseListFor(crop) {
   const n = (crop || "").toLowerCase();
+  
+  if (n.includes("rawit hijau") || n.includes("rawit biasa")) return FASE_KOMODITAS.rawit_hijau;
+  if (n.includes("rawit")) return FASE_KOMODITAS.rawit_setan;
+  if (n.includes("keriting") || n.includes("cmk")) return FASE_KOMODITAS.cmk;
+  if (n.includes("besar") || n.includes("cmb") || n.includes("gendot")) return FASE_KOMODITAS.cmb;
   if (n.includes("padi")) return FASE_KOMODITAS.padi;
   if (n.includes("jagung")) return FASE_KOMODITAS.jagung;
   if (n.includes("bawang")) return FASE_KOMODITAS.bawang;

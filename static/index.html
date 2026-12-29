@@ -670,7 +670,7 @@ function render() {
 function renderPicker() {
   const ps = data.plants;
   $("plantPicker").innerHTML = ps.length
-    ? ps.map(p => `<option value="${esc(p.id)}" ${p.id === selected ? "selected" : ""}>${esc(p.name)}</option>`).join("")
+    ? ps.map(p => `<option value="${esc(p.id)}" ${p.id === selected ? "selected" : ""}>${esc(p.name)} — ${esc(p.crop_type)}</option>`).join("")
     : `<option value="">Belum ada kebun</option>`;
   $("plantPicker").disabled = !ps.length;
 }
@@ -879,8 +879,18 @@ async function renderFase() {
     renderDashboard(); renderKebun();
   }
   const cur = current() ? phaseOf(current().age_hst) : null;
-  const listFase = faseListFor(current() && current().crop_type);
-  $("faseGrid").innerHTML = listFase.map((f, i) => `
+  const p = current();
+  const listFase = faseListFor(p && p.crop_type);
+  const infoBox = p
+    ? `<div class="card" style="grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;margin-bottom:2px">
+        <div><span class="small muted">Kebun &amp; Komoditas Terpilih</span><h3 style="margin:2px 0 0">${esc(p.name)} — <span style="color:#1b6b3a">${esc(p.crop_type)}</span></h3></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="pill ok">Umur: ${p.age_hst ?? 0} HST</span>
+          ${p.location ? `<span class="pill">${esc(p.location)}</span>` : ""}
+        </div>
+      </div>`
+    : "";
+  $("faseGrid").innerHTML = infoBox + listFase.map((f, i) => `
     <article class="phase ${f.id === cur ? "current" : ""}">
       <div class="num">${i + 1}</div>
       ${f.id === cur ? `<span class="pill ok" style="margin-bottom:8px">Fase kebun terpilih</span>` : ""}

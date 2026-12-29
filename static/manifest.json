@@ -35,5 +35,12 @@
       "type": "image/svg+xml",
       "purpose": "any"
     }
-  ]
+  ],
+  "categories": [
+    "productivity",
+    "lifestyle",
+    "business"
+  ],
+  "prefer_related_applications": false,
+  "dir": "ltr"
 }

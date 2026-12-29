@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b2a1b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="description" content="Monitor Palawija Pro: pantau kebun, jadwal pupuk, katalog pupuk dan pestisida, serta kesehatan tanaman.">
 <title>Monitor Palawija Pro</title>
 <link rel="manifest" href="/static/manifest.json">
@@ -19,7 +20,7 @@
 }
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer;border:0;border-radius:12px;padding:10px 16px;background:var(--green-600);color:#fff;font-weight:700;transition:transform .12s,background .15s}
 button:hover{background:var(--green-700)}
@@ -179,6 +180,33 @@ label{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.2px}
   .app{display:block}.main{padding:0}body{background:#fff}
   .card{box-shadow:none;break-inside:avoid}
 }
+/* ---------- Gaya premium ---------- */
+.ic{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+.ic.sm{width:15px;height:15px}
+.sidebar{background:radial-gradient(120% 55% at 0% 0%,#2b7a4f55 0,transparent 60%),linear-gradient(180deg,#0b2a1b,#0f3322 55%,#0b2a1b);box-shadow:inset -1px 0 0 #ffffff12}
+.nav button{gap:12px;font-size:14.5px}
+.nav .ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#ffffff12;color:#bfe3c8;font-size:0}
+.nav .ico .ic{width:19px;height:19px}
+.nav button.active{background:linear-gradient(135deg,#2b7a4f,#1f5a3c);box-shadow:0 10px 24px #0b2a1b80,inset 0 0 0 1px #ffffff1a}
+.nav button.active .ico{background:linear-gradient(135deg,#ffb300,#ef6c00);color:#fff;box-shadow:0 6px 14px #ef6c0055}
+.card{box-shadow:0 1px 2px #0b2a1b0d,0 14px 34px #0b2a1b12}
+.stat{transition:transform .2s,box-shadow .2s}
+.stat:hover{transform:translateY(-3px);box-shadow:0 2px 4px #0b2a1b10,0 22px 40px #0b2a1b1a}
+.stat .bubble{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#e6f4e2,#bfe3c0);color:#1f5a3c;box-shadow:inset 0 0 0 1px #ffffffaa}
+.stat .bubble .ic{width:22px;height:22px}
+.stat.warn .bubble{background:linear-gradient(135deg,#fff1d6,#ffd48a);color:#9a5a12}
+button{box-shadow:0 6px 18px #1f5a3c2e;letter-spacing:.1px}
+button.ghost{box-shadow:none}
+button.sm .ic,button.ghost .ic{color:currentColor}
+.hero{background:radial-gradient(80% 140% at 100% 0%,#ffb30040,transparent 55%),linear-gradient(120deg,#0b2a1b,#1f6b47 70%,#2b7a4f);box-shadow:0 22px 44px #0b2a1b3d;padding:26px 30px}
+.hero h2{font-size:26px;font-weight:800;letter-spacing:-.4px}
+.hero-art{width:170px;height:auto;filter:drop-shadow(0 14px 26px #0b2a1b66)}
+.hero .big{opacity:1}
+.topbar h1{font-weight:800;letter-spacing:-.5px}
+.plant{border-radius:18px}
+.plant.active{box-shadow:0 14px 30px #2b7a4f26}
+.bottomnav button .ic{width:20px;height:20px}
+.bottomnav button.active{background:linear-gradient(135deg,#e6f4e2,#cfe9c6)}
 /* ---------- Responsive ---------- */
 @media (max-width:1040px){.g-4{grid-template-columns:repeat(2,1fr)}.g-2,.g-3{grid-template-columns:1fr}}
 @media (max-width:820px){
@@ -197,6 +225,7 @@ label{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.2px}
   .stat .v{font-size:24px}
   .formgrid{grid-template-columns:1fr}
   .hero .big{display:none}
+  .hero-art{display:none}
   .row{flex-direction:column;align-items:flex-start}
   .row .acts{justify-content:flex-start}
   .item-grid{grid-template-columns:1fr}
@@ -206,6 +235,7 @@ label{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.2px}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol><symbol id="i-field" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V10"/><path d="M12 10c-2.5-3.5-6-3.5-8-2 1.2 3.4 4.6 4.2 8 2z"/><path d="M12 10c2.5-3.5 6-3.5 8-2-1.2 3.4-4.6 4.2-8 2z"/><path d="M12 17c-2.5-2.5-5-2.5-7-1.2 1.2 2.6 4.2 3.2 7 1.2z"/><path d="M12 17c2.5-2.5 5-2.5 7-1.2-1.2 2.6-4.2 3.2-7 1.2z"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol><symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></symbol><symbol id="i-bug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="8" height="12" rx="4"/><path d="M12 8V5M9 3l3 2 3-2M4 12h4M16 12h4M4 18l4-2M20 18l-4-2M4 6l4 2M20 6l-4 2"/></symbol><symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol><symbol id="i-notes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol><symbol id="i-report" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol><symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></symbol><symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></symbol><symbol id="i-sprout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-9"/><path d="M12 13c0-4 3-7 8-7 0 4-3 7-8 7z"/><path d="M12 15c0-3-2-5-6-5 0 3 2 5 6 5z"/></symbol><symbol id="i-skip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l10 8-10 8z"/><path d="M19 5v14"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="4"/></symbol></svg>
 
 <!-- ============ LOGIN / DAFTAR ============ -->
 <div id="authView" class="auth-wrap">
@@ -234,14 +264,14 @@ label{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.2px}
     <aside class="sidebar">
       <div class="brand"><div class="logo"><img src="/static/logo.svg" alt="Logo Monitor Palawija" width="44" height="44" style="display:block;border-radius:12px"></div><div><b>MONITOR PALAWIJA</b><small>Pusat kendali kebun</small></div></div>
       <nav class="nav" id="navDesktop">
-        <button data-tab="dashboard"><span class="ico">🏠</span>Dasbor</button>
-        <button data-tab="kebun"><span class="ico">🌾</span>Kebun saya</button>
-        <button data-tab="jadwal"><span class="ico">📅</span>Jadwal perawatan<span class="count" id="navDue" hidden></span></button>
-        <button data-tab="katalog"><span class="ico">🧪</span>Katalog pupuk & pestisida</button>
-        <button data-tab="hama"><span class="ico">🦠</span>Hama & penyakit</button>
-        <button data-tab="fase"><span class="ico">🧭</span>Panduan fase tanam</button>
-        <button data-tab="catatan"><span class="ico">📝</span>Catatan & pemantauan</button>
-        <button data-tab="laporan"><span class="ico">📤</span>Laporan & ekspor</button>
+        <button data-tab="dashboard"><span class="ico"><svg class="ic"><use href="#i-home"/></svg></span>Dasbor</button>
+        <button data-tab="kebun"><span class="ico"><svg class="ic"><use href="#i-field"/></svg></span>Kebun saya</button>
+        <button data-tab="jadwal"><span class="ico"><svg class="ic"><use href="#i-calendar"/></svg></span>Jadwal perawatan<span class="count" id="navDue" hidden></span></button>
+        <button data-tab="katalog"><span class="ico"><svg class="ic"><use href="#i-flask"/></svg></span>Katalog pupuk & pestisida</button>
+        <button data-tab="hama"><span class="ico"><svg class="ic"><use href="#i-bug"/></svg></span>Hama & penyakit</button>
+        <button data-tab="fase"><span class="ico"><svg class="ic"><use href="#i-route"/></svg></span>Panduan fase tanam</button>
+        <button data-tab="catatan"><span class="ico"><svg class="ic"><use href="#i-notes"/></svg></span>Catatan & pemantauan</button>
+        <button data-tab="laporan"><span class="ico"><svg class="ic"><use href="#i-report"/></svg></span>Laporan & ekspor</button>
       </nav>
       <div class="foot">
         <div id="userEmail" style="word-break:break-all;margin-bottom:2px"></div>
@@ -262,13 +292,13 @@ label{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.2px}
       <section id="tab-dashboard" class="tab">
         <div class="card hero" style="margin-bottom:14px">
           <div><h2>Rawat hari ini,<br>panen lebih terarah.</h2><p id="heroText">Pantau umur tanaman, jadwal perawatan, dan perkembangan kebun.</p></div>
-          <div class="big">🌾</div>
+          <div class="big"><svg class="hero-art" viewBox="0 0 160 120" aria-hidden="true"><defs><linearGradient id="sunG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd54f"/><stop offset="1" stop-color="#ff8f00"/></linearGradient></defs><circle cx="80" cy="62" r="38" fill="url(#sunG)"/><rect x="20" y="60" width="120" height="5" fill="#0b2a1b" opacity=".35"/><path d="M18 72 Q80 64 142 72 L142 80 Q80 72 18 80Z" fill="#c5e063"/><path d="M18 86 Q80 78 142 86 L142 94 Q80 86 18 94Z" fill="#7cb342"/><path d="M18 100 Q80 92 142 100 L142 108 Q80 100 18 108Z" fill="#43a047"/></svg></div>
         </div>
         <div class="grid g-4" style="margin-bottom:14px">
-          <article class="card stat"><div class="bubble">🌾</div><div class="k">Kebun</div><div class="v" id="statPlants">0</div><div class="d">Kebun terdaftar</div></article>
-          <article class="card stat"><div class="bubble">🌱</div><div class="k">Tanaman</div><div class="v" id="statTotal">0</div><div class="d">Batang tanaman</div></article>
-          <article class="card stat" id="statDueCard"><div class="bubble">⏰</div><div class="k">Perlu aksi</div><div class="v" id="statDue">0</div><div class="d">Jadwal hari ini atau terlambat</div></article>
-          <article class="card stat"><div class="bubble">💚</div><div class="k">Kondisi</div><div class="v" id="statHealthy">—</div><div class="d">Rata-rata tanaman sehat</div></article>
+          <article class="card stat"><div class="bubble"><svg class="ic"><use href="#i-field"/></svg></div><div class="k">Kebun</div><div class="v" id="statPlants">0</div><div class="d">Kebun terdaftar</div></article>
+          <article class="card stat"><div class="bubble"><svg class="ic"><use href="#i-sprout"/></svg></div><div class="k">Tanaman</div><div class="v" id="statTotal">0</div><div class="d">Batang tanaman</div></article>
+          <article class="card stat" id="statDueCard"><div class="bubble"><svg class="ic"><use href="#i-clock"/></svg></div><div class="k">Perlu aksi</div><div class="v" id="statDue">0</div><div class="d">Jadwal hari ini atau terlambat</div></article>
+          <article class="card stat"><div class="bubble"><svg class="ic"><use href="#i-heart"/></svg></div><div class="k">Kondisi</div><div class="v" id="statHealthy">—</div><div class="d">Rata-rata tanaman sehat</div></article>
         </div>
         <div class="grid g-2">
           <section class="card">
@@ -378,12 +408,12 @@ label{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.2px}
   </div>
 
   <nav class="bottomnav" id="navMobile">
-    <button data-tab="dashboard"><span class="ico">🏠</span>Dasbor</button>
-    <button data-tab="kebun"><span class="ico">🌾</span>Kebun</button>
-    <button data-tab="jadwal"><span class="ico">📅</span>Jadwal</button>
-    <button data-tab="katalog"><span class="ico">🧪</span>Katalog</button>
-    <button data-tab="catatan"><span class="ico">📝</span>Catatan</button>
-    <button data-tab="hama"><span class="ico">🦠</span>Hama</button>
+    <button data-tab="dashboard"><span class="ico"><svg class="ic"><use href="#i-home"/></svg></span>Dasbor</button>
+    <button data-tab="kebun"><span class="ico"><svg class="ic"><use href="#i-field"/></svg></span>Kebun</button>
+    <button data-tab="jadwal"><span class="ico"><svg class="ic"><use href="#i-calendar"/></svg></span>Jadwal</button>
+    <button data-tab="katalog"><span class="ico"><svg class="ic"><use href="#i-flask"/></svg></span>Katalog</button>
+    <button data-tab="catatan"><span class="ico"><svg class="ic"><use href="#i-notes"/></svg></span>Catatan</button>
+    <button data-tab="hama"><span class="ico"><svg class="ic"><use href="#i-bug"/></svg></span>Hama</button>
   </nav>
 </div>
 
@@ -732,7 +762,7 @@ async function renderLaporan() {
       <div class="card" style="margin-bottom:14px">
         <div class="card-h">
           <div><h3>${esc(rep.plant.name)}</h3><p>${esc(rep.plant.crop_type)} · ditanam ${esc(rep.plant.planted_on)} · ${r.umur_hst} HST</p></div>
-          <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost sm" id="printBtn">🖨 Cetak / simpan PDF</button><button class="ghost sm" id="jsonBtn">↓ Unduh JSON</button></div>
+          <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost sm" id="printBtn"><svg class="ic sm"><use href="#i-print"/></svg> Cetak / simpan PDF</button><button class="ghost sm" id="jsonBtn"><svg class="ic sm"><use href="#i-download"/></svg> Unduh JSON</button></div>
         </div>
         <div class="grid g-4">
           <div class="card stat"><div class="k">Kepatuhan</div><div class="v">${r.kepatuhan_persen == null ? "—" : r.kepatuhan_persen + "%"}</div><div class="d">Kegiatan jatuh tempo yang selesai</div></div>
@@ -990,7 +1020,7 @@ async function renderTimelineBox() {
       ${grup("🟡 Hari ini", hariIni, "Tidak ada kegiatan hari ini.")}
       ${grup("🟢 Mendatang", mendatang.slice(0, 40), "Belum ada kegiatan mendatang. Klik \u201cBuat jadwal protokol\u201d.")}
       ${grup("✅ Selesai", selesai, "Belum ada kegiatan yang diselesaikan.")}
-      ${dilewati.length ? grup("⏭ Dilewati", dilewati, "") : ""}`;
+      ${dilewati.length ? grup("Dilewati", dilewati, "") : ""}`;
   } catch (e) { box.innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
 }
 function taskRow(t) {
@@ -1001,15 +1031,15 @@ function taskRow(t) {
     : `<span class="pill info">${t.days_left} hari lagi</span>`;
   const sumber = t.sumber === "protokol" ? "protokol" : "manual";
   const aksi = t.status === "terjadwal"
-    ? `<button class="sm" data-task="${t.id}" data-act="selesai">✓ Selesai</button><button class="ghost sm" data-task="${t.id}" data-act="lewati">⏭</button>`
+    ? `<button class="sm" data-task="${t.id}" data-act="selesai">✓ Selesai</button><button class="ghost sm" data-task="${t.id}" data-act="lewati"><svg class="ic sm"><use href="#i-skip"/></svg></button>`
     : `<button class="ghost sm" data-task="${t.id}" data-act="buka">↺ Buka lagi</button>`;
   return `<div class="row">
     <div><div class="t">${esc(t.nama)}</div>
       <div class="s">${esc(t.due_on)} · HST ${t.hst ?? "—"} · ${esc(t.kategori || t.jenis)} · ${sumber}${t.catatan ? "<br>" + esc(t.catatan) : ""}</div></div>
     <div class="acts">${badge}${aksi}
-      <button class="ghost sm" data-task="${t.id}" data-act="geser" title="Geser tanggal">📅</button>
-      <button class="ghost sm" data-task="${t.id}" data-act="ubah" title="Ubah">✏️</button>
-      <button class="danger sm" data-task="${t.id}" data-act="hapus" title="Hapus">🗑</button>
+      <button class="ghost sm" data-task="${t.id}" data-act="geser" title="Geser tanggal"><svg class="ic sm"><use href="#i-calendar"/></svg></button>
+      <button class="ghost sm" data-task="${t.id}" data-act="ubah" title="Ubah"><svg class="ic sm"><use href="#i-pencil"/></svg></button>
+      <button class="danger sm" data-task="${t.id}" data-act="hapus" title="Hapus"><svg class="ic sm"><use href="#i-trash"/></svg></button>
     </div></div>`;
 }
 async function taskAction(id, act) {

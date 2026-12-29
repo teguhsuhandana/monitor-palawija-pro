@@ -1334,13 +1334,22 @@ function renderLeafResult(h) {
         <span class="pill info">${Math.round(k.keyakinan * 100)}%</span>
       </div>`).join("")
       : `<div class="muted small">Tidak ada kemungkinan yang kuat dari foto ini.</div>`}
-    <h4 class="grp">Saran umum</h4><p>${esc(h.saran_umum)}</p>
+    <h4 class="grp">Saran umum</h4><p style="line-height:1.55">${formatSaranAI(h.saran_umum)}</p>
     ${h.perlu_ahli ? `<div class="warning-note">⚠️ Disarankan konsultasi dengan penyuluh pertanian.</div>` : ""}
     <p class="small muted">${esc(h.disclaimer)}</p>
     <div id="leafRekomBox" style="margin-top:10px"></div><p class="small muted">Ketuk masalah di atas untuk filter lengkap di bawah.</p>`;
   renderLeafRekom(h);
 }
 
+
+
+function formatSaranAI(txt) {
+  let s = esc(txt || "");
+  s = s.replace(/\s*\((1|2|3)\)\s*([^:]+:)/g, (_, n, judul) => `${n === "1" ? "" : "<br><br>"}<strong style="color:#0f2318">(${n}) ${judul}</strong>`);
+  const kimia = ["mankozeb","klorotalonil","metalaksil","dimetomorf","simoksanil","difenokonazol","tebukonazol","heksakonazol","azoksistrobin","piraklostrobin","propineb","trisiklazol","isoprotiolan","karbendazim","metil tiofanat","abamektin","emamektin benzoat","spinetoram","klorfenapir","klorantraniliprol","fipronil","dimehipo","pimetrozin","buprofezin","dinotefuran","tiametoksam","imidakloprid","profenofos","metomil","lamda-sihalotrin","sipermetrin","karbofuran","tembaga hidroksida","streptomisin sulfat","asam oksolinat","kasugamisin","propargit","piridaben","bifenazat","glifosat","paraquat","bispiribak sodium","metil metsulfuron","pendimetalin","trichoderma","beauveria bassiana","metarhizium anisopliae","bacillus thuringiensis","paenibacillus polymyxa","peronosclerospora","phytophthora","ralstonia solanacearum","fusarium","alternaria porri","cercospora","pyricularia oryzae","bemisia tabaci","myzus persicae","spodoptera","helicoverpa","bactrocera","liriomyza","meloidogyne","rhizoctonia"];
+  const re = new RegExp("\\b(" + kimia.join("|") + ")\\b", "gi");
+  return s.replace(re, "<em>$1</em>");
+}
 
 async function renderLeafRekom(h) {
   const box = $("leafRekomBox");
@@ -1349,7 +1358,7 @@ async function renderLeafRekom(h) {
   if (!top || !top.kode) return;
   try {
     const [probs, cat] = await Promise.all([
-      window._probs ? Promise.resolve(window._probs) : publicApi("/api/protocol/problems").then(r => window._probs = r.problems),
+      window._probs ? Promise.resolve(window._probs) : publicApi("/api/problems").then(r => window._probs = r.problems),
       window._allCat ? Promise.resolve(window._allCat) : publicApi("/api/catalog").then(r => window._allCat = r.items)
     ]);
     const prob = probs.find(p => p.kode === top.kode);

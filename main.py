@@ -16,7 +16,7 @@ from psycopg.rows import dict_row
 from pydantic import BaseModel, Field
 
 from protocol import build_timeline, PROBLEMS, PROBLEM_BY_KODE
-from leaf_ai import ai_enabled, build_request, call_gemini, parse_result
+from leaf_ai import GeminiError, ai_enabled, build_request, call_gemini, cek_koneksi, parse_result
 from push_reminders import build_message, send as push_send, vapid_ready
 from catalog import ITEMS as CATALOG_ITEMS, KATEGORI as CATALOG_KATEGORI
 
@@ -542,9 +542,9 @@ def leaf_check(plant_id: str, body: LeafIn, user=Depends(current_user), conn=Dep
     owned_plant(conn, plant_id, user["id"])
     try:
         raw = call_gemini(build_request(body.image_base64, body.mime_type))
-    except Exception as exc:
-        logger.exception("Gemini request failed (exception_type=%s)", type(exc).__name__)
-        raise HTTPException(502, "Layanan analisis foto tidak merespons. Coba lagi beberapa saat lagi.") from exc
+    except GeminiError as exc:
+        logger.warning("Gemini error kode=%s", exc.kode)
+        raise HTTPException(502, exc.pesan) from exc
     try:
         result = parse_result(raw)
     except ValueError as exc:
@@ -650,3 +650,9 @@ def cron_reminders(authorization: Optional[str] = Header(default=None), conn=Dep
                 if hasil == "gone":
                     conn.execute("DELETE FROM palawija_push_subscriptions WHERE id=%s", (sub["id"],))
     return {"ok": True, "terkirim": terkirim, "gagal": gagal, "tanggal": today.isoformat()}
+
+
+@app.get("/api/ai/status")
+def ai_status(user=Depends(current_user)):
+    """Cek apakah kunci dan model Gemini berfungsi (dipakai tombol 'Cek layanan AI')."""
+    return cek_koneksi()

@@ -6,6 +6,7 @@ Memakai pustaka standar Python (urllib), sehingga tidak menambah dependensi.
 import json
 import os
 import re
+import urllib.error
 import urllib.request
 
 from protocol import PROBLEMS
@@ -37,15 +38,57 @@ def build_request(image_base64: str, mime_type: str) -> dict:
     }
 
 
-def call_gemini(payload: dict, timeout: int = 45) -> str:
+class GeminiError(Exception):
+    """Gagal memanggil Gemini. 'pesan' sudah dalam bahasa yang mudah dipahami."""
+
+    def __init__(self, kode: int, pesan: str):
+        super().__init__(pesan)
+        self.kode = kode
+        self.pesan = pesan
+
+
+PESAN_HTTP = {
+    400: "Permintaan ditolak Gemini. Coba foto lain dengan format JPG atau PNG.",
+    401: "Kunci GEMINI_API_KEY tidak valid. Buat ulang kunci di aistudio.google.com lalu perbarui di Vercel.",
+    403: "Kunci GEMINI_API_KEY tidak diizinkan. Pastikan kunci aktif dan layanan Gemini API diaktifkan untuk akun itu.",
+    404: "Nama model di GEMINI_MODEL tidak ditemukan. Hapus variabel GEMINI_MODEL di Vercel agar memakai nilai bawaan.",
+    429: "Kuota gratis Gemini sudah habis untuk saat ini. Coba lagi nanti, biasanya besok.",
+    500: "Layanan Gemini sedang bermasalah. Coba lagi beberapa menit lagi.",
+    503: "Layanan Gemini sedang sibuk. Coba lagi beberapa menit lagi.",
+}
+
+
+def call_gemini(payload: dict, timeout: int = 25) -> str:
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
     model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip()
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     req = urllib.request.Request(
         url, data=json.dumps(payload).encode("utf-8"), method="POST",
-        headers={"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    return data["candidates"][0]["content"]["parts"][0]["text"]
+        headers={"Content-Type": "application/json", "x-goog-api-key": key})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", "ignore")[:300].replace(key, "***") if key else ""
+        pesan = PESAN_HTTP.get(exc.code, f"Gemini menolak permintaan (kode {exc.code}).")
+        raise GeminiError(exc.code, f"{pesan} Detail dari Google: {detail}") from exc
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        raise GeminiError(0, "Tidak dapat terhubung ke Gemini (koneksi terputus atau waktu habis). Coba lagi.") from exc
+    try:
+        return data["candidates"][0]["content"]["parts"][0]["text"]
+    except (KeyError, IndexError, TypeError) as exc:
+        raise GeminiError(0, "Gemini tidak mengirim jawaban. Foto mungkin diblokir oleh filter keamanan. Coba foto lain.") from exc
+
+
+def cek_koneksi() -> dict:
+    """Uji ringan untuk memastikan kunci dan model berfungsi."""
+    if not ai_enabled():
+        return {"aktif": False, "pesan": "GEMINI_API_KEY belum diisi di Vercel."}
+    try:
+        teks = call_gemini({"contents": [{"parts": [{"text": "Balas dengan satu kata: OK"}]}]}, timeout=20)
+        return {"aktif": True, "pesan": "Berhasil. Kunci dan model Gemini berfungsi. Jawaban uji: " + teks.strip()[:30]}
+    except GeminiError as exc:
+        return {"aktif": False, "pesan": exc.pesan}
 
 
 def parse_result(text: str) -> dict:

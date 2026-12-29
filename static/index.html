@@ -413,6 +413,7 @@ button.sm .ic,button.ghost .ic{color:currentColor}
               </label>
               <img id="leafPreview" alt="" style="width:100%;border-radius:12px;margin-top:10px;display:none">
               <button id="leafBtn" style="width:100%;margin-top:10px">Analisis foto</button>
+              <button id="leafCek" class="ghost" style="width:100%;margin-top:8px">Cek layanan AI</button>
             </div>
             <div id="leafResult"><div class="empty">Hasil analisis akan tampil di sini.</div></div>
           </div>
@@ -1347,6 +1348,13 @@ $("btnPengingat").onclick = togglePengingat;
 updatePengingatBtn();
 $("leafFile").onchange = leafPreview;
 $("leafBtn").onclick = analyzeLeaf;
+$("leafCek").onclick = async () => {
+  $("leafResult").innerHTML = `<div class="empty">Mengecek layanan AI…</div>`;
+  try {
+    const r = await api("/api/ai/status");
+    $("leafResult").innerHTML = `<div class="empty"><span class="pill ${r.aktif ? "ok" : "late"}">${r.aktif ? "Siap" : "Bermasalah"}</span><p style="margin:10px 0 0">${esc(r.pesan)}</p></div>`;
+  } catch (e) { $("leafResult").innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
+};
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/static/sw.js").catch(() => {});
 start();
 </script>

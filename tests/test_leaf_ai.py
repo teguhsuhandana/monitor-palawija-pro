@@ -88,3 +88,34 @@ def test_format_mime_tidak_diizinkan_ditolak(client, monkeypatch):
 
 def test_rute_analisis_terdaftar():
     assert "/api/plants/{plant_id}/leaf-check" in {r.path for r in main.app.routes}
+
+
+def test_pesan_http_jelas_untuk_kunci_salah(monkeypatch):
+    import urllib.error
+    monkeypatch.setenv("GEMINI_API_KEY", "RAHASIA-UJI")
+
+    class FakeHTTPError(urllib.error.HTTPError):
+        def __init__(self):
+            super().__init__("u", 401, "x", {}, None)
+
+        def read(self):
+            return b"invalid key RAHASIA-UJI"
+
+    def gagal(*a, **k):
+        raise FakeHTTPError()
+    monkeypatch.setattr(leaf_ai.urllib.request, "urlopen", gagal)
+    try:
+        leaf_ai.call_gemini({"contents": []})
+        assert False, "seharusnya melempar GeminiError"
+    except leaf_ai.GeminiError as exc:
+        assert "GEMINI_API_KEY tidak valid" in exc.pesan
+        assert "RAHASIA-UJI" not in exc.pesan  # kunci tidak boleh bocor ke layar
+
+
+def test_cek_koneksi_tanpa_kunci(monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    assert leaf_ai.cek_koneksi()["aktif"] is False
+
+
+def test_rute_cek_layanan_terdaftar():
+    assert "/api/ai/status" in {r.path for r in main.app.routes}

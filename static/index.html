@@ -229,6 +229,12 @@ button.sm .ic,button.ghost .ic{color:currentColor}
 .grid.g-4>.stat:nth-child(2) .bubble{background:linear-gradient(135deg,#b3e5fc,#4fc3f7);color:#01579b}
 .grid.g-4>.stat:nth-child(3) .bubble{background:linear-gradient(135deg,#ffe0b2,#ffb74d);color:#e65100}
 .grid.g-4>.stat:nth-child(4) .bubble{background:linear-gradient(135deg,#e1bee7,#ba68c8);color:#4a148c}
+/* ---------- Daftar kebun ringkas ---------- */
+.plants{display:flex!important;overflow-x:auto;gap:10px;padding:2px 2px 10px;scroll-snap-type:x proximity;grid-template-columns:none!important}
+.plants .plant{min-width:210px;max-width:240px;flex:none;padding:12px 14px;scroll-snap-align:start}
+.plants .plant h4{font-size:15px}
+.plants .plant .bar{margin:8px 0 4px}
+.plants .plant .pill{margin-top:6px!important}
 /* ---------- Responsive ---------- */
 @media (max-width:1040px){.g-4{grid-template-columns:repeat(2,1fr)}.g-2,.g-3{grid-template-columns:1fr}}
 @media (max-width:820px){
@@ -487,6 +493,21 @@ function todayISO() { return new Date().toISOString().slice(0, 10); }
 function current() { return data.plants.find(p => p.id === selected) || null; }
 
 const FASE_KOMODITAS = {
+  tomat: [
+    {id:"vegetatif-awal", nama:"Vegetatif awal (Perakaran & pasang ajir)", rentang:"0–30 HST", batas:30, fokus:"Perakaran kuat, pemasangan ajir/turus sejak awal", nutrisi:"NPK 16-16-16 berkala, kompos matang, SP-36 saat tanam", waspada:["Kutu kebul","Layu bakteri","Ulat grayak"]},
+    {id:"vegetatif-lanjut", nama:"Vegetatif lanjut & pembungaan", rentang:"31–45 HST", batas:45, fokus:"Pembungaan dan pemangkasan wiwilan (tunas air)", nutrisi:"Kurangi urea, mulai kalium (KNO3 / MKP)", waspada:["Thrips","Bercak daun","Busuk daun"]},
+    {id:"generatif", nama:"Generatif (pembentukan & pematangan buah)", rentang:"46 HST sampai panen", batas:999, fokus:"Pengisian dan pemasakan buah; panen 75–90 HST lalu 3–5 hari sekali", nutrisi:"Kalium tinggi (KNO3 / MKP) dan kalsium nitrat", waspada:["Ulat buah tomat","Busuk ujung buah","Layu bakteri","Lalat buah"]}
+  ],
+  terong: [
+    {id:"vegetatif-awal", nama:"Vegetatif awal (Perakaran & daun)", rentang:"0–30 HST", batas:30, fokus:"Perakaran dan pertumbuhan daun", nutrisi:"NPK 16-16-16 berkala, kompos matang, SP-36", waspada:["Kutu daun","Tungau","Layu fusarium"]},
+    {id:"vegetatif-lanjut", nama:"Vegetatif lanjut & pembungaan", rentang:"31–45 HST", batas:45, fokus:"Pembungaan dan pembentukan cabang produktif", nutrisi:"Kurangi urea, mulai kalium (KNO3)", waspada:["Thrips","Bercak daun"]},
+    {id:"generatif", nama:"Generatif (buah)", rentang:"46 HST sampai panen", batas:999, fokus:"Pengisian dan pembesaran buah", nutrisi:"Kalium tinggi (NPK 13-0-46 / MKP)", waspada:["Ulat buah terong","Kutu daun","Antraknosa"]}
+  ],
+  umum: [
+    {id:"vegetatif-awal", nama:"Vegetatif awal", rentang:"0–30 HST", batas:30, fokus:"Perakaran dan pertumbuhan daun", nutrisi:"Pupuk dasar dan NPK seimbang", waspada:["Hama daun","Penyakit akar"]},
+    {id:"vegetatif-lanjut", nama:"Vegetatif lanjut & pembungaan", rentang:"31–45 HST", batas:45, fokus:"Pembungaan dan pembentukan hasil", nutrisi:"Kurangi nitrogen, tambah kalium", waspada:["Hama daun","Penyakit daun"]},
+    {id:"generatif", nama:"Generatif (pembentukan hasil)", rentang:"46 HST sampai panen", batas:999, fokus:"Pengisian dan pematangan hasil", nutrisi:"Kalium tinggi dan pupuk daun mikro", waspada:["Hama buah","Penyakit buah"]}
+  ],
   padi: [
     {id:"vegetatif-awal", nama:"Vegetatif awal (Pembentukan anakan)", rentang:"0–35 HST", batas:35, fokus:"Pertumbuhan akar, pemulihan pindah tanam & anakan produktif", nutrisi:"NPK Phonska, Urea terukur, SP-36, Zinc (Zn)", waspada:["Keong mas","Sundep (penggerek batang)","Asem-aseman","Gulma sawah"]},
     {id:"vegetatif-lanjut", nama:"Vegetatif lanjut & Bunting (Inisiasi malai)", rentang:"36–65 HST", batas:65, fokus:"Pemanjangan batang, pembentukan malai & ketahanan rebah", nutrisi:"Kurangi Urea, tambah Kalium (KCl/KNO3) & Silika cair", waspada:["Wereng batang coklat","Blas daun & leher malai","Kresek (HDB)","Hawar pelepah"]},
@@ -532,7 +553,10 @@ function faseListFor(crop) {
   if (["kedelai","kacang"].some(k => n.includes(k))) return FASE_KOMODITAS.kacang;
   if (["ubi","singkong","talas"].some(k => n.includes(k))) return FASE_KOMODITAS.umbi;
   if (n.includes("tebu")) return FASE_KOMODITAS.tebu;
-  return window._fase || [];
+  if (n.includes("tomat")) return FASE_KOMODITAS.tomat;
+  if (n.includes("terong")) return FASE_KOMODITAS.terong;
+  if (n.includes("cabai") || n.includes("cabe")) return window._fase || [];
+  return FASE_KOMODITAS.umum;
 }
 
 function phaseOf(age) {
@@ -733,7 +757,7 @@ function renderDashboard() {
 }
 function phaseCard(p) {
   const cur = phaseOf(p.age_hst);
-  const fases = window._fase || [];
+  const fases = faseListFor(p && p.crop_type);
   if (!fases.length) return `<div class="empty">Memuat panduan fase…</div>`;
   const f = fases.find(x => x.id === cur);
   if (!f) return "";

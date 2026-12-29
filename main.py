@@ -1,5 +1,6 @@
 """Monitor Palawija Pro API: FastAPI + Neon PostgreSQL + Neon Auth."""
 import os
+import logging
 from datetime import date, datetime, timedelta
 from functools import lru_cache
 from typing import Optional
@@ -23,6 +24,7 @@ DATABASE_URL = os.getenv("DATABASE_URL", "")
 NEON_AUTH_URL = os.getenv("NEON_AUTH_URL", os.getenv("NEON_AUTH_BASE_URL", "")).rstrip("/")
 NEON_AUTH_JWKS_URL = os.getenv("NEON_AUTH_JWKS_URL", "")
 app = FastAPI(title="Monitor Palawija Pro", version="3.0.0")
+logger = logging.getLogger("monitor_palawija.database")
 app.mount("/static", StaticFiles(directory=BASE / "static"), name="static")
 
 
@@ -35,6 +37,8 @@ def db():
     except HTTPException:
         raise
     except Exception as exc:
+        # Log the exception on the server for diagnosis; never expose connection details to the browser.
+        logger.exception("Database connection failed (exception_type=%s)", type(exc).__name__)
         raise HTTPException(503, "Database sedang tidak dapat dihubungi.") from exc
 
 

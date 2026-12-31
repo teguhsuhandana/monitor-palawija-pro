@@ -365,6 +365,8 @@ button.sm .ic,button.ghost .ic{color:currentColor}
             <label class="field"><span>Jenis lahan</span><select id="calcLand"><option value="sawah">Sawah</option><option value="kebun">Kebun</option></select></label>
           </div>
           <div id="calcResult" class="detail" aria-live="polite" style="margin-top:12px"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button id="applyCalcToPlant" class="sm">Simpan konfigurasi ke kebun terpilih</button><button id="loadPlantToCalc" class="ghost sm">Muat ukuran dari kebun terpilih</button></div>
+          <p id="calcSaveHint" class="small muted" style="margin:6px 0 0">Pilih kebun terlebih dahulu. Penyimpanan hanya memperbarui luas dan konfigurasi lahan; jumlah tanaman aktual tidak diubah.</p>
           <p class="small muted" style="margin:10px 0 0">Estimasi awal dengan bedengan memanjang mengikuti sisi panjang lahan. Menganggap parit berada di antara bedengan; belum mengurangi jalan utama, batas tepi, saluran masuk/keluar, atau area tidak tertanami. Ukuran akhir wajib disesuaikan kondisi drainase dan bentuk petak.</p>
         </div>
         <div class="card" style="position:sticky;top:10px;z-index:20;margin-bottom:14px;background:rgba(255,255,255,0.97);backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(15,35,24,0.12)">
@@ -765,6 +767,36 @@ function calculateFieldLayout() {
   const el=$(id); if(el) el.addEventListener("input",calculateFieldLayout);
 });
 calculateFieldLayout();
+
+$("applyCalcToPlant")?.addEventListener("click", async () => {
+  const p=current();
+  if(!p){toast("Pilih kebun terlebih dahulu.");return;}
+  const num=id=>Number($(id).value);
+  const L=num("calcLength"),W=num("calcWidth"),bed=num("calcBed"),ditch=num("calcDitch"),row=num("calcRow"),plant=num("calcPlant"),height=num("calcHeight");
+  if(![L,W,bed,row,plant,height].every(v=>Number.isFinite(v)&&v>0)||ditch<0){toast("Periksa kembali ukuran lahan.");return;}
+  const body={
+    name:p.name,crop_type:p.crop_type,planted_on:p.planted_on,location:p.location||"",
+    area_m2:Number((L*W).toFixed(2)),total:p.total,healthy:p.healthy,notes:p.notes||"",
+    land_type:$("calcLand").value,variety:p.variety||null,soil_ph:p.soil_ph??null,
+    bed_width_cm:bed,bed_height_cm:height,ditch_width_cm:ditch,
+    spacing_row_cm:row,spacing_plant_cm:plant,planting_pattern:p.planting_pattern||"zigzag",
+    stake_length_cm:p.stake_length_cm??null,gendong_distance_cm:p.gendong_distance_cm??null
+  };
+  if(!confirm("Simpan ukuran lahan dan konfigurasi kalkulator ke kebun \""+p.name+"\"? Jumlah tanaman aktual tidak akan diubah."))return;
+  try{
+    await api("/api/plants/"+p.id,{method:"PATCH",body:JSON.stringify(body)});
+    await load();toast("Konfigurasi lahan berhasil disimpan ke profil kebun.");
+  }catch(e){toast(e.message);}
+});
+$("loadPlantToCalc")?.addEventListener("click",()=>{
+  const p=current();if(!p){toast("Pilih kebun terlebih dahulu.");return;}
+  const put=(id,v)=>{if(v!==null&&v!==undefined&&v!=="")$(id).value=v;};
+  put("calcBed",p.bed_width_cm);put("calcDitch",p.ditch_width_cm);
+  put("calcRow",p.spacing_row_cm);put("calcPlant",p.spacing_plant_cm);
+  put("calcHeight",p.bed_height_cm);put("calcLand",p.land_type==="sawah"?"sawah":"kebun");
+  if(p.area_m2){$("calcLength").value=Math.sqrt(p.area_m2*2).toFixed(1);$("calcWidth").value=Math.sqrt(p.area_m2/2).toFixed(1);}
+  calculateFieldLayout();$("calcSaveHint").textContent="Konfigurasi kebun dimuat. Panjang dan lebar yang diisi otomatis hanya perkiraan dari luas; ubah sesuai ukuran petak sebenarnya.";
+});
 
 /* ================= Render ================= */
 function render() {

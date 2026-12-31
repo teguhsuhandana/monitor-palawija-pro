@@ -83,6 +83,17 @@ class PlantIn(BaseModel):
     total: int = Field(default=0, ge=0)
     healthy: int = Field(default=0, ge=0)
     notes: str = Field(default="", max_length=2000)
+    land_type: Optional[Literal["bekas_sawah", "tegalan", "kebun"]] = None
+    variety: Optional[str] = Field(default=None, max_length=120)
+    soil_ph: Optional[float] = Field(default=None, ge=3, le=10)
+    bed_width_cm: Optional[float] = Field(default=None, ge=50, le=200)
+    bed_height_cm: Optional[float] = Field(default=None, ge=10, le=100)
+    ditch_width_cm: Optional[float] = Field(default=None, ge=20, le=150)
+    spacing_row_cm: Optional[float] = Field(default=None, ge=20, le=100)
+    spacing_plant_cm: Optional[float] = Field(default=None, ge=20, le=100)
+    planting_pattern: Optional[Literal["zigzag", "persegi"]] = None
+    stake_length_cm: Optional[int] = Field(default=None, ge=50, le=300)
+    gendong_distance_cm: Optional[float] = Field(default=None, ge=5, le=40)
 
 
 class ScheduleIn(BaseModel):
@@ -186,10 +197,14 @@ def create_plant(body: PlantIn, user=Depends(current_user), conn=Depends(db)):
     if body.healthy > body.total:
         raise HTTPException(422, "Jumlah tanaman sehat tidak boleh melebihi jumlah tanaman.")
     row = conn.execute(
-        """INSERT INTO palawija_plants(owner_id,name,crop_type,planted_on,location,area_m2,healthy,total,notes)
-           VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING *""",
+        """INSERT INTO palawija_plants(owner_id,name,crop_type,planted_on,location,area_m2,healthy,total,notes,
+           land_type,variety,soil_ph,bed_width_cm,bed_height_cm,ditch_width_cm,spacing_row_cm,spacing_plant_cm,
+           planting_pattern,stake_length_cm,gendong_distance_cm)
+           VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING *""",
         (user["id"], body.name.strip(), body.crop_type.strip(), body.planted_on, body.location.strip(),
-         body.area_m2, body.healthy, body.total, body.notes.strip())).fetchone()
+         body.area_m2, body.healthy, body.total, body.notes.strip(), body.land_type, body.variety,
+         body.soil_ph, body.bed_width_cm, body.bed_height_cm, body.ditch_width_cm, body.spacing_row_cm,
+         body.spacing_plant_cm, body.planting_pattern, body.stake_length_cm, body.gendong_distance_cm)).fetchone()
     generate_timeline_for(conn, row, user["id"])
     return {"ok": True, "plant": row, "protokol": nama_protokol(row["crop_type"])}
 
@@ -201,9 +216,13 @@ def update_plant(plant_id: str, body: PlantIn, user=Depends(current_user), conn=
         raise HTTPException(422, "Jumlah tanaman sehat tidak boleh melebihi jumlah tanaman.")
     row = conn.execute(
         """UPDATE palawija_plants SET name=%s,crop_type=%s,planted_on=%s,location=%s,area_m2=%s,
-           healthy=%s,total=%s,notes=%s,updated_at=now() WHERE id=%s AND owner_id=%s RETURNING *""",
+           healthy=%s,total=%s,notes=%s,land_type=%s,variety=%s,soil_ph=%s,bed_width_cm=%s,bed_height_cm=%s,
+           ditch_width_cm=%s,spacing_row_cm=%s,spacing_plant_cm=%s,planting_pattern=%s,stake_length_cm=%s,
+           gendong_distance_cm=%s,updated_at=now() WHERE id=%s AND owner_id=%s RETURNING *""",
         (body.name.strip(), body.crop_type.strip(), body.planted_on, body.location.strip(), body.area_m2,
-         body.healthy, body.total, body.notes.strip(), plant_id, user["id"])).fetchone()
+         body.healthy, body.total, body.notes.strip(), body.land_type, body.variety, body.soil_ph,
+         body.bed_width_cm, body.bed_height_cm, body.ditch_width_cm, body.spacing_row_cm, body.spacing_plant_cm,
+         body.planting_pattern, body.stake_length_cm, body.gendong_distance_cm, plant_id, user["id"])).fetchone()
     if old["planted_on"] != body.planted_on or old["crop_type"] != body.crop_type.strip():
         rebuild_pending_timeline(conn, row, user["id"])
     return {"ok": True, "plant": row}

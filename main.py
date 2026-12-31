@@ -83,7 +83,7 @@ class PlantIn(BaseModel):
     total: int = Field(default=0, ge=0)
     healthy: int = Field(default=0, ge=0)
     notes: str = Field(default="", max_length=2000)
-    land_type: Optional[Literal["bekas_sawah", "tegalan", "kebun"]] = None
+    land_type: Optional[Literal["sawah", "bekas_sawah", "tegalan", "kebun"]] = None
     variety: Optional[str] = Field(default=None, max_length=120)
     soil_ph: Optional[float] = Field(default=None, ge=3, le=10)
     bed_width_cm: Optional[float] = Field(default=None, ge=50, le=200)

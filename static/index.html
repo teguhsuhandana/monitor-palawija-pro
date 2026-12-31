@@ -840,6 +840,9 @@ function renderKebun() {
         </div>
         <div class="detail">
           <p class="muted small">Lokasi: ${esc(p.location || "—")} · Luas: ${p.area_m2 ? esc(p.area_m2) + " m²" : "—"}</p>
+          <p class="muted small">Lahan: ${esc(({bekas_sawah:"Bekas sawah",tegalan:"Tegalan/lahan kering",kebun:"Kebun"})[p.land_type] || "—")} · Varietas: ${esc(p.variety || "—")} · pH tanah: ${p.soil_ph ?? "—"}</p>
+          <p class="muted small">Bedengan: ${p.bed_width_cm ?? "—"} × ${p.bed_height_cm ?? "—"} cm · Parit: ${p.ditch_width_cm ?? "—"} cm · Jarak tanam: ${p.spacing_row_cm ?? "—"} × ${p.spacing_plant_cm ?? "—"} cm (${esc(p.planting_pattern || "—")})</p>
+          <p class="muted small">Ajir: ${p.stake_length_cm ?? "—"} cm · Lubang gendong: ${p.gendong_distance_cm ?? "—"} cm dari batang</p>
           <p class="muted small">Catatan: ${esc(p.notes || "—")}</p>
         </div>
         <div style="margin-top:14px" class="bar"><i style="width:${pct}%"></i></div>
@@ -1063,13 +1066,49 @@ function plantModal(p = null) {
       <div class="field"><label>Luas (m²)</label><input id="a" type="number" min="0" value="${p?.area_m2 ?? ""}"></div>
       <div class="field"><label>Total tanaman</label><input id="t" type="number" min="0" value="${p?.total ?? 0}"></div>
       <div class="field"><label>Tanaman sehat</label><input id="h" type="number" min="0" value="${p?.healthy ?? 0}"></div>
+      <details class="field full" open>
+        <summary style="cursor:pointer;font-weight:800;color:var(--green-800);padding:8px 0">Konfigurasi lahan & metode tanam cabai (opsional)</summary>
+        <div class="formgrid" style="margin-top:8px">
+          <div class="field"><label>Kondisi lahan</label><select id="land">
+            <option value="">Belum ditentukan</option>
+            <option value="bekas_sawah" ${p?.land_type === "bekas_sawah" ? "selected" : ""}>Bekas sawah</option>
+            <option value="tegalan" ${p?.land_type === "tegalan" ? "selected" : ""}>Tegalan / lahan kering</option>
+            <option value="kebun" ${p?.land_type === "kebun" ? "selected" : ""}>Kebun</option>
+          </select></div>
+          <div class="field"><label>Varietas / hibrida</label><input id="variety" value="${p ? esc(p.variety || "") : ""}" placeholder="Contoh: Ori 212"></div>
+          <div class="field"><label>pH tanah hasil ukur</label><input id="ph" type="number" min="3" max="10" step="0.1" value="${p?.soil_ph ?? ""}" placeholder="Contoh: 5.8"></div>
+          <div class="field"><label>Lebar bedengan (cm)</label><input id="bedw" type="number" min="50" max="200" step="1" value="${p?.bed_width_cm ?? ""}" placeholder="Acuan metode: 100"></div>
+          <div class="field"><label>Tinggi bedengan (cm)</label><input id="bedh" type="number" min="10" max="100" step="1" value="${p?.bed_height_cm ?? ""}"></div>
+          <div class="field"><label>Lebar parit (cm)</label><input id="ditch" type="number" min="20" max="150" step="1" value="${p?.ditch_width_cm ?? ""}"></div>
+          <div class="field"><label>Jarak antarbaris (cm)</label><input id="rowsp" type="number" min="20" max="100" step="1" value="${p?.spacing_row_cm ?? ""}" placeholder="Acuan: 50"></div>
+          <div class="field"><label>Jarak dalam baris (cm)</label><input id="plantsp" type="number" min="20" max="100" step="1" value="${p?.spacing_plant_cm ?? ""}" placeholder="Acuan: 50"></div>
+          <div class="field"><label>Pola tanam</label><select id="pattern">
+            <option value="">Belum ditentukan</option>
+            <option value="zigzag" ${p?.planting_pattern === "zigzag" ? "selected" : ""}>Zig-zag</option>
+            <option value="persegi" ${p?.planting_pattern === "persegi" ? "selected" : ""}>Persegi / lurus</option>
+          </select></div>
+          <div class="field"><label>Panjang ajir (cm)</label><input id="stake" type="number" min="50" max="300" step="1" value="${p?.stake_length_cm ?? ""}"></div>
+          <div class="field"><label>Jarak lubang gendong dari batang (cm)</label><input id="gendong" type="number" min="5" max="40" step="1" value="${p?.gendong_distance_cm ?? ""}" placeholder="Acuan: 15–20"></div>
+        </div>
+        <p class="small muted">Angka acuan metode bukan ukuran wajib. Sesuaikan bedengan dan jarak tanam dengan drainase, tekstur tanah, varietas, tajuk, dan hasil uji petak.</p>
+      </details>
       <div class="field full"><label>Catatan</label><textarea id="nt">${p ? esc(p.notes || "") : ""}</textarea></div>
     </div>`, async () => {
     let pesanSimpan = "Kebun berhasil diperbarui.";
     const body = {
       name: $("n").value.trim(), crop_type: $("c").value.trim(), planted_on: $("d").value,
       location: $("l").value.trim(), area_m2: $("a").value ? Number($("a").value) : null,
-      total: Number($("t").value || 0), healthy: Number($("h").value || 0), notes: $("nt").value.trim()
+      total: Number($("t").value || 0), healthy: Number($("h").value || 0), notes: $("nt").value.trim(),
+      land_type: $("land").value || null, variety: $("variety").value.trim() || null,
+      soil_ph: $("ph").value ? Number($("ph").value) : null,
+      bed_width_cm: $("bedw").value ? Number($("bedw").value) : null,
+      bed_height_cm: $("bedh").value ? Number($("bedh").value) : null,
+      ditch_width_cm: $("ditch").value ? Number($("ditch").value) : null,
+      spacing_row_cm: $("rowsp").value ? Number($("rowsp").value) : null,
+      spacing_plant_cm: $("plantsp").value ? Number($("plantsp").value) : null,
+      planting_pattern: $("pattern").value || null,
+      stake_length_cm: $("stake").value ? Number($("stake").value) : null,
+      gendong_distance_cm: $("gendong").value ? Number($("gendong").value) : null
     };
     if (!body.name) throw Error("Nama kebun wajib diisi.");
     if (body.healthy > body.total) throw Error("Jumlah sehat tidak boleh melebihi total tanaman.");

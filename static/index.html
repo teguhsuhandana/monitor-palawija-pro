@@ -751,12 +751,12 @@ function calculateFieldLayout() {
   const heightGuide=land==="sawah"?"50–60 cm (acuan SOP; cek genangan dan tekstur tanah)":"40–50 cm (acuan SOP; sesuaikan drainase)";
   out.innerHTML=`
     <div class="grid g-2">
-      <div class="stat"><small>Bedengan</small><strong>${beds}</strong><small>unit, perkiraan</small></div>
-      <div class="stat"><small>Baris tanam</small><strong>${totalRows}</strong><small>baris keseluruhan</small></div>
-      <div class="stat"><small>Populasi</small><strong>${population.toLocaleString("id-ID")}</strong><small>lubang tanam / tanaman</small></div>
-      <div class="stat"><small>Ajir</small><strong>${population.toLocaleString("id-ID")}</strong><small>jika 1 ajir per tanaman</small></div>
-      <div class="stat"><small>Luas permukaan bedengan</small><strong>${plantedArea.toFixed(1)} m²</strong><small>area tanam efektif</small></div>
-      <div class="stat"><small>Perkiraan mulsa</small><strong>${mulchArea.toFixed(1)} m²</strong><small>termasuk cadangan 8%</small></div>
+      <div class="card stat" style="padding:12px"><div class="k">Bedengan</div><div class="v">${beds}</div><div class="d">unit, perkiraan</div></div>
+      <div class="card stat" style="padding:12px"><div class="k">Baris tanam</div><div class="v">${totalRows}</div><div class="d">baris keseluruhan</div></div>
+      <div class="card stat" style="padding:12px"><div class="k">Populasi</div><div class="v">${population.toLocaleString("id-ID")}</div><div class="d">lubang tanam / tanaman</div></div>
+      <div class="card stat" style="padding:12px"><div class="k">Ajir</div><div class="v">${population.toLocaleString("id-ID")}</div><div class="d">jika 1 ajir per tanaman</div></div>
+      <div class="card stat" style="padding:12px"><div class="k">Luas bedengan</div><div class="v">${plantedArea.toFixed(1)} m²</div><div class="d">area tanam efektif</div></div>
+      <div class="card stat" style="padding:12px"><div class="k">Perkiraan mulsa</div><div class="v">${mulchArea.toFixed(1)} m²</div><div class="d">termasuk cadangan 8%</div></div>
     </div>
     <p class="small" style="margin:10px 0 0"><b>Evaluasi tinggi bedengan:</b> input ${height} cm · acuan awal ${heightGuide}.</p>
     <p class="small muted" style="margin:4px 0 0">Perhitungan memakai ${beds} bedengan × ${rows} baris/bedengan × ${plantsPerRow} tanaman/baris. Hasil dibulatkan ke bawah agar tidak melebihi ruang hitung.</p>`;

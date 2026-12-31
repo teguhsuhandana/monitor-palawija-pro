@@ -840,7 +840,7 @@ function renderKebun() {
         </div>
         <div class="detail">
           <p class="muted small">Lokasi: ${esc(p.location || "—")} · Luas: ${p.area_m2 ? esc(p.area_m2) + " m²" : "—"}</p>
-          <p class="muted small">Lahan: ${esc(({bekas_sawah:"Bekas sawah",tegalan:"Tegalan/lahan kering",kebun:"Kebun"})[p.land_type] || "—")} · Varietas: ${esc(p.variety || "—")} · pH tanah: ${p.soil_ph ?? "—"}</p>
+          <p class="muted small">Lahan: ${esc(({sawah:"Sawah",bekas_sawah:"Bekas sawah",tegalan:"Tegalan/lahan kering",kebun:"Kebun"})[p.land_type] || "—")} · Varietas: ${esc(p.variety || "—")} · pH tanah: ${p.soil_ph ?? "—"}</p>
           <p class="muted small">Bedengan: ${p.bed_width_cm ?? "—"} × ${p.bed_height_cm ?? "—"} cm · Parit: ${p.ditch_width_cm ?? "—"} cm · Jarak tanam: ${p.spacing_row_cm ?? "—"} × ${p.spacing_plant_cm ?? "—"} cm (${esc(p.planting_pattern || "—")})</p>
           <p class="muted small">Ajir: ${p.stake_length_cm ?? "—"} cm · Lubang gendong: ${p.gendong_distance_cm ?? "—"} cm dari batang</p>
           <p class="muted small">Catatan: ${esc(p.notes || "—")}</p>
@@ -1071,6 +1071,7 @@ function plantModal(p = null) {
         <div class="formgrid" style="margin-top:8px">
           <div class="field"><label>Kondisi lahan</label><select id="land">
             <option value="">Belum ditentukan</option>
+            <option value="sawah" ${p?.land_type === "sawah" ? "selected" : ""}>Sawah</option>
             <option value="bekas_sawah" ${p?.land_type === "bekas_sawah" ? "selected" : ""}>Bekas sawah</option>
             <option value="tegalan" ${p?.land_type === "tegalan" ? "selected" : ""}>Tegalan / lahan kering</option>
             <option value="kebun" ${p?.land_type === "kebun" ? "selected" : ""}>Kebun</option>
